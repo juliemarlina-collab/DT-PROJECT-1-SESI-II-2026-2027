@@ -373,3 +373,49 @@ details.case[open]>summary{margin-bottom:12px}
 .jl a{transition:transform .25s,background .25s,color .25s}.journey .jl a:hover{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .hero>.wrap{width:100%}
+
+/* ===== v3: back to framed hero (video in frame), big numbers, tab cards restored ===== */
+.hero{min-height:0;display:block;padding:68px 0 0}
+.hero::before,.hero::after{display:none}
+.hero .wrap,.hero>.wrap:first-of-type{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding-top:0;padding-bottom:0}
+.hero>.wrap:last-of-type{display:block}
+.hero .hv{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3.5;object-fit:cover;object-position:78% center;border-radius:4px;display:block;z-index:1;animation:none}
+.hero .frame{animation:hvIn 1.1s ease both}
+.hero .h1{font-size:clamp(2.8rem,min(8.6vw,14vh),7.4rem)}
+.hero .meta3{margin-top:40px;border-top:1px solid var(--lined)}
+@media(max-width:760px){.hero .wrap,.hero>.wrap:first-of-type{grid-template-columns:1fr;gap:32px}.hero .frame{max-width:520px}.hero .meta3{grid-template-columns:repeat(2,1fr)}}
+/* journey tab cards: restore big */
+.journey{padding-top:44px}
+.journey .jl{margin-top:22px;grid-template-columns:repeat(8,1fr)}
+.journey .jl a{padding:18px 14px;min-height:0;gap:6px}.journey .jl .nm{font-size:1.9rem}.journey .jl h3{font-size:.95rem}
+@media(max-width:1080px){.journey .jl{grid-template-columns:repeat(4,1fr)}.journey .jl a{padding:22px 18px;min-height:150px}.journey .jl .nm{font-size:3rem}.journey .jl h3{font-size:1.05rem}}
+@media(max-width:720px){.journey .jl{grid-template-columns:repeat(2,1fr)}}
+/* phase big number back */
+.ph.has-cover .big-n{display:block;z-index:1;opacity:.5;font-size:16rem;right:auto;left:42%;top:-20px}
+/* footer */
+.ft{padding:36px 0}.ftg{align-items:flex-start!important}
+.ftt small{display:block;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:8px;font-size:.72rem}
+.ftt ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,auto);gap:6px 36px}
+.ftt li{white-space:nowrap}
+@media(max-width:560px){.ftt ul{grid-template-columns:1fr}}
+.hero .hv{aspect-ratio:4/4.4}.hero>.wrap:last-of-type{max-width:none}
+
+/* ===== section colour system (bento tint per section) ===== */
+.pan{--ac:var(--lime);--tx:#0a0a0d}
+.pan:not(.flat):not(.case){background:color-mix(in srgb,var(--ac) 13%,var(--paper));border-color:color-mix(in srgb,var(--ac) 70%,#0000);border-top:6px solid var(--ac)}
+.pan:not(.flat):not(.case)>h2{background:var(--ac);color:var(--tx);padding:7px 16px;border-radius:99px;width:fit-content;letter-spacing:.14em}
+.pan:not(.flat):not(.case)>h2::before{display:none}
+/* survey: A lime, B lavender, C pink, D orange, E purple */
+.s-a{--ac:var(--lime)}.s-b{--ac:var(--lav)}.s-c{--ac:var(--pink)}.s-d{--ac:var(--org)}.s-e{--ac:#7b2ff7;--tx:#fff}
+/* stage pages: cycle by panel order */
+.lay .main>.pan:nth-child(5n+1){--ac:var(--lav)}.lay .main>.pan:nth-child(5n+2){--ac:var(--lime)}.lay .main>.pan:nth-child(5n+3){--ac:var(--pink)}.lay .main>.pan:nth-child(5n+4){--ac:var(--org)}.lay .main>.pan:nth-child(5n+5){--ac:#7b2ff7;--tx:#fff}
+/* sidebar panels */
+.side .pan:nth-child(1){--ac:var(--lime)}.side .pan:nth-child(2){--ac:var(--lav)}
+/* training journey steps: tag colour per step */
+.step .side-h .tag{background:var(--sc,var(--lime));color:#0a0a0d;border-radius:99px;padding:5px 14px;font-weight:800}
+.step[data-step="0"]{--sc:var(--lime)}.step[data-step="1"]{--sc:var(--lav)}.step[data-step="2"]{--sc:var(--org)}.step[data-step="3"]{--sc:var(--pink)}.step[data-step="4"]{--sc:var(--lime)}.step[data-step="5"]{--sc:var(--org)}.step[data-step="6"]{--sc:var(--lav)}.step[data-step="7"]{--sc:var(--pink)}
+.journey .jl a:nth-child(8n+1):hover,.journey .jl a[aria-current]{--x:1}
+.jl a:nth-child(1) .nm{-webkit-text-stroke-color:#0a0a0d}
+/* case galleries keep neutral */
+details.case{--ac:var(--lime)}
+form .pan+.pan{margin-top:24px}.lay .main>.pan+.pan{margin-top:24px}
