@@ -326,3 +326,50 @@ select{appearance:auto}
 .hero .meta3{background:none}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:240px;background:linear-gradient(0deg,#0a0a0d 20%,transparent);z-index:0;pointer-events:none}
 .hero .lead{max-width:27em}
+
+/* ===== v2: one-screen hero, video as background layer, motion, compact pages ===== */
+.hero{min-height:calc(100svh - 73px);display:flex;flex-direction:column;padding:0}
+.hero .hv{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0;object-fit:cover;object-position:74% center;-webkit-mask-image:none;mask-image:none;z-index:0;animation:hvIn 1.4s ease both}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0a0a0d 0,#0a0a0de6 30%,#0a0a0d66 56%,transparent 78%)}
+.hero::after{height:200px;z-index:1;background:linear-gradient(0deg,#0a0a0d 12%,transparent)}
+.hero>.wrap{position:relative;z-index:2}
+.hero>.wrap:first-of-type{flex:1;display:flex;align-items:center;padding-top:28px;padding-bottom:12px}
+.hero>.wrap:first-of-type>div{max-width:44em}
+.hero .h1{font-size:clamp(2.7rem,min(9vw,15vh),7.6rem);margin-top:18px}
+.hero .lead{margin-top:20px;font-size:1.1rem;max-width:25em}
+.hero .cta-row{margin-top:24px}
+.hero .meta3{margin-top:0;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff33;background:none}
+.hero .meta3>div{padding:16px 14px 20px 0}.hero .meta3>div+div{padding-left:14px}.hero .meta3 small{margin-bottom:4px}.hero .meta3 b{font-size:1rem}
+.hero>.wrap:last-of-type{padding-bottom:0}
+@media(max-width:1080px){.hero .meta3{grid-template-columns:repeat(4,1fr)}.hero .meta3 b{font-size:.92rem}}
+@media(max-width:720px){.hero::before{background:linear-gradient(0deg,#0a0a0d 8%,#0a0a0db3 55%,#0a0a0d66)}.hero .hv{object-position:80% center}.hero .meta3{grid-template-columns:repeat(2,1fr)}.hero .meta3>div+div{border-left:0;padding-left:0}.hero>.wrap:first-of-type{align-items:flex-end}}
+/* journey compact */
+.journey{padding-top:22px}
+.journey .jl,.jl{grid-template-columns:repeat(8,1fr);margin-top:14px}
+.journey .jl a{padding:12px 10px 12px;min-height:0}.journey .jl .nm{font-size:1.35rem}.journey .jl h3{font-size:.8rem}
+@media(max-width:1080px){.journey .jl{grid-template-columns:repeat(4,1fr)}.journey .jl a{padding:10px 12px}}
+@media(max-width:720px){.journey .jl{grid-template-columns:repeat(2,1fr)}}
+/* phase header shorter */
+.ph{padding:40px 0 34px}.ph.has-cover{min-height:300px}.ph h1{font-size:clamp(2.8rem,7vw,5.6rem);margin:14px 0 12px}.ph .goal{font-size:1.1rem}.ph .meta{margin-top:16px}
+/* collapsible examples */
+details.case>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+details.case>summary::-webkit-details-marker{display:none}
+details.case>summary h2{margin:0}
+details.case>summary::after{content:"+ Buka";font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;background:var(--lime);color:#0a0a0d;border-radius:99px;padding:6px 14px;white-space:nowrap}
+details.case[open]>summary::after{content:"− Tutup"}
+details.case[open]>summary{margin-bottom:12px}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes hvIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #d4f53c66}50%{box-shadow:0 0 0 10px #d4f53c00}}
+.hero .kick,.hero .h1,.hero .lead,.hero .cta-row,.hero .meta3{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .h1{animation-delay:.12s}.hero .lead{animation-delay:.28s}.hero .cta-row{animation-delay:.42s}.hero .meta3{animation-delay:.58s}
+.hero .cta-row .btn:first-child{animation:pulse 2.4s 1.4s infinite}
+.ph .cov{animation:kb 14s ease-in-out infinite alternate;transform-origin:70% 50%}
+.ph h1,.ph .goal,.ph .meta{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.ph .goal{animation-delay:.1s}.ph .meta{animation-delay:.2s}
+.step.on .wrap{animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+.cg figure img{transition:transform .35s}.cg figure:hover img{transform:scale(1.02) rotate(-.4deg)}
+.jl a{transition:transform .25s,background .25s,color .25s}.journey .jl a:hover{transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero>.wrap{width:100%}
