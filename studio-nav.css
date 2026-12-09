@@ -1,0 +1,88 @@
+/* Shared DT Studio Card-Deck Navigation · Gen-Z Editorial Collage */
+.dt-studio .lay{grid-template-columns:270px minmax(0,1fr);gap:26px;padding-top:32px;max-width:1320px}
+.dt-studio .side{top:var(--em-top,96px);max-height:calc(100dvh - var(--em-top,96px) - 16px);overflow:auto;padding:0 9px 10px 0}
+.dt-studio .side .pan{padding:18px}
+.dt-studio .tl a{grid-template-columns:26px minmax(0,1fr) auto;gap:6px;padding:8px;font-size:.83rem}
+.dt-studio .tl a[aria-current=step]{background:var(--bk);color:var(--lime);outline:2px solid var(--pur)}
+.dt-studio .tl a[aria-current=step] em{color:var(--bk)}
+.dt-studio .tl a.is-done b{background:var(--lime);color:var(--bk)}
+
+/* Top Sticky Deck Navigator */
+.em-nav,.em-bottom{display:none}
+.em-ready .em-nav{display:grid;gap:10px;background:var(--bk);color:#fff;border:2.5px solid var(--bk);border-radius:10px;padding:14px 18px;position:sticky;top:var(--em-top,72px);z-index:20;box-shadow:6px 6px 0 var(--pur)}
+.em-top,.em-selectrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.em-top small{display:block;color:var(--lime);font-size:.68rem;font-weight:800;letter-spacing:.16em}
+.em-top strong{display:block;font-size:1rem}
+.em-mode{font:inherit;font-size:.76rem;font-weight:800;background:var(--lav);color:var(--bk);border:2px solid var(--bk);border-radius:6px;padding:7px 12px;cursor:pointer}
+.em-mode[aria-pressed=true]{background:var(--lime)}
+
+/* Prepare / Practice / Do Stage Jumpers */
+.pp-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pp-stages button{border:1.5px solid #ffffff38;background:#1e1e26;color:#fff;padding:8px 4px;font:800 .75rem var(--sans);letter-spacing:.08em;border-radius:6px;cursor:pointer;transition:.15s}
+.pp-stages button:hover{border-color:var(--lime)}
+.pp-stages button[aria-pressed=true]{background:var(--lime);color:var(--bk);border-color:var(--lime)}
+.pp-phase{display:block;font-size:.66rem;letter-spacing:.14em;font-weight:800;margin-bottom:3px;color:var(--pur)}
+
+/* Numbered Step Pills */
+.em-progress{display:grid;grid-template-columns:repeat(var(--step-count,6),minmax(0,1fr));gap:6px}
+.em-progress button{border:0;border-top:5px solid #62626e;background:#25252d;color:#fff;border-radius:5px;padding:5px 0;font:800 .86rem var(--sans);cursor:pointer;min-height:36px}
+.em-progress button[aria-current=step]{background:var(--lime);color:var(--bk);border-color:var(--lime)}
+.em-progress button.is-done:not([aria-current]){border-color:var(--lime);color:var(--lime)}
+.em-selectrow select{font-size:.85rem;padding:7px 10px;min-width:0;flex:1;background:#23232d;color:#fff;border:1px solid #666;border-radius:6px}
+.em-selectrow span{font-size:.76rem;font-weight:700;white-space:nowrap;color:var(--lime)}
+
+/* Single-Card Focus & 4-Tab Switcher */
+.dt-studio .lay .main>.em-activity{transform:none!important;margin:0;min-width:0;scroll-margin-top:calc(var(--em-top,72px) + 215px)}
+.em-ready .em-activity[hidden],.em-ready .em-review[hidden],.em-ready [data-em-pane][hidden]{display:none!important}
+.dt-studio .em-activity>h2{font-size:clamp(1.05rem,2.4vw,1.5rem)!important;line-height:1.35;letter-spacing:0!important;transform:none!important;clip-path:none!important;margin:0 0 16px!important;border-radius:6px!important;padding:10px 15px!important;display:block;width:100%!important}
+.dt-studio .em-activity>h2::before{display:none}
+.dt-studio .em-activity .a3{grid-template-columns:1fr}
+.dt-studio .em-activity .a3c{padding:clamp(16px,3vw,26px)}
+.em-tabs{display:none}
+.em-ready .em-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.em-tabs button{min-height:44px;border:2px solid var(--bk);background:#fffdf7;font:800 .8rem var(--sans);border-radius:6px;cursor:pointer;padding:8px 4px;transition:.15s}
+.em-tabs button[aria-pressed=true]{background:var(--bk);color:var(--lime);box-shadow:3px 3px 0 var(--pur)}
+.em-example .lb{background:var(--lav)}
+.em-note{border-left:5px solid var(--pur);background:#e6dcff;padding:12px 14px;border-radius:4px;font-weight:600;margin:10px 0}
+.em-trap{border-left:5px solid var(--pink);background:#ffd3f1;padding:12px 14px;border-radius:4px;font-weight:600;margin:10px 0}
+
+/* Sticky Bottom Thumb Bar */
+.em-ready .em-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;bottom:8px;z-index:21;background:var(--bk);color:#fff;padding:12px;border-radius:10px;border:2px solid var(--bk);box-shadow:0 6px 20px #0004}
+.em-bottom button{font:800 .83rem var(--sans);min-height:44px;border:0;border-radius:6px;background:var(--lime);color:var(--bk);padding:9px 14px;cursor:pointer}
+.em-bottom button:disabled{opacity:.35;cursor:default}
+.em-complete{display:flex;gap:8px;align-items:center;font-size:.82rem;font-weight:700;cursor:pointer}
+.em-complete input{accent-color:var(--lime);width:20px;height:20px;flex:none}
+.em-ready .em-activity:not([hidden]){animation:em-in .22s ease-out}
+@keyframes em-in{from{opacity:.3;translate:0 8px}to{opacity:1;translate:0 0}}
+
+/* Persona & Sticky Cluster Helpers */
+.persona-card{border:2.5px solid var(--bk);background:#fffdf7;border-radius:8px;padding:16px;box-shadow:5px 5px 0 var(--bk);display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start}
+.persona-card img{width:120px;height:120px;object-fit:cover;border-radius:6px;border:2px solid var(--bk);background:var(--lav)}
+.persona-badge{display:inline-block;background:var(--lime);border:1.5px solid var(--bk);padding:2px 10px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.cluster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.cluster-box{border:2px solid var(--bk);border-radius:6px;padding:12px;background:#fff}
+.cluster-box h4{margin:0 0 8px;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;background:var(--lav);display:inline-block;padding:3px 10px;border:1.5px solid var(--bk)}
+
+/* Trainer Mode */
+.em-trainer .lay{grid-template-columns:minmax(0,1fr);max-width:1400px}
+.em-trainer .side{display:none}
+.em-trainer .em-activity .a3c p{font-size:clamp(1.1rem,1.8vw,1.45rem)}
+
+@media(max-width:1080px){
+  .dt-studio .lay{grid-template-columns:minmax(0,1fr);padding:24px 16px 80px}
+  .em-ready .side{display:none}
+  .dt-studio .em-nav{padding:10px 12px}
+}
+@media(max-width:600px){
+  .persona-card,.cluster-grid{grid-template-columns:1fr}
+  .em-tabs button{font-size:.74rem}
+  .em-bottom{flex-wrap:wrap}
+  .em-complete{order:3;flex:1 0 100%;justify-content:center}
+  .em-bottom button{flex:1}
+}
+@media print{
+  .em-ready .em-activity[hidden],.em-ready .em-review[hidden],.em-ready [data-em-pane][hidden]{display:block!important}
+  .dt-studio .em-nav,.dt-studio .em-bottom,.dt-studio .em-tabs,.dt-studio .side{display:none!important}
+  .dt-studio .lay{display:block}
+  .dt-studio .em-activity{break-inside:avoid;margin-bottom:15px!important}
+}
