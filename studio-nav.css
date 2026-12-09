@@ -91,3 +91,4 @@
 .dt-studio .em-activity .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dt-studio .em-activity .g4 textarea{min-height:84px}
 .dt-studio .em-activity .mx{min-height:360px}
+.em-ready .em-tabs{grid-template-columns:repeat(var(--tabs,4),minmax(0,1fr))}
