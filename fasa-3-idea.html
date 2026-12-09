@@ -3,35 +3,290 @@
 <title>3 · Ideate · DT Studio</title>
 <meta name="description" content="Generate many ideas first, then pick the most impactful.">
 <meta property="og:type" content="website"><meta property="og:title" content="3 · Ideate · DT Studio"><meta property="og:description" content="Generate many ideas first, then pick the most impactful.">
-<!-- Tukar kepada URL penuh selepas deploy, cth: https://NAMA.github.io/NAMA-REPO/assets/og-dt.jpg -->
 <meta property="og:image" content="./assets/og-dt.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b10"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b10'/%3E%3Ctext x='10' y='44' font-family='Arial' font-weight='900' font-size='34' fill='white'%3Edt%3C/text%3E%3Ccircle cx='51' cy='42' r='5' fill='%23d4f53c'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kaushan+Script&display=swap"><link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script></head>
-<body data-lang="ms"><a class="skip" id="skip" href="#main"><span lang="ms">Langkau ke kandungan</span><span lang="en">Skip to content</span></a>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kaushan+Script&display=swap">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./studio-nav.css">
+<script src="./script.js" defer></script>
+<script src="./studio-nav.js" defer></script>
+</head>
+<body class="dt-studio" data-lang="ms"><a class="skip" id="skip" href="#main"><span lang="ms">Langkau ke kandungan</span><span lang="en">Skip to content</span></a>
 <header class="hd"><div class="wrap"><a class="logo" href="index.html" aria-label="DT Studio">dt<i>.</i></a>
-<nav class="nav" aria-label="Navigasi"><a href="index.html"><span lang="ms">Utama</span><span lang="en">Home</span></a><a href="fasa-1-empati.html"><span class="n">1</span><span lang="ms">Empati</span><span lang="en">Empathise</span></a><a href="fasa-2-definisi.html"><span class="n">2</span><span lang="ms">Definisi</span><span lang="en">Define</span></a><a href="fasa-3-idea.html" aria-current=page><span class="n">3</span><span lang="ms">Idea</span><span lang="en">Ideate</span></a><a href="fasa-4-prototaip.html"><span class="n">4</span><span lang="ms">Prototaip</span><span lang="en">Prototype</span></a><a href="fasa-5-uji.html"><span class="n">5</span><span lang="ms">Uji</span><span lang="en">Test</span></a><a href="ringkasan.html"><span lang="ms">Ringkasan</span><span lang="en">Summary</span></a></nav>
+<nav class="nav" aria-label="Navigasi"><a href="index.html"><span lang="ms">Utama</span><span lang="en">Home</span></a><a href="fasa-1-empati.html"><span class="n">1</span><span lang="ms">Empati</span><span lang="en">Empathise</span></a><a href="fasa-2-definisi.html"><span class="n">2</span><span lang="ms">Definisi</span><span lang="en">Define</span></a><a href="fasa-3-idea.html" aria-current="page"><span class="n">3</span><span lang="ms">Idea</span><span lang="en">Ideate</span></a><a href="fasa-4-prototaip.html"><span class="n">4</span><span lang="ms">Prototaip</span><span lang="en">Prototype</span></a><a href="fasa-5-uji.html"><span class="n">5</span><span lang="ms">Uji</span><span lang="en">Test</span></a><a href="ringkasan.html"><span lang="ms">Ringkasan</span><span lang="en">Summary</span></a></nav>
 <div class="hd-r"><a class="gchip" id="gchip" href="daftar.html">Daftar kumpulan</a><span class="prog"><span lang="ms">Siap</span><span lang="en">Done</span> <b>0</b>/5</span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="true">BM</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></div></header>
+
 <main id="main">
 <section class="ph a-pink has-cover"><img class="cov" src="./assets/cover-ideate.webp" alt="" width="1100" height="619" fetchpriority="high"><div class="wrap"><span class="big-n" aria-hidden="true">03</span>
 <div class="crumb"><a href="index.html"><span lang="ms">Utama</span><span lang="en">Home</span></a> / <span lang="ms">Fasa</span><span lang="en">Stage</span> 3 <span lang="ms">daripada</span><span lang="en">of</span> 5</div>
-<h1><span class="brush">3.</span><span lang="ms">Idea</span><span lang="en">Ideate</span></h1><p class="goal"><span lang="ms">Jana banyak idea dahulu, kemudian pilih yang paling berimpak.</span><span lang="en">Generate many ideas first, then pick the most impactful.</span></p>
-<div class="meta"><span><span lang="ms">Trainer</span><span lang="en">Trainer</span>: Puan Razimah (JKE)</span><span><span lang="ms">Hasil</span><span lang="en">Output</span>: <span lang="ms">Matriks idea</span><span lang="en">Idea matrix</span></span><span id="grpName"></span></div></div></section>
-<div class="lay"><aside class="side"><div class="pan"><h2><span lang="ms">Apa nak buat</span><span lang="en">What to do</span></h2><ol class="steps"><li><span><span lang="ms">Baca HMW anda, kemudian tulis 8 idea tanpa menilai.</span><span lang="en">Read your HMW, then write 8 ideas with no judging.</span></span></li><li><span><span lang="ms">Seret setiap idea ke matriks impak dan usaha.</span><span lang="en">Drag each idea onto the impact and effort matrix.</span></span></li><li><span><span lang="ms">Bincang dan pilih satu idea.</span><span lang="en">Discuss and choose one idea.</span></span></li><li><span><span lang="ms">Tulis kenapa anda memilihnya.</span><span lang="en">Write down why you chose it.</span></span></li></ol></div>
-<div class="pan flat"><h2><span lang="ms">Semak sebelum teruskan</span><span lang="en">Check before moving on</span></h2><label class="chk"><input type="checkbox" data-k="c3_0"><span><span lang="ms">Sekurang-kurangnya 8 idea ditulis</span><span lang="en">At least 8 ideas written</span></span></label><label class="chk"><input type="checkbox" data-k="c3_1"><span><span lang="ms">Semua idea diletakkan dalam matriks</span><span lang="en">All ideas placed on the matrix</span></span></label><label class="chk"><input type="checkbox" data-k="c3_2"><span><span lang="ms">Satu idea dipilih</span><span lang="en">One idea chosen</span></span></label><label class="chk"><input type="checkbox" data-k="c3_3"><span><span lang="ms">Sebab pilihan ditulis</span><span lang="en">Reason written</span></span></label></div><div class="tip"><div><b><span lang="ms">Nota untuk anda</span><span lang="en">A note for you</span></b><p><span lang="ms">Kuantiti dahulu, kualiti kemudian. Idea terbaik selalunya datang selepas idea ke-5 apabila yang “selamat” sudah habis.</span><span lang="en">Quantity first, quality later. The best ideas often show up after idea five, once the “safe” ones run out.</span></p></div></div></aside><div class="main"><details class="pan case"><summary><h2><span lang="ms">Templat dan contoh sesi</span><span lang="en">Templates and session examples</span></h2></summary><p class="hint" style="margin-top:0"><span lang="ms">Tiga lembaran kerja untuk fasa Ideate. Sentuh gambar untuk saiz penuh, kemudian lukis semula di kertas kumpulan anda.</span><span lang="en">Three worksheets for the Ideate stage. Tap an image for full size, then redraw it on your team paper.</span></p><div class="cg"><figure><a href="./assets/ideate-30-circles.webp" target="_blank" rel="noopener"><img loading="lazy" src="./assets/ideate-30-circles.webp" alt="1. 30 Circles"></a><figcaption><b><span lang="ms">1. 30 bulatan</span><span lang="en">1. 30 Circles</span></b><span lang="ms">Ubah bulatan kepada seberapa banyak idea dalam 3 minit.</span><span lang="en">Turn circles into as many ideas as you can in 3 minutes.</span></figcaption></figure><figure><a href="./assets/ideate-selection-scene.webp" target="_blank" rel="noopener"><img loading="lazy" src="./assets/ideate-selection-scene.webp" alt="A team at work"></a><figcaption><b><span lang="ms">Kumpulan di meja</span><span lang="en">A team at work</span></b><span lang="ms">Isi bulatan bersama-sama, jangan menilai dahulu.</span><span lang="en">Fill the circles together; do not judge yet.</span></figcaption></figure><figure><a href="./assets/ideate-selection.webp" target="_blank" rel="noopener"><img loading="lazy" src="./assets/ideate-selection.webp" alt="2. Idea selection"></a><figcaption><b><span lang="ms">2. Pilih idea</span><span lang="en">2. Idea selection</span></b><span lang="ms">Beri markah: impak, kebolehlaksanaan, nilai pengguna, keunikan.</span><span lang="en">Score: impact, feasibility, user value, novelty.</span></figcaption></figure><figure><a href="./assets/ideate-teamwork.webp" target="_blank" rel="noopener"><img loading="lazy" src="./assets/ideate-teamwork.webp" alt="3. Teamwork canvas"></a><figcaption><b><span lang="ms">3. Kanvas kerja berpasukan</span><span lang="en">3. Teamwork canvas</span></b><span lang="ms">Matlamat, peranan, tugasan, garis masa dan tindakan seterusnya.</span><span lang="en">Goal, roles, tasks, timeline and next action.</span></figcaption></figure><figure><a href="./assets/ideate-teamwork-scene.webp" target="_blank" rel="noopener"><img loading="lazy" src="./assets/ideate-teamwork-scene.webp" alt="Team board"></a><figcaption><b><span lang="ms">Papan kumpulan</span><span lang="en">Team board</span></b><span lang="ms">Letakkan pernyataan masalah, bulatan dan pilihan idea di dinding.</span><span lang="en">Put the problem statement, circles and idea choice on the wall.</span></figcaption></figure></div></details><div class="pan"><h2><span lang="ms">Cabaran kita</span><span lang="en">Our challenge</span></h2><div class="live" style="margin-top:0"><mark class="b" data-bind="hmw_pick" data-fb-ms="Bagaimana kita boleh…? (isi di fasa 2)" data-fb-en="How might we…? (fill in stage 2)"></mark></div></div>
-<div class="pan"><h2><span lang="ms">1. Crazy 8: lapan idea</span><span lang="en">1. Crazy 8: eight ideas</span></h2>
-<p class="hint" style="margin-top:0"><span lang="ms">Tetapkan pemasa 8 minit. Jangan kritik. Idea pelik pun dialu-alukan.</span><span lang="en">Set an 8-minute timer. No criticism. Weird ideas are welcome.</span></p>
-<div class="g4"><div class="sticky"><b>#1</b><textarea data-k="idea1" data-ph-ms="Idea ringkas" data-ph-en="Short idea"></textarea></div><div class="sticky"><b>#2</b><textarea data-k="idea2" data-ph-ms="Idea ringkas" data-ph-en="Short idea"></textarea></div><div class="sticky"><b>#3</b><textarea data-k="idea3" data-ph-ms="Idea ringkas" data-ph-en="Short idea"></textarea></div><div class="sticky"><b>#4</b><textarea data-k="idea4" data-ph-ms="Idea ringkas" data-ph-en="Short idea"></textarea></div><div class="sticky"><b>#5</b><textarea data-k="idea5" data-ph-ms="Idea ringkas" data-ph-en="Short idea"></textarea></div><div class="sticky"><b>#6</b><textarea data-k="idea6" data-ph-ms="Idea ringkas" data-ph-en="Short idea"></textarea></div><div class="sticky"><b>#7</b><textarea data-k="idea7" data-ph-ms="Idea ringkas" data-ph-en="Short idea"></textarea></div><div class="sticky"><b>#8</b><textarea data-k="idea8" data-ph-ms="Idea ringkas" data-ph-en="Short idea"></textarea></div></div>
-<div class="prompt"><header><span><span lang="ms">Prompt AI: bantu brainstorm</span><span lang="en">AI prompt: brainstorm help</span></span><button class="btn sm pk" type="button" data-copy="p3a"><span lang="ms">Salin</span><span lang="en">Copy</span></button></header><pre id="p3a"><span lang="ms">Cabaran kumpulan saya: "<mark class="b" data-bind="hmw_pick" data-fb-ms="[HMW]" data-fb-en="[HMW]"></mark>". Pengguna: <mark class="b" data-bind="user" data-fb-ms="[pengguna]" data-fb-en="[user]"></mark>. Beri 10 idea berbeza, termasuk 3 idea yang pelik tetapi mungkin berguna. Satu baris setiap idea, tanpa penerangan panjang.</span><span lang="en">My team’s challenge: "<mark class="b" data-bind="hmw_pick" data-fb-ms="[HMW]" data-fb-en="[HMW]"></mark>". User: <mark class="b" data-bind="user" data-fb-ms="[pengguna]" data-fb-en="[user]"></mark>. Give 10 different ideas, including 3 weird but possibly useful ones. One line per idea, no long explanations.</span></pre></div></div>
-<div class="pan"><h2><span lang="ms">2. Matriks impak dan usaha</span><span lang="en">2. Impact and effort matrix</span></h2>
-<p class="hint" style="margin-top:0"><span lang="ms">Seret nota ke petak yang sesuai. Nota muncul apabila anda menulis idea di atas.</span><span lang="en">Drag each sticky into the right box. Stickies appear when you write ideas above.</span></p>
-<div class="mx" id="mx"><div class="ql"><span lang="ms">Menang cepat</span><span lang="en">Quick wins</span></div><div class="ql"><span lang="ms">Projek besar</span><span lang="en">Major projects</span></div><div class="ql"><span lang="ms">Pengisi</span><span lang="en">Fill-ins</span></div><div class="ql"><span lang="ms">Elakkan</span><span lang="en">Skip</span></div>
-<div id="mxEmpty" style="position:absolute;inset:0;display:grid;place-items:center;font-weight:700;opacity:.5;text-align:center;padding:20px"><span lang="ms">Tulis idea di atas dahulu.</span><span lang="en">Write ideas above first.</span></div></div>
-<div class="axis"><span>← <span lang="ms">Usaha rendah</span><span lang="en">Low effort</span></span><span><span lang="ms">Usaha tinggi</span><span lang="en">High effort</span> →</span></div>
-<div class="axis" style="margin-top:0"><span>↑ <span lang="ms">Impak tinggi (atas)</span><span lang="en">High impact (top)</span></span><span><span lang="ms">Impak rendah (bawah)</span><span lang="en">Low impact (bottom)</span> ↓</span></div>
-<div class="live" id="quad" style="font-size:.9rem;font-weight:600"></div></div>
-<div class="pan"><h2><span lang="ms">3. Idea terpilih</span><span lang="en">3. Chosen idea</span></h2>
-<label class="f" for="f-chosen"><span lang="ms">Idea yang kumpulan pilih</span><span lang="en">The idea your team chose</span></label><input type="text" data-k="chosen" id="f-chosen" data-ph-ms="Satu ayat jelas" data-ph-en="One clear sentence">
-<label class="f" for="f-chosen_why"><span lang="ms">Kenapa idea ini?</span><span lang="en">Why this idea?</span></label><textarea data-k="chosen_why" id="f-chosen_why" data-ph-ms="Impak, usaha dan keperluan pengguna" data-ph-en="Impact, effort and user need"></textarea></div>
-<div class="pan flat no-print"><div class="stg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="nxt" style="margin-top:14px"><a class="btn out sm" href="fasa-2-definisi.html">← <span lang="ms">Definisi</span><span lang="en">Define</span></a><button type="button" class="btn pk" data-done="3" aria-pressed="false"><span lang="ms">Tandakan fasa siap</span><span lang="en">Mark stage done</span></button><a class="btn dk sm" href="fasa-4-prototaip.html"><span lang="ms">Prototaip</span><span lang="en">Prototype</span> →</a></div></div>
-</div></div></main><footer class="ft"><div class="wrap ftg"><div><b>dt.</b> · DEE40202 · JKE Project 1<br>Politeknik Port Dickson</div><div class="ftt"><small><span lang="ms">Trainer</span><span lang="en">Trainers</span></small><ul><li><b>Puan Razimah</b> · JKE</li><li><b>Madam Julie</b> · JPA</li><li><b>Encik Hazree</b> · JKE</li><li><b>Madam Anne</b> · JKA</li></ul></div></div></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div></body></html>
+<h1><span class="brush">3.</span><span lang="ms">Idea</span><span lang="en">Ideate</span></h1><p class="goal"><span lang="ms">Jana banyak idea dahulu tanpa menghakimi, kemudian pilih yang paling berimpak dan praktikal.</span><span lang="en">Generate many ideas first without judging, then pick the most impactful and practical one.</span></p>
+<div class="meta"><span><span lang="ms">Trainer</span><span lang="en">Trainer</span>: Puan Razimah (JKE)</span><span><span lang="ms">Hasil</span><span lang="en">Output</span>: <span lang="ms">8 idea + Matriks Impak/Usaha</span><span lang="en">8 ideas + Impact/Effort Matrix</span></span><span id="grpName"></span></div></div></section>
+
+<div class="lay">
+<aside class="side">
+  <div class="pan">
+    <h2><span lang="ms">60 minit</span><span lang="en">60 minutes</span></h2>
+    <ol class="tl">
+      <li><a href="#i1"><b>1</b><span><small class="pp-phase"><span lang="ms">SEDIA · 1</span><span lang="en">PREPARE · 1</span></small><span lang="ms">Semak HMW &amp; pemanas 30 bulatan</span><span lang="en">Review HMW &amp; 30-circle warm-up</span></span><em>10 min</em></a></li>
+      <li><a href="#i2"><b>2</b><span><small class="pp-phase"><span lang="ms">LATIH · 2</span><span lang="en">PRACTICE · 2</span></small><span lang="ms">Crazy 8: jana 8 idea pantas</span><span lang="en">Crazy 8: generate 8 fast ideas</span></span><em>15 min</em></a></li>
+      <li><a href="#i3"><b>3</b><span><small class="pp-phase"><span lang="ms">BUAT · 3</span><span lang="en">DO · 3</span></small><span lang="ms">Susun dalam Matriks Impak/Usaha</span><span lang="en">Sort on Impact/Effort Matrix</span></span><em>20 min</em></a></li>
+      <li><a href="#i4"><b>4</b><span><small class="pp-phase"><span lang="ms">BUAT · 4</span><span lang="en">DO · 4</span></small><span lang="ms">Pilih 1 idea &amp; justifikasi JKE</span><span lang="en">Pick 1 idea &amp; JKE rationale</span></span><em>15 min</em></a></li>
+    </ol>
+  </div>
+  <div class="tip"><div><b><span lang="ms">Petua Crazy 8</span><span lang="en">Crazy 8 Tip</span></b><p><span lang="ms">Kuantiti dahulu, kualiti kemudian! Jangan kritik idea kawan semasa 8 minit pertama. Idea paling kreatif selalunya muncul selepas idea ke-5.</span><span lang="en">Quantity first, quality later! Do not judge teammates' ideas during the first 8 minutes. The best ideas usually appear after idea #5.</span></p></div></div>
+</aside>
+
+<div class="main">
+  <!-- Sticky Top Deck Navigator -->
+  <section aria-label="Activity navigation" class="em-nav no-print">
+    <div class="em-top">
+      <div><small>PHASE 03 / IDEATE · JKE</small><strong aria-live="polite" id="em-status"></strong></div>
+      <button aria-pressed="false" class="em-mode" id="em-mode" type="button"><span lang="ms">Mod trainer</span><span lang="en">Trainer mode</span></button>
+    </div>
+    <div class="pp-stages">
+      <button data-pp-jump="0" type="button">01 · <span lang="ms">SEDIA</span><span lang="en">PREPARE</span></button>
+      <button data-pp-jump="1" type="button">02 · <span lang="ms">LATIH</span><span lang="en">PRACTICE</span></button>
+      <button data-pp-jump="2" type="button">03 · <span lang="ms">BUAT</span><span lang="en">DO</span></button>
+    </div>
+    <div aria-label="Activity progress" class="em-progress" id="em-progress"></div>
+    <div class="em-selectrow"><select aria-label="Choose activity" id="em-select"></select><span id="em-count"></span></div>
+  </section>
+
+  <!-- STEP 1: REVIEW HMW & WARM-UP -->
+  <div class="pan em-activity" id="i1">
+    <h2 tabindex="-1"><small class="pp-phase"><span lang="ms">SEDIA · 1</span><span lang="en">PREPARE · 1</span></small><span lang="ms">Kunci cabaran HMW &amp; pemanas otak</span><span lang="en">Lock HMW challenge &amp; brain warm-up</span> · 10 min</h2>
+    <div aria-label="Activity views" class="em-tabs" role="group">
+      <button data-em-tab="learn" type="button">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></button>
+      <button data-em-tab="example" type="button">02 <span lang="ms">Contoh</span><span lang="en">Example</span></button>
+      <button data-em-tab="do" type="button">03 <span lang="ms">Buat</span><span lang="en">Do</span></button>
+      <button data-em-tab="outcome" type="button">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></button>
+    </div>
+    <div class="a3">
+      <div class="a3c l" data-em-pane="learn">
+        <span class="lb">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></span>
+        <p><span lang="ms">Sebelum menjana idea, baca semula soalan <b>How Might We (HMW)</b> daripada Fasa 2. Pastikan setiap idea yang anda tulis nanti menjawab terus keperluan pengguna tersebut.</span><span lang="en">Before brainstorming, re-read your chosen <b>How Might We (HMW)</b> question from Stage 2. Make sure every idea directly answers that user need.</span></p>
+        <div class="live" style="margin-top:10px"><span lang="ms">Cabaran HMW anda (Fasa 2):</span><span lang="en">Your HMW challenge (Stage 2):</span><br><mark class="b" data-bind="hmw_pick" data-fb-ms="Bagaimana kita boleh…? (isi di fasa 2)" data-fb-en="How might we…? (fill in stage 2)"></mark></div>
+      </div>
+      <div class="a3c em-example" data-em-pane="example">
+        <span class="lb">02 <span lang="ms">Contoh Cabaran: MakCik Aminah</span><span lang="en">Example Challenge: MakCik Aminah</span></span>
+        <div class="live" style="margin-top:0">
+          <b>HMW MakCik Aminah:</b> <span lang="ms">Bagaimanakah kita boleh membolehkan MakCik Aminah mengemop dan mengeringkan lantai dalam posisi berdiri tegak tanpa beban pada belakangnya?</span><span lang="en">How might we allow MakCik Aminah to mop and dry her floors while standing upright with zero strain on her back?</span>
+        </div>
+        <figure class="ex"><a href="./assets/ideate-30-circles.webp" target="_blank" rel="noopener"><img loading="lazy" src="./assets/ideate-30-circles.webp" alt="30 Circles warm-up"></a></figure>
+      </div>
+      <div class="a3c d" data-em-pane="do">
+        <span class="lb">03 <span lang="ms">Buat Bersama Kumpulan</span><span lang="en">Do With Your Group</span></span>
+        <ol class="steps">
+          <li><span><span lang="ms"><b>Pemanas 3 Minit (30 Bulatan):</b> Lukis 10–15 bulatan di atas kertas kosong dan tukarkan kepada objek harian berbeza dalam 3 minit untuk melonggarkan pemikiran.</span><span lang="en"><b>3-Minute Warm-Up (30 Circles):</b> Draw 10–15 circles on blank paper and turn them into different everyday objects in 3 minutes to loosen up.</span></span></li>
+          <li><span><span lang="ms"><b>Contoh bulatan:</b> bulatan jadi jam, roda, muka senyum, biskut, bola, mop. Tiada jawapan salah—yang penting laju!</span><span lang="en"><b>Circle examples:</b> a clock, wheel, smiley, biscuit, ball, mop. No wrong answers—speed matters!</span></span></li>
+          <li><span><span lang="ms"><b>Baca HMW Bersama:</b> Pastikan semua ahli bersetuju dengan sasaran pengguna sebelum memulakan Crazy 8.</span><span lang="en"><b>Read HMW Aloud:</b> Confirm everyone agrees on the target user before starting Crazy 8.</span></span></li>
+        </ol>
+      </div>
+      <div class="a3c o" data-em-pane="outcome">
+        <span class="lb">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></span>
+        <label class="chk"><input type="checkbox" data-k="id_warmup"><span><span lang="ms">Cabaran HMW disemak dan pemanas minda selesai</span><span lang="en">HMW challenge reviewed and brain warm-up completed</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: CRAZY 8 BRAINSTORMING -->
+  <div class="pan em-activity" id="i2">
+    <h2 tabindex="-1"><small class="pp-phase"><span lang="ms">LATIH · 2</span><span lang="en">PRACTICE · 2</span></small><span lang="ms">Crazy 8: Jana 8 idea dalam 8 minit</span><span lang="en">Crazy 8: Generate 8 ideas in 8 minutes</span> · 15 min</h2>
+    <div aria-label="Activity views" class="em-tabs" role="group">
+      <button data-em-tab="learn" type="button">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></button>
+      <button data-em-tab="example" type="button">02 <span lang="ms">Contoh</span><span lang="en">Example</span></button>
+      <button data-em-tab="do" type="button">03 <span lang="ms">Buat</span><span lang="en">Do</span></button>
+      <button data-em-tab="outcome" type="button">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></button>
+    </div>
+    <div class="a3">
+      <div class="a3c l" data-em-pane="learn">
+        <span class="lb">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></span>
+        <p><span lang="ms">Setiap idea mesti berbeza—gabungkan penyelesaian <b>mekanikal ringkas</b>, <b>ergonomik</b>, <b>elektronik/sensor voltan rendah</b>, dan <b>1–2 idea berani/pelik</b>. Gunakan pemasa 8 minit di tab <i>Buat</i>.</span><span lang="en">Make every idea distinct—mix <b>simple mechanical</b>, <b>ergonomic</b>, <b>low-voltage sensor/motor</b>, and <b>1–2 wild ideas</b>. Use the 8-minute timer in the <i>Do</i> tab.</span></p>
+      <div class="em-note"><span lang="ms"><b>3 peraturan:</b> (1) Satu idea sehari satu ayat pendek. (2) Jangan kritik kawan. (3) Idea pelik dialu-alukan. Setiap ahli tulis idea sendiri dahulu, kemudian kumpulkan 8 yang terbaik.</span><span lang="en"><b>3 rules:</b> (1) One short sentence per idea. (2) Never criticise teammates. (3) Wild ideas are welcome. Everyone writes alone first, then the team collects the best 8.</span></div>
+      </div>
+      <div class="a3c em-example" data-em-pane="example">
+        <span class="lb">02 <span lang="ms">Contoh 8 Idea: MakCik Aminah</span><span lang="en">Example 8 Ideas: MakCik Aminah</span></span>
+        <div class="g2" style="font-size:.9rem">
+          <div class="sticky"><b>#1</b> <span lang="ms">Mop beroda dengan tuil perah berdiri pada pemegang.</span><span lang="en">Wheeled mop with standing squeeze lever on handle.</span></div>
+          <div class="sticky"><b>#2</b> <span lang="ms">Kepala mop dwi-sisi (pad basah + pad kering pusing kaki).</span><span lang="en">Dual-sided mop head (wet wash + foot-flip dry pad).</span></div>
+          <div class="sticky"><b>#3</b> <span lang="ms">Penunjuk warna kelembapan pada pad supaya tahu bila perlu bilas.</span><span lang="en">Colour moisture strip on pad showing when to rinse.</span></div>
+          <div class="sticky"><b>#4</b> <span lang="ms">Baldi beroda dengan pedal kaki untuk perah tanpa tunduk.</span><span lang="en">Wheeled bucket with foot-pedal wringer (no bending).</span></div>
+          <div class="sticky"><b>#5</b> <span lang="ms">Selipar pengering mikrofiber untuk lap lantai sambil berjalan.</span><span lang="en">Microfiber drying slippers to buff floors while walking.</span></div>
+          <div class="sticky"><b>#6</b> <span lang="ms">Pengikis getah + penyembur air terbina pada batang mop.</span><span lang="en">Built-in water spray trigger + squeegee on mop pole.</span></div>
+          <div class="sticky"><b>#7</b> <span lang="ms">Sensor halangan ultrasonik mudah pada mop untuk elak perabot.</span><span lang="en">Simple ultrasonic bumper alert on mop to avoid furniture.</span></div>
+          <div class="sticky"><b>#8</b> <span lang="ms">Kipas pengering lantai mini boleh tanggal pada batang mop.</span><span lang="en">Detachable mini floor-drying fan clipped to mop pole.</span></div>
+        </div>
+      </div>
+      <div class="a3c d" data-em-pane="do">
+        <span class="lb">03 <span lang="ms">Buat Bersama Kumpulan</span><span lang="en">Do With Your Group</span></span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bk);color:#fff;padding:10px 14px;border-radius:8px;margin-bottom:14px">
+          <strong style="color:var(--lime);font-size:1.2rem;font-variant-numeric:tabular-nums" id="c8-clock">08:00</strong>
+          <button class="btn sm pk" id="c8-start" type="button"><span lang="ms">Mula / Jeda</span><span lang="en">Start / Pause</span></button>
+          <button class="btn out sm" id="c8-reset" style="color:#fff" type="button"><span lang="ms">Set semula</span><span lang="en">Reset</span></button>
+          <span class="hint" id="c8-hint" style="color:#ffffffb8;margin:0"></span>
+        </div>
+        <p class="live" id="idea-count" style="margin:0 0 12px;font-weight:700"></p>
+        <div class="g4">
+          <div class="sticky"><b>#1</b><textarea data-k="idea1" data-ph-ms="Idea ringkas 1" data-ph-en="Short idea 1"></textarea></div>
+          <div class="sticky"><b>#2</b><textarea data-k="idea2" data-ph-ms="Idea ringkas 2" data-ph-en="Short idea 2"></textarea></div>
+          <div class="sticky"><b>#3</b><textarea data-k="idea3" data-ph-ms="Idea ringkas 3" data-ph-en="Short idea 3"></textarea></div>
+          <div class="sticky"><b>#4</b><textarea data-k="idea4" data-ph-ms="Idea ringkas 4" data-ph-en="Short idea 4"></textarea></div>
+          <div class="sticky"><b>#5</b><textarea data-k="idea5" data-ph-ms="Idea ringkas 5" data-ph-en="Short idea 5"></textarea></div>
+          <div class="sticky"><b>#6</b><textarea data-k="idea6" data-ph-ms="Idea ringkas 6" data-ph-en="Short idea 6"></textarea></div>
+          <div class="sticky"><b>#7</b><textarea data-k="idea7" data-ph-ms="Idea pelik / berani 7" data-ph-en="Wild / bold idea 7"></textarea></div>
+          <div class="sticky"><b>#8</b><textarea data-k="idea8" data-ph-ms="Idea pelik / berani 8" data-ph-en="Wild / bold idea 8"></textarea></div>
+        </div>
+        <div class="prompt"><header><span><span lang="ms">Prompt AI: bantu tambah variasi idea</span><span lang="en">AI prompt: spark extra variations</span></span><button class="btn sm pk" type="button" data-copy="p3a"><span lang="ms">Salin</span><span lang="en">Copy</span></button></header><pre id="p3a"><span lang="ms">Cabaran kumpulan saya: "<mark class="b" data-bind="hmw_pick" data-fb-ms="[HMW]" data-fb-en="[HMW]"></mark>". Pengguna: <mark class="b" data-bind="user" data-fb-ms="[pengguna]" data-fb-en="[user]"></mark>. Beri 10 idea kejuruteraan dan ergonomik yang berbeza, termasuk 3 idea yang pelik tetapi mungkin berguna. Satu baris setiap idea, tanpa penerangan panjang.</span><span lang="en">My team’s challenge: "<mark class="b" data-bind="hmw_pick" data-fb-ms="[HMW]" data-fb-en="[HMW]"></mark>". User: <mark class="b" data-bind="user" data-fb-ms="[pengguna]" data-fb-en="[user]"></mark>. Give 10 different engineering and ergonomic ideas, including 3 weird but possibly useful ones. One line per idea, no long explanations.</span></pre></div>
+      </div>
+      <div class="a3c o" data-em-pane="outcome">
+        <span class="lb">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></span>
+        <label class="chk"><input type="checkbox" data-k="c3_0"><span><span lang="ms">Sekurang-kurangnya 8 idea berbeza telah ditulis</span><span lang="en">At least 8 distinct ideas written</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: IMPACT & EFFORT MATRIX -->
+  <div class="pan em-activity" id="i3">
+    <h2 tabindex="-1"><small class="pp-phase"><span lang="ms">BUAT · 3</span><span lang="en">DO · 3</span></small><span lang="ms">Susun idea dalam Matriks Impak &amp; Usaha</span><span lang="en">Sort ideas on the Impact &amp; Effort Matrix</span> · 20 min</h2>
+    <div aria-label="Activity views" class="em-tabs" role="group">
+      <button data-em-tab="learn" type="button">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></button>
+      <button data-em-tab="example" type="button">02 <span lang="ms">Contoh</span><span lang="en">Example</span></button>
+      <button data-em-tab="do" type="button">03 <span lang="ms">Buat</span><span lang="en">Do</span></button>
+      <button data-em-tab="outcome" type="button">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></button>
+    </div>
+    <div class="a3">
+      <div class="a3c l" data-em-pane="learn">
+        <span class="lb">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></span>
+        <p><span lang="ms">Nilai setiap idea mengikut <b>Impak kepada pengguna</b> (atas = tinggi) dan <b>Usaha/kos membina prototaip hari ini</b> (kiri = rendah). Fokus pada petak kiri atas: <b>Menang Cepat (Quick Wins)</b>!</span><span lang="en">Rate each idea by <b>User Impact</b> (top = high) and <b>Effort/cost to prototype today</b> (left = low). Aim for the top-left quadrant: <b>Quick Wins</b>!</span></p>
+      </div>
+      <div class="a3c em-example" data-em-pane="example">
+        <span class="lb">02 <span lang="ms">Contoh Matriks: MakCik Aminah</span><span lang="en">Example Matrix: MakCik Aminah</span></span>
+        <ul>
+          <li><b><span lang="ms">Menang Cepat (Impak Tinggi, Usaha Rendah):</span><span lang="en">Quick Wins (High Impact, Low Effort):</span></b> <span lang="ms">#1 Tuil perah berdiri pada pemegang + #2 Kepala mop dwi-sisi basah/kering (mudah dibina guna PVC, kadbod &amp; span dalam 1 jam).</span><span lang="en">#1 Standing squeeze lever on handle + #2 Dual-sided wet/dry mop head (easy to build with PVC, cardboard &amp; sponge in 1 hour).</span></li>
+          <li><b><span lang="ms">Projek Besar (Impak Tinggi, Usaha Tinggi):</span><span lang="en">Major Projects (High Impact, High Effort):</span></b> <span lang="ms">#7 Penggera halangan ultrasonik pada mop (perlu masa pengaturcaraan dan pendawaian yang lama).</span><span lang="en">#7 Ultrasonic bumper alert on the mop (needs long coding &amp; wiring time).</span></li>
+        </ul>
+        <figure class="ex"><a href="./assets/ideate-selection.webp" target="_blank" rel="noopener"><img loading="lazy" src="./assets/ideate-selection.webp" alt="Idea selection matrix"></a></figure>
+      </div>
+      <div class="a3c d" data-em-pane="do">
+        <span class="lb">03 <span lang="ms">Buat Bersama Kumpulan</span><span lang="en">Do With Your Group</span></span>
+        <p class="hint" style="margin-top:0"><span lang="ms">Seret setiap nota lekat ke petak yang sesuai. Nota muncul automatik selepas anda menulis idea di Langkah 2.</span><span lang="en">Drag each sticky note into the right quadrant. Stickies appear automatically after you write ideas in Step 2.</span></p>
+        <ol class="steps"><li><span><span lang="ms">Sentuh dan seret satu nota ke petak yang sesuai. Mulakan dengan idea yang paling mudah dibina.</span><span lang="en">Touch and drag one sticky to a quadrant. Start with the easiest idea to build.</span></span></li><li><span><span lang="ms">Bincang 1 minit setiap nota: "Berapa besar impak kepada MakCik/Pakcik kita? Boleh bina hari ini?"</span><span lang="en">Discuss each sticky for 1 minute: "How big is the impact on our user? Can we build it today?"</span></span></li><li><span><span lang="ms">Tulis nombor idea dalam petak Menang Cepat sebagai senarai pendek (maksimum 3).</span><span lang="en">Shortlist the Quick Wins ideas (max 3).</span></span></li></ol>
+        <div class="mx" id="mx">
+          <div class="ql"><span lang="ms">Menang cepat</span><span lang="en">Quick wins</span></div>
+          <div class="ql"><span lang="ms">Projek besar</span><span lang="en">Major projects</span></div>
+          <div class="ql"><span lang="ms">Pengisi</span><span lang="en">Fill-ins</span></div>
+          <div class="ql"><span lang="ms">Elakkan</span><span lang="en">Skip</span></div>
+          <div id="mxEmpty" style="position:absolute;inset:0;display:grid;place-items:center;font-weight:700;opacity:.5;text-align:center;padding:20px"><span lang="ms">Tulis idea di Langkah 2 dahulu.</span><span lang="en">Write ideas in Step 2 first.</span></div>
+        </div>
+        <div class="axis"><span>← <span lang="ms">Usaha rendah</span><span lang="en">Low effort</span></span><span><span lang="ms">Usaha tinggi</span><span lang="en">High effort</span> →</span></div>
+        <div class="axis" style="margin-top:0"><span>↑ <span lang="ms">Impak tinggi (atas)</span><span lang="en">High impact (top)</span></span><span><span lang="ms">Impak rendah (bawah)</span><span lang="en">Low impact (bottom)</span> ↓</span></div>
+        <div class="live" id="quad" style="font-size:.9rem;font-weight:600"></div>
+      </div>
+      <div class="a3c o" data-em-pane="outcome">
+        <span class="lb">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></span>
+        <label class="chk"><input type="checkbox" data-k="c3_1"><span><span lang="ms">Semua 8 idea telah disusun dalam matriks impak dan usaha</span><span lang="en">All 8 ideas placed on the impact and effort matrix</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: PICK FINAL IDEA & RATIONALE -->
+  <div class="pan em-activity" id="i4">
+    <h2 tabindex="-1"><small class="pp-phase"><span lang="ms">BUAT · 4</span><span lang="en">DO · 4</span></small><span lang="ms">Pilih 1 idea terbaik &amp; tulis justifikasi</span><span lang="en">Pick 1 best idea &amp; write your rationale</span> · 15 min</h2>
+    <div aria-label="Activity views" class="em-tabs" role="group">
+      <button data-em-tab="learn" type="button">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></button>
+      <button data-em-tab="example" type="button">02 <span lang="ms">Contoh</span><span lang="en">Example</span></button>
+      <button data-em-tab="do" type="button">03 <span lang="ms">Buat</span><span lang="en">Do</span></button>
+      <button data-em-tab="outcome" type="button">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></button>
+    </div>
+    <div class="a3">
+      <div class="a3c l" data-em-pane="learn">
+        <span class="lb">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></span>
+        <p><span lang="ms">Pilih satu konsep daripada petak <b>Menang Cepat</b> (atau gabungan 2 idea ringkas) yang paling menyelesaikan masalah pengguna dan boleh dibina sebagai prototaip selamat dalam Fasa 4.</span><span lang="en">Pick one concept from <b>Quick Wins</b> (or combine 2 simple ideas) that best solves the user's pain point and can be safely prototyped in Stage 4.</span></p>
+      </div>
+      <div class="a3c em-example" data-em-pane="example">
+        <span class="lb">02 <span lang="ms">Contoh Pilihan: MakCik Aminah</span><span lang="en">Example Choice: MakCik Aminah</span></span>
+        <div class="live" style="margin-top:0;font-size:.98rem">
+          <b><span lang="ms">Idea Terpilih:</span><span lang="en">Chosen Idea:</span></b> <span lang="ms">Mop berdiri dwi-sisi (pad basah + pad kering) dengan tuil perah gelangsar pada pemegang paras pinggang.</span><span lang="en">Dual-sided upright mop (wet wash + dry buff pad) with a waist-height sliding squeeze lever.</span><br><br>
+          <b><span lang="ms">Sebab:</span><span lang="en">Reason:</span></b> <span lang="ms">Menghapuskan keperluan membongkok dan memerah dengan tangan, mengurangkan risiko lantai licin, dan mudah dibina menggunakan paip PVC, kadbod dan span.</span><span lang="en">Eliminates bending and manual wringing, reduces wet-floor slip hazards, and is easy to prototype with PVC pipe, cardboard, and sponge.</span>
+        </div>
+      </div>
+      <div class="a3c d" data-em-pane="do">
+        <span class="lb">03 <span lang="ms">Buat Bersama Kumpulan</span><span lang="en">Do With Your Group</span></span>
+        <p class="hint" style="margin-top:0"><span lang="ms">Uji idea anda dengan 3 soalan sebelum menulis:</span><span lang="en">Test your idea with 3 questions before writing:</span></p>
+        <label class="chk"><input type="checkbox" data-k="id_crit1"><span><span lang="ms">Menjawab HMW dan keperluan pengguna sebenar</span><span lang="en">Answers the HMW and the real user need</span></span></label>
+        <label class="chk"><input type="checkbox" data-k="id_crit2"><span><span lang="ms">Boleh dibina sebagai prototaip kasar dalam masa kurang 2 jam</span><span lang="en">Can be built as a rough prototype in under 2 hours</span></span></label>
+        <label class="chk"><input type="checkbox" data-k="id_crit3"><span><span lang="ms">Selamat (tiada AC 240V, voltan rendah ≤12V sahaja)</span><span lang="en">Safe (no 240V AC, low voltage ≤12V only)</span></span></label>
+        <label class="f" for="f-chosen"><span lang="ms">Idea yang kumpulan pilih (untuk dibina di Fasa 4: Prototaip)</span><span lang="en">The idea your team chose (to build in Stage 4: Prototype)</span></label>
+        <input type="text" data-k="chosen" id="f-chosen" data-ph-ms="Satu ayat jelas menerangkan konsep penyelesaian" data-ph-en="One clear sentence describing the solution concept">
+        <label class="f" for="f-chosen_why"><span lang="ms">Justifikasi: Kenapa idea ini dipilih?</span><span lang="en">Rationale: Why did your team choose this idea?</span></label>
+        <textarea data-k="chosen_why" id="f-chosen_why" data-ph-ms="Contoh: Idea ini membantu pengguna kerana… Ia mudah dibina kerana… Ia selamat kerana…" data-ph-en="Example: This helps the user because… It is easy to build because… It is safe because…"></textarea>
+        <div class="prompt"><header><span><span lang="ms">Prompt AI: semak idea terpilih</span><span lang="en">AI prompt: stress-test your idea</span></span><button class="btn sm pk" type="button" data-copy="p3b"><span lang="ms">Salin</span><span lang="en">Copy</span></button></header><pre id="p3b"><span lang="ms">Idea kumpulan saya: "<mark class="b" data-bind="chosen" data-fb-ms="[idea]" data-fb-en="[idea]"></mark>" untuk menjawab: "<mark class="b" data-bind="hmw_pick" data-fb-ms="[HMW]" data-fb-en="[HMW]"></mark>". Beri 3 risiko keselamatan, 3 kelemahan dan 3 cara mudah membina prototaip kasar menggunakan kadbod, paip PVC atau voltan rendah (maksimum 12V). Jawab ringkas dalam Bahasa Malaysia.</span><span lang="en">My team's idea: "<mark class="b" data-bind="chosen" data-fb-ms="[idea]" data-fb-en="[idea]"></mark>" to answer: "<mark class="b" data-bind="hmw_pick" data-fb-ms="[HMW]" data-fb-en="[HMW]"></mark>". Give 3 safety risks, 3 weaknesses and 3 easy ways to build a rough prototype with cardboard, PVC pipe or low voltage (max 12V). Keep it short.</span></pre></div>
+      </div>
+      <div class="a3c o" data-em-pane="outcome">
+        <span class="lb">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></span>
+        <label class="chk"><input type="checkbox" data-k="c3_2"><span><span lang="ms">Satu idea dipilih bersama kumpulan</span><span lang="en">One idea chosen by the team</span></span></label>
+        <label class="chk"><input type="checkbox" data-k="c3_3"><span><span lang="ms">Sebab dan justifikasi pilihan ditulis</span><span lang="en">Reason and rationale written</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Review Card -->
+  <div class="pan flat em-review" id="review">
+    <h2><span lang="ms">Semakan akhir Fasa 3: Idea</span><span lang="en">Final review Stage 3: Ideate</span></h2>
+    <p><span lang="ms">Pastikan 8 idea telah disusun dan 1 idea terbaik dipilih sebelum mula membina di Fasa 4.</span><span lang="en">Make sure 8 ideas are sorted and 1 best idea is chosen before building in Stage 4.</span></p>
+    <div class="pan flat"><h2><span lang="ms">Senarai semak</span><span lang="en">Checklist</span></h2>
+      <p class="hint"><span lang="ms">Tandakan setiap item dalam kad Hasil langkah berkaitan.</span><span lang="en">Tick each item in the Outcome card of its step.</span></p>
+      <p class="live" id="rv-count" data-pfx="c3_" style="font-weight:700"></p>
+    </div>
+    <div class="stg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nxt" style="margin-top:14px">
+      <a class="btn out sm" href="fasa-2-definisi.html">← <span lang="ms">Definisi</span><span lang="en">Define</span></a>
+      <button type="button" class="btn pk" data-done="3" aria-pressed="false"><span lang="ms">Tandakan fasa siap</span><span lang="en">Mark stage done</span></button>
+      <a class="btn dk sm" href="fasa-4-prototaip.html"><span lang="ms">Prototaip</span><span lang="en">Prototype</span> →</a>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Thumb Bar -->
+  <nav aria-label="Activity controls" class="em-bottom no-print">
+    <button id="em-prev" type="button">← <span lang="ms">Kembali</span><span lang="en">Previous</span></button>
+    <label class="em-complete"><input id="em-done" type="checkbox"><span lang="ms">Aktiviti siap</span><span lang="en">Activity complete</span></label>
+    <button id="em-next" type="button"><span lang="ms">Seterusnya</span><span lang="en">Next activity</span> →</button>
+  </nav>
+</div>
+</div>
+</main>
+
+<footer class="ft"><div class="wrap ftg"><div><b>dt.</b> · DEE40202 · JKE Project 1<br>Politeknik Port Dickson</div><div class="ftt"><small><span lang="ms">Trainer</span><span lang="en">Trainers</span></small><ul><li><b>Puan Razimah</b> · JKE</li><li><b>Madam Julie</b> · JPA</li><li><b>Encik Hazree</b> · JKE</li><li><b>Madam Anne</b> · JKA</li></ul></div></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  let sec = 480, timer = null;
+  const $ = id => document.getElementById(id);
+  const clock = $('c8-clock'), startBtn = $('c8-start'), resetBtn = $('c8-reset'), hint = $('c8-hint');
+  if (!clock || !startBtn) return;
+  const L = () => (document.body.dataset.lang === 'en' ? 'en' : 'ms');
+  const beep = () => { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(); o.connect(c.destination); o.frequency.value = 880; o.start(); setTimeout(() => { o.stop(); c.close(); }, 350); } catch (e) {} };
+  const render = () => {
+    clock.textContent = String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    const n = Math.min(8, 8 - Math.floor((sec - 1) / 60));
+    const t = L() === 'en' ? ['Write idea #', 'Time is up! Stop writing.', 'Press Start. 1 idea per minute!'] : ['Tulis idea #', 'Masa tamat! Berhenti menulis.', 'Tekan Mula. 1 idea setiap minit!'];
+    if (hint) hint.textContent = sec === 0 ? t[1] : (sec === 480 && !timer ? t[2] : t[0] + n);
+    clock.style.color = sec <= 60 && timer ? '#ff5ccf' : '';
+  };
+  startBtn.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; render(); return; }
+    if (sec === 0) sec = 480;
+    timer = setInterval(() => {
+      if (sec > 0) { sec--; if (sec % 60 === 0 && sec > 0) beep(); render(); }
+      if (sec === 0) { clearInterval(timer); timer = null; beep(); setTimeout(beep, 450); render(); }
+    }, 1000);
+    render();
+  });
+  resetBtn.addEventListener('click', () => { clearInterval(timer); timer = null; sec = 480; render(); });
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(render, 30)));
+  const cnt = $('idea-count');
+  const upd = () => { if (!cnt) return; let n = 0; for (let i = 1; i <= 8; i++) { const e = document.querySelector('[data-k="idea' + i + '"]'); if (e && e.value.trim()) n++; } cnt.textContent = n + '/8 ' + (L() === 'en' ? 'ideas written' : 'idea ditulis'); };
+  document.addEventListener('input', upd); document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(upd, 30))); setTimeout(upd, 100); render();
+})();
+</script>
+</body></html>

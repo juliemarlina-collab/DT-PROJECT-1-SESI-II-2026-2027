@@ -86,3 +86,8 @@
   .dt-studio .lay{display:block}
   .dt-studio .em-activity{break-inside:avoid;margin-bottom:15px!important}
 }
+
+/* Ideate extras */
+.dt-studio .em-activity .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dt-studio .em-activity .g4 textarea{min-height:84px}
+.dt-studio .em-activity .mx{min-height:360px}

@@ -1,35 +1,228 @@
 <!doctype html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>4 · Prototype · DT Studio</title>
-<meta name="description" content="Build a rough version good enough to test. It does not need to be pretty.">
-<meta property="og:type" content="website"><meta property="og:title" content="4 · Prototype · DT Studio"><meta property="og:description" content="Build a rough version good enough to test. It does not need to be pretty.">
-<!-- Tukar kepada URL penuh selepas deploy, cth: https://NAMA.github.io/NAMA-REPO/assets/og-dt.jpg -->
+<meta name="description" content="Build a rough, safe, testable prototype to learn fast.">
+<meta property="og:type" content="website"><meta property="og:title" content="4 · Prototype · DT Studio"><meta property="og:description" content="Build a rough, safe, testable prototype to learn fast.">
 <meta property="og:image" content="./assets/og-dt.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b10"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b10'/%3E%3Ctext x='10' y='44' font-family='Arial' font-weight='900' font-size='34' fill='white'%3Edt%3C/text%3E%3Ccircle cx='51' cy='42' r='5' fill='%23d4f53c'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kaushan+Script&display=swap"><link rel="stylesheet" href="./style.css"><script src="./script.js" defer></script></head>
-<body data-lang="ms"><a class="skip" id="skip" href="#main"><span lang="ms">Langkau ke kandungan</span><span lang="en">Skip to content</span></a>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kaushan+Script&display=swap">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./studio-nav.css">
+<script src="./script.js" defer></script>
+<script src="./studio-nav.js" defer></script>
+</head>
+<body class="dt-studio" data-lang="ms"><a class="skip" id="skip" href="#main"><span lang="ms">Langkau ke kandungan</span><span lang="en">Skip to content</span></a>
 <header class="hd"><div class="wrap"><a class="logo" href="index.html" aria-label="DT Studio">dt<i>.</i></a>
-<nav class="nav" aria-label="Navigasi"><a href="index.html"><span lang="ms">Utama</span><span lang="en">Home</span></a><a href="fasa-1-empati.html"><span class="n">1</span><span lang="ms">Empati</span><span lang="en">Empathise</span></a><a href="fasa-2-definisi.html"><span class="n">2</span><span lang="ms">Definisi</span><span lang="en">Define</span></a><a href="fasa-3-idea.html"><span class="n">3</span><span lang="ms">Idea</span><span lang="en">Ideate</span></a><a href="fasa-4-prototaip.html" aria-current=page><span class="n">4</span><span lang="ms">Prototaip</span><span lang="en">Prototype</span></a><a href="fasa-5-uji.html"><span class="n">5</span><span lang="ms">Uji</span><span lang="en">Test</span></a><a href="ringkasan.html"><span lang="ms">Ringkasan</span><span lang="en">Summary</span></a></nav>
+<nav class="nav" aria-label="Navigasi"><a href="index.html"><span lang="ms">Utama</span><span lang="en">Home</span></a><a href="fasa-1-empati.html"><span class="n">1</span><span lang="ms">Empati</span><span lang="en">Empathise</span></a><a href="fasa-2-definisi.html"><span class="n">2</span><span lang="ms">Definisi</span><span lang="en">Define</span></a><a href="fasa-3-idea.html"><span class="n">3</span><span lang="ms">Idea</span><span lang="en">Ideate</span></a><a href="fasa-4-prototaip.html" aria-current="page"><span class="n">4</span><span lang="ms">Prototaip</span><span lang="en">Prototype</span></a><a href="fasa-5-uji.html"><span class="n">5</span><span lang="ms">Uji</span><span lang="en">Test</span></a><a href="ringkasan.html"><span lang="ms">Ringkasan</span><span lang="en">Summary</span></a></nav>
 <div class="hd-r"><a class="gchip" id="gchip" href="daftar.html">Daftar kumpulan</a><span class="prog"><span lang="ms">Siap</span><span lang="en">Done</span> <b>0</b>/5</span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="true">BM</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></div></header>
+
 <main id="main">
 <section class="ph a-org has-cover"><img class="cov" src="./assets/cover-prototype.webp" alt="" width="1100" height="619" fetchpriority="high"><div class="wrap"><span class="big-n" aria-hidden="true">04</span>
 <div class="crumb"><a href="index.html"><span lang="ms">Utama</span><span lang="en">Home</span></a> / <span lang="ms">Fasa</span><span lang="en">Stage</span> 4 <span lang="ms">daripada</span><span lang="en">of</span> 5</div>
-<h1><span class="brush">4.</span><span lang="ms">Prototaip</span><span lang="en">Prototype</span></h1><p class="goal"><span lang="ms">Bina versi kasar yang cukup untuk diuji. Tak perlu cantik.</span><span lang="en">Build a rough version good enough to test. It does not need to be pretty.</span></p>
-<div class="meta"><span><span lang="ms">Trainer</span><span lang="en">Trainer</span>: Encik Hazree (JKE)</span><span><span lang="ms">Hasil</span><span lang="en">Output</span>: <span lang="ms">Prototaip</span><span lang="en">Prototype</span></span><span id="grpName"></span></div></div></section>
-<div class="lay"><aside class="side"><div class="pan"><h2><span lang="ms">Apa nak buat</span><span lang="en">What to do</span></h2><ol class="steps"><li><span><span lang="ms">Pilih jenis prototaip yang paling cepat dibina.</span><span lang="en">Pick the prototype type that is fastest to build.</span></span></li><li><span><span lang="ms">Tulis apa yang mahu diuji.</span><span lang="en">Write what you want to test.</span></span></li><li><span><span lang="ms">Lakar 3 langkah utama pengalaman pengguna.</span><span lang="en">Sketch the 3 main steps of the user experience.</span></span></li><li><span><span lang="ms">Bina dalam 30 minit. Berhenti apabila cukup untuk diuji.</span><span lang="en">Build it in 30 minutes. Stop when it is good enough to test.</span></span></li></ol></div>
-<div class="pan flat"><h2><span lang="ms">Semak sebelum teruskan</span><span lang="en">Check before moving on</span></h2><label class="chk"><input type="checkbox" data-k="c4_0"><span><span lang="ms">Jenis prototaip dipilih</span><span lang="en">Prototype type chosen</span></span></label><label class="chk"><input type="checkbox" data-k="c4_1"><span><span lang="ms">Andaian untuk diuji ditulis</span><span lang="en">Assumption to test written</span></span></label><label class="chk"><input type="checkbox" data-k="c4_2"><span><span lang="ms">3 langkah dilakar</span><span lang="en">3 steps sketched</span></span></label><label class="chk"><input type="checkbox" data-k="c4_3"><span><span lang="ms">Prototaip sedia ditunjuk kepada pengguna</span><span lang="en">Prototype ready to show users</span></span></label></div><div class="tip"><div><b><span lang="ms">Nota untuk anda</span><span lang="en">A note for you</span></b><p><span lang="ms">Prototaip bukan produk siap. Kalau anda malu menunjukkannya sedikit, mungkin masa yang tepat untuk uji.</span><span lang="en">A prototype is not a finished product. If you are slightly embarrassed to show it, it is probably the right time to test.</span></p></div></div></aside><div class="main"><details class="pan case"><summary><h2><span lang="ms">Contoh hasil: ErgoClean</span><span lang="en">Example output: ErgoClean</span></h2></summary>
-<p class="hint" style="margin-top:0"><span lang="ms">Prototaip kad (kadbod) untuk MakCik Aminah. Murah, cepat dan cukup untuk diuji.</span><span lang="en">A cardboard prototype for MakCik Aminah. Cheap, fast and enough to test.</span></p><div class="cg"><figure><a href="./assets/hero-ergoclean.webp" target="_blank" rel="noopener"><img loading="lazy" src="./assets/hero-ergoclean.webp" alt="ErgoClean prototype"></a><figcaption><b><span lang="ms">Prototaip ErgoClean</span><span lang="en">ErgoClean prototype</span></b><span lang="ms">Mop ringan dengan troli peralatan, dibina daripada kadbod.</span><span lang="en">A lightweight mop with a supply trolley, built from cardboard.</span></figcaption></figure></div></details><div class="pan"><h2><span lang="ms">1. Apa yang kita bina?</span><span lang="en">1. What are we building?</span></h2>
-<div class="live" style="margin-top:0"><mark class="b" data-bind="chosen" data-fb-ms="Idea terpilih (isi di fasa 3)" data-fb-en="Chosen idea (fill in stage 3)"></mark></div>
-<label class="f"><span lang="ms">Jenis prototaip</span><span lang="en">Prototype type</span></label>
-<div class="pk" data-pick="ptype"><button type="button" data-v="paper"><span lang="ms">Lakaran kertas</span><span lang="en">Paper sketch</span></button><button type="button" data-v="story"><span lang="ms">Papan cerita</span><span lang="en">Storyboard</span></button><button type="button" data-v="model"><span lang="ms">Model fizikal</span><span lang="en">Physical model</span></button><button type="button" data-v="digital"><span lang="ms">Skrin digital</span><span lang="en">Digital screens</span></button><button type="button" data-v="role"><span lang="ms">Lakonan perkhidmatan</span><span lang="en">Service role-play</span></button></div>
-<label class="f" for="f-assume"><span lang="ms">Apa yang mahu diuji? (andaian terbesar)</span><span lang="en">What do you want to test? (biggest assumption)</span></label><textarea data-k="assume" id="f-assume" data-ph-ms="cth: pengguna akan guna kod QR untuk pesan makanan" data-ph-en="e.g. users will scan a QR code to order food"></textarea>
-<label class="f" for="f-materials"><span lang="ms">Bahan dan alat</span><span lang="en">Materials and tools</span></label><input type="text" data-k="materials" id="f-materials" data-ph-ms="Kertas, pen, Canva, AI, kadbod…" data-ph-en="Paper, pens, Canva, AI, cardboard…"></div>
-<div class="pan"><h2><span lang="ms">2. Lakaran 3 skrin / langkah</span><span lang="en">2. Sketch 3 screens / steps</span></h2>
-<div class="g3"><div class="sticky"><b><span lang="ms">Langkah 1</span><span lang="en">Step 1</span></b><textarea data-k="scr1" data-ph-ms="Pengguna nampak apa?" data-ph-en="What does the user see?"></textarea></div><div class="sticky"><b><span lang="ms">Langkah 2</span><span lang="en">Step 2</span></b><textarea data-k="scr2" data-ph-ms="Pengguna buat apa?" data-ph-en="What does the user do?"></textarea></div><div class="sticky"><b><span lang="ms">Langkah 3</span><span lang="en">Step 3</span></b><textarea data-k="scr3" data-ph-ms="Apa hasilnya?" data-ph-en="What is the result?"></textarea></div></div></div>
-<div class="pan"><h2><span lang="ms">3. Prompt AI untuk prototaip digital</span><span lang="en">3. AI prompt for a digital prototype</span></h2>
-<p class="hint" style="margin-top:0"><span lang="ms">Tampal ke Claude atau alat AI pilihan anda. Minta satu halaman sahaja dan semak hasilnya bersama pengguna.</span><span lang="en">Paste into Claude or your AI tool of choice. Ask for one page only and review the result with users.</span></p>
-<div class="prompt"><header><span><span lang="ms">Prompt AI: prototaip satu halaman</span><span lang="en">AI prompt: one-page prototype</span></span><button class="btn sm pk" type="button" data-copy="p4a"><span lang="ms">Salin</span><span lang="en">Copy</span></button></header><pre id="p4a"><span lang="ms">Bina prototaip web satu halaman (HTML, CSS dan JavaScript dalam satu fail) untuk idea ini: "<mark class="b" data-bind="chosen" data-fb-ms="[idea]" data-fb-en="[idea]"></mark>". Pengguna: <mark class="b" data-bind="user" data-fb-ms="[pengguna]" data-fb-en="[user]"></mark>. Masalah: <mark class="b" data-bind="ps_need" data-fb-ms="[keperluan]" data-fb-en="[need]"></mark>. Tunjukkan 3 langkah: <mark class="b" data-bind="scr1" data-fb-ms="[langkah 1]" data-fb-en="[step 1]"></mark> → <mark class="b" data-bind="scr2" data-fb-ms="[langkah 2]" data-fb-en="[step 2]"></mark> → <mark class="b" data-bind="scr3" data-fb-ms="[langkah 3]" data-fb-en="[step 3]"></mark>. Reka bentuk ringkas, jelas, sesuai skrin telefon. Bahasa Malaysia standard. Ini hanya untuk ujian pengguna, bukan produk akhir.</span><span lang="en">Build a one-page web prototype (HTML, CSS and JavaScript in one file) for this idea: "<mark class="b" data-bind="chosen" data-fb-ms="[idea]" data-fb-en="[idea]"></mark>". User: <mark class="b" data-bind="user" data-fb-ms="[pengguna]" data-fb-en="[user]"></mark>. Problem: <mark class="b" data-bind="ps_need" data-fb-ms="[keperluan]" data-fb-en="[need]"></mark>. Show 3 steps: <mark class="b" data-bind="scr1" data-fb-ms="[langkah 1]" data-fb-en="[step 1]"></mark> → <mark class="b" data-bind="scr2" data-fb-ms="[langkah 2]" data-fb-en="[step 2]"></mark> → <mark class="b" data-bind="scr3" data-fb-ms="[langkah 3]" data-fb-en="[step 3]"></mark>. Simple, clear design that fits a phone screen. This is for user testing only, not a final product.</span></pre></div></div>
-<div class="pan"><h2><span lang="ms">4. Pautan / lampiran prototaip</span><span lang="en">4. Prototype link / attachment</span></h2><label class="f" for="f-plink"><span lang="ms">Pautan (jika ada)</span><span lang="en">Link (if any)</span></label><input type="text" data-k="plink" id="f-plink" data-ph-ms="https://…" data-ph-en="https://…"></div>
-<div class="pan flat no-print"><div class="stg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="nxt" style="margin-top:14px"><a class="btn out sm" href="fasa-3-idea.html">← <span lang="ms">Idea</span><span lang="en">Ideate</span></a><button type="button" class="btn pk" data-done="4" aria-pressed="false"><span lang="ms">Tandakan fasa siap</span><span lang="en">Mark stage done</span></button><a class="btn dk sm" href="fasa-5-uji.html"><span lang="ms">Uji</span><span lang="en">Test</span> →</a></div></div>
-</div></div></main><footer class="ft"><div class="wrap ftg"><div><b>dt.</b> · DEE40202 · JKE Project 1<br>Politeknik Port Dickson</div><div class="ftt"><small><span lang="ms">Trainer</span><span lang="en">Trainers</span></small><ul><li><b>Puan Razimah</b> · JKE</li><li><b>Madam Julie</b> · JPA</li><li><b>Encik Hazree</b> · JKE</li><li><b>Madam Anne</b> · JKA</li></ul></div></div></footer>
+<h1><span class="brush">4.</span><span lang="ms">Prototaip</span><span lang="en">Prototype</span></h1><p class="goal"><span lang="ms">Bina versi kasar penyelesaian anda dengan selamat dan murah untuk diuji bersama pengguna.</span><span lang="en">Build a rough, safe, low-cost version of your solution to test with users.</span></p>
+<div class="meta"><span><span lang="ms">Trainer</span><span lang="en">Trainer</span>: Encik Hazree (JKE)</span><span><span lang="ms">Hasil</span><span lang="en">Output</span>: <span lang="ms">Prototaip low-fi + aliran 3 langkah</span><span lang="en">Low-fi prototype + 3-step user flow</span></span><span id="grpName"></span></div></div></section>
+
+<div class="lay">
+<aside class="side">
+  <div class="pan">
+    <h2><span lang="ms">120 minit</span><span lang="en">120 minutes</span></h2>
+    <ol class="tl">
+      <li><a href="#p1"><b>1</b><span><small class="pp-phase"><span lang="ms">SEDIA · 1</span><span lang="en">PREPARE · 1</span></small><span lang="ms">Andaian &amp; skop ujian</span><span lang="en">Assumption &amp; test scope</span></span><em>15 min</em></a></li>
+      <li><a href="#p2"><b>2</b><span><small class="pp-phase"><span lang="ms">LATIH · 2</span><span lang="en">PRACTICE · 2</span></small><span lang="ms">Papan cerita 3 langkah</span><span lang="en">3-step user flow</span></span><em>25 min</em></a></li>
+      <li><a href="#p3"><b>3</b><span><small class="pp-phase"><span lang="ms">BUAT · 3</span><span lang="en">DO · 3</span></small><span lang="ms">Bina prototaip fizikal/digital</span><span lang="en">Build low-fi prototype</span></span><em>65 min</em></a></li>
+      <li><a href="#p4"><b>4</b><span><small class="pp-phase"><span lang="ms">BUAT · 4</span><span lang="en">DO · 4</span></small><span lang="ms">Semakan keselamatan JKE</span><span lang="en">JKE safety &amp; link check</span></span><em>15 min</em></a></li>
+    </ol>
+  </div>
+  <div class="tip"><div><b><span lang="ms">Keselamatan Bengkel JKE</span><span lang="en">JKE Workshop Safety</span></b><p><span lang="ms">Untuk bengkel sehari, gunakan kadbod, komponen mock-up, atau simulasi voltan rendah (&le;12V DC). Jangan sambung bekalan AC 240V tanpa kelulusan bertulis pensyarah!</span><span lang="en">For a 1-day workshop, use cardboard, mock-ups, or low-voltage (&le;12V DC) simulation. Never connect 240V AC mains without lecturer sign-off!</span></p></div></div>
+</aside>
+
+<div class="main">
+  <!-- Sticky Top Deck Navigator -->
+  <section aria-label="Activity navigation" class="em-nav no-print">
+    <div class="em-top">
+      <div><small>PHASE 04 / PROTOTYPE · JKE</small><strong aria-live="polite" id="em-status"></strong></div>
+      <button aria-pressed="false" class="em-mode" id="em-mode" type="button"><span lang="ms">Mod trainer</span><span lang="en">Trainer mode</span></button>
+    </div>
+    <div class="pp-stages">
+      <button data-pp-jump="0" type="button">01 · <span lang="ms">SEDIA</span><span lang="en">PREPARE</span></button>
+      <button data-pp-jump="1" type="button">02 · <span lang="ms">LATIH</span><span lang="en">PRACTICE</span></button>
+      <button data-pp-jump="2" type="button">03 · <span lang="ms">BUAT</span><span lang="en">DO</span></button>
+    </div>
+    <div aria-label="Activity progress" class="em-progress" id="em-progress"></div>
+    <div class="em-selectrow"><select aria-label="Choose activity" id="em-select"></select><span id="em-count"></span></div>
+  </section>
+
+  <!-- STEP 1: ASSUMPTION & SCOPE -->
+  <div class="pan em-activity" id="p1">
+    <h2 tabindex="-1"><small class="pp-phase"><span lang="ms">SEDIA · 1</span><span lang="en">PREPARE · 1</span></small><span lang="ms">Tentukan andaian paling berisiko untuk diuji</span><span lang="en">Define the riskiest assumption to test</span> · 15 min</h2>
+    <div aria-label="Activity views" class="em-tabs" role="group">
+      <button data-em-tab="learn" type="button">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></button>
+      <button data-em-tab="example" type="button">02 <span lang="ms">Contoh</span><span lang="en">Example</span></button>
+      <button data-em-tab="do" type="button">03 <span lang="ms">Buat</span><span lang="en">Do</span></button>
+      <button data-em-tab="outcome" type="button">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></button>
+    </div>
+    <div class="a3">
+      <div class="a3c l" data-em-pane="learn">
+        <span class="lb">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></span>
+        <p><span lang="ms">Prototaip bukan produk siap—ia ialah <b>alat untuk menjawab satu soalan</b>. Mulakan dengan idea terpilih dari Fasa 3 dan nyatakan satu andaian utama yang perlu dibuktikan dengan pengguna.</span><span lang="en">A prototype is not a finished product—it is a <b>tool to answer one question</b>. Start from your chosen Phase 3 idea and state the main assumption you need to prove with users.</span></p>
+        <div class="live" style="margin-top:10px"><span lang="ms">Idea terpilih (Fasa 3):</span><span lang="en">Chosen idea (Stage 3):</span> <mark class="b" data-bind="chosen" data-fb-ms="(isi di fasa 3)" data-fb-en="(fill in stage 3)"></mark></div>
+      </div>
+      <div class="a3c em-example" data-em-pane="example">
+        <span class="lb">02 <span lang="ms">Contoh: MakCik Aminah (Suri Rumah)</span><span lang="en">Example: MakCik Aminah (Housewife)</span></span>
+        <p><b><span lang="ms">Idea Terpilih:</span><span lang="en">Chosen Idea:</span></b> <span lang="ms">Pemegang mop beroda dengan tuil perah berdiri (tanpa membongkok) dan pad pengering pantas.</span><span lang="en">Wheeled mop handle with standing squeeze lever (zero bending) and quick-dry pad.</span></p>
+        <div class="em-note"><b><span lang="ms">Andaian untuk diuji:</span><span lang="en">Assumption to test:</span></b> <span lang="ms">“MakCik Aminah boleh menarik tuil perah dengan sebelah tangan sambil berdiri tegak tanpa rasa berat atau sakit pada pinggang.”</span><span lang="en">“MakCik Aminah can pull the squeeze lever with one hand while standing upright without feeling strain or lower back pain.”</span></div>
+      </div>
+      <div class="a3c d" data-em-pane="do">
+        <span class="lb">03 <span lang="ms">Buat Bersama Kumpulan</span><span lang="en">Do With Your Group</span></span>
+        <label class="f" for="f-assume"><span lang="ms">Satu andaian utama yang kumpulan mahu uji</span><span lang="en">One key assumption your team wants to test</span></label>
+        <textarea data-k="assume" id="f-assume" data-ph-ms="Kami percaya pengguna dapat… apabila menggunakan…" data-ph-en="We believe the user can… when using…"></textarea>
+        <label class="f" for="f-proto_type"><span lang="ms">Jenis prototaip low-fi pilihan</span><span lang="en">Chosen low-fi prototype format</span></label>
+        <select data-k="proto_type" id="f-proto_type">
+          <option value="physical">Mock-up Fizikal (Kadbod / PVC / Botol / Span) · Physical Mock-up</option>
+          <option value="circuit">Simulasi Litar / LED / Papan Roti (&le;12V) · Breadboard / LED Simulation</option>
+          <option value="digital">Prototaip Skrin Kertas / Canva / Figma · Paper / Digital Wireframe</option>
+          <option value="hybrid">Gabungan Fizikal + Skrin · Hybrid Physical + Screen</option>
+        </select>
+      </div>
+      <div class="a3c o" data-em-pane="outcome">
+        <span class="lb">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></span>
+        <label class="chk"><input type="checkbox" data-k="c4_0"><span><span lang="ms">Andaian ujian ditulis dengan jelas tanpa membina ciri yang tidak perlu</span><span lang="en">Test assumption clearly written without over-building extra features</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: 3-STEP USER FLOW -->
+  <div class="pan em-activity" id="p2">
+    <h2 tabindex="-1"><small class="pp-phase"><span lang="ms">LATIH · 2</span><span lang="en">PRACTICE · 2</span></small><span lang="ms">Lakar aliran pengguna 3 langkah</span><span lang="en">Sketch the 3-step user flow</span> · 25 min</h2>
+    <div aria-label="Activity views" class="em-tabs" role="group">
+      <button data-em-tab="learn" type="button">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></button>
+      <button data-em-tab="example" type="button">02 <span lang="ms">Contoh</span><span lang="en">Example</span></button>
+      <button data-em-tab="do" type="button">03 <span lang="ms">Buat</span><span lang="en">Do</span></button>
+      <button data-em-tab="outcome" type="button">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></button>
+    </div>
+    <div class="a3">
+      <div class="a3c l" data-em-pane="learn">
+        <span class="lb">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></span>
+        <p><span lang="ms">Sebelum memotong kadbod atau menyambung wayar, pecahkan pengalaman pengguna kepada <b>3 langkah tepat</b> (Mula &rarr; Guna &rarr; Selesai) supaya setiap ahli tahu bahagian mana yang perlu dibina.</span><span lang="en">Before cutting cardboard or wiring components, break the user experience into <b>3 exact steps</b> (Start &rarr; Action &rarr; Finish) so every teammate knows which part to build.</span></p>
+      </div>
+      <div class="a3c em-example" data-em-pane="example">
+        <span class="lb">02 <span lang="ms">Contoh 3 Langkah: MakCik Aminah</span><span lang="en">Example 3-Step Flow: MakCik Aminah</span></span>
+        <div class="g3">
+          <div class="sticky"><b><span lang="ms">Langkah 1 · Mula</span><span lang="en">Step 1 · Start</span></b><p style="margin:6px 0 0;font-size:.9rem"><span lang="ms">Aminah memegang pemegang paras pinggang dalam posisi berdiri tegak dan menekan butang sembur air.</span><span lang="en">Aminah holds the waist-height handle standing upright and presses the water-spray trigger.</span></p></div>
+          <div class="sticky"><b><span lang="ms">Langkah 2 · Guna</span><span lang="en">Step 2 · Action</span></b><p style="margin:6px 0 0;font-size:.9rem"><span lang="ms">Dia menolak mop beroda merentasi lantai dapur; tuil perah ditarik ke atas tanpa perlu tunduk.</span><span lang="en">She glides the wheeled mop across kitchen tiles; the squeeze lever pulls up without bending.</span></p></div>
+          <div class="sticky"><b><span lang="ms">Langkah 3 · Selesai</span><span lang="en">Step 3 · Finish</span></b><p style="margin:6px 0 0;font-size:.9rem"><span lang="ms">Dia memusing kepala pad kering untuk mengilap lantai supaya cepat kering dan tidak licin.</span><span lang="en">She flips to the dry microfiber side to wipe the tiles dry and slip-free.</span></p></div>
+        </div>
+      </div>
+      <div class="a3c d" data-em-pane="do">
+        <span class="lb">03 <span lang="ms">Buat Bersama Kumpulan</span><span lang="en">Do With Your Group</span></span>
+        <div class="g3">
+          <div><label class="f" for="f-scr1"><span lang="ms">Langkah 1 (Mula / Input)</span><span lang="en">Step 1 (Start / Input)</span></label><textarea data-k="scr1" id="f-scr1" data-ph-ms="Apa yang pengguna lihat atau tekan dahulu?" data-ph-en="What does the user see or press first?"></textarea></div>
+          <div><label class="f" for="f-scr2"><span lang="ms">Langkah 2 (Tindakan utama)</span><span lang="en">Step 2 (Core action)</span></label><textarea data-k="scr2" id="f-scr2" data-ph-ms="Bagaimana prototaip bertindak balas?" data-ph-en="How does the prototype respond?"></textarea></div>
+          <div><label class="f" for="f-scr3"><span lang="ms">Langkah 3 (Hasil / Output)</span><span lang="en">Step 3 (Outcome / Output)</span></label><textarea data-k="scr3" id="f-scr3" data-ph-ms="Apa tanda kerja telah selesai dengan selamat?" data-ph-en="What confirms the task is safely done?"></textarea></div>
+        </div>
+      </div>
+      <div class="a3c o" data-em-pane="outcome">
+        <span class="lb">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></span>
+        <label class="chk"><input type="checkbox" data-k="c4_1"><span><span lang="ms">Aliran 3 langkah dilakar dan diagihkan kepada ahli kumpulan</span><span lang="en">3-step user flow sketched and divided among team members</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: BUILD LOW-FI PROTOTYPE -->
+  <div class="pan em-activity" id="p3">
+    <h2 tabindex="-1"><small class="pp-phase"><span lang="ms">BUAT · 3</span><span lang="en">DO · 3</span></small><span lang="ms">Bina prototaip fizikal atau digital</span><span lang="en">Build the low-fi physical or digital prototype</span> · 65 min</h2>
+    <div aria-label="Activity views" class="em-tabs" role="group">
+      <button data-em-tab="learn" type="button">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></button>
+      <button data-em-tab="example" type="button">02 <span lang="ms">Contoh</span><span lang="en">Example</span></button>
+      <button data-em-tab="do" type="button">03 <span lang="ms">Buat</span><span lang="en">Do</span></button>
+      <button data-em-tab="outcome" type="button">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></button>
+    </div>
+    <div class="a3">
+      <div class="a3c l" data-em-pane="learn">
+        <span class="lb">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></span>
+        <p><span lang="ms">Gunakan kaedah <b>“Wizard of Oz”</b> jika litar belum lengkap: seorang ahli kumpulan boleh mengawal lampu LED, bunyi buzzer, atau menukar skrin secara manual semasa ujian untuk mensimulasikan tindak balas sistem.</span><span lang="en">Use the <b>“Wizard of Oz”</b> technique if full coding isn't ready: a teammate can manually trigger an LED, buzzer, or screen card during testing to simulate system feedback.</span></p>
+      </div>
+      <div class="a3c em-example" data-em-pane="example">
+        <span class="lb">02 <span lang="ms">Contoh Binaan: MakCik Aminah</span><span lang="en">Example Build: MakCik Aminah</span></span>
+        <ul>
+          <li><b><span lang="ms">Bahan Mock-up:</span><span lang="en">Mock-up Materials:</span></b> <span lang="ms">Paip PVC 1.2m (batang mop), kadbod tebal + span (kepala mop dwi-sisi), tali &amp; pemegang botol (tuil perah berdiri).</span><span lang="en">1.2m PVC pipe (handle), thick cardboard + sponge (dual-sided mop head), cord &amp; bottle handle (standing squeeze lever).</span></li>
+          <li><b><span lang="ms">Simulasi Isyarat:</span><span lang="en">Feedback Cue:</span></b> <span lang="ms">Penunjuk warna hijau/merah pada kepala mop menunjukkan bahagian basah vs. bahagian kering.</span><span lang="en">Green/red colour flip-tag on the mop head shows wet wash side vs. dry buff side.</span></li>
+        </ul>
+      </div>
+      <div class="a3c d" data-em-pane="do">
+        <span class="lb">03 <span lang="ms">Buat Bersama Kumpulan</span><span lang="en">Do With Your Group</span></span>
+        <ol class="steps">
+          <li><span><span lang="ms">Bina bahagian yang pengguna akan pegang, tekan, atau lihat dahulu.</span><span lang="en">Build the part the user will hold, press, or see first.</span></span></li>
+          <li><span><span lang="ms">Label semua butang, suis, dan penunjuk dengan tulisan besar yang mudah dibaca.</span><span lang="en">Label all buttons, switches, and indicators in large, readable text.</span></span></li>
+          <li><span><span lang="ms">Ambil 2 gambar proses pembinaan dan 1 gambar prototaip siap untuk slaid pembentangan.</span><span lang="en">Take 2 build-in-progress photos and 1 finished prototype photo for your slides.</span></span></li>
+        </ol>
+        <label class="f" for="f-proto_materials"><span lang="ms">Bahan / komponen yang digunakan</span><span lang="en">Materials / components used</span></label>
+        <input type="text" data-k="proto_materials" id="f-proto_materials" data-ph-ms="cth: Kadbod, LED 5V, suis tekan, Canva" data-ph-en="e.g. Cardboard, 5V LED, push switch, Canva">
+      </div>
+      <div class="a3c o" data-em-pane="outcome">
+        <span class="lb">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></span>
+        <label class="chk"><input type="checkbox" data-k="c4_2"><span><span lang="ms">Prototaip fizikal atau digital siap diuji oleh pengguna luar kumpulan</span><span lang="en">Physical or digital prototype ready to be tested by non-team users</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4: JKE SAFETY & LINK CHECK -->
+  <div class="pan em-activity" id="p4">
+    <h2 tabindex="-1"><small class="pp-phase"><span lang="ms">BUAT · 4</span><span lang="en">DO · 4</span></small><span lang="ms">Semakan keselamatan JKE &amp; pautan bukti</span><span lang="en">JKE safety check &amp; evidence link</span> · 15 min</h2>
+    <div aria-label="Activity views" class="em-tabs" role="group">
+      <button data-em-tab="learn" type="button">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></button>
+      <button data-em-tab="example" type="button">02 <span lang="ms">Contoh</span><span lang="en">Example</span></button>
+      <button data-em-tab="do" type="button">03 <span lang="ms">Buat</span><span lang="en">Do</span></button>
+      <button data-em-tab="outcome" type="button">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></button>
+    </div>
+    <div class="a3">
+      <div class="a3c l" data-em-pane="learn">
+        <span class="lb">01 <span lang="ms">Belajar</span><span lang="en">Learn</span></span>
+        <p><span lang="ms">Sebelum membawa prototaip kepada 3 penguji dalam Fasa 5, pastikan tiada bucu tajam, wayar terdedah, atau bahagian longgar yang boleh mencederakan pengguna.</span><span lang="en">Before handing your prototype to 3 testers in Phase 5, verify there are no sharp edges, exposed wires, or loose parts that could injure a user.</span></p>
+      </div>
+      <div class="a3c em-example" data-em-pane="example">
+        <span class="lb">02 <span lang="ms">Contoh Semakan: MakCik Aminah</span><span lang="en">Example Check: MakCik Aminah</span></span>
+        <p><span lang="ms">Hujung paip PVC dibalut kemas supaya tidak tajam, tali tuil diikat kukuh, dan tinggi pemegang dilaraskan pada 95 cm supaya penguji tidak membongkok.</span><span lang="en">PVC pipe ends are taped smooth, the lever cord is securely knotted, and handle height is set to 95 cm so testers stay upright.</span></p>
+      </div>
+      <div class="a3c d" data-em-pane="do">
+        <span class="lb">03 <span lang="ms">Buat Bersama Kumpulan</span><span lang="en">Do With Your Group</span></span>
+        <label class="chk"><input type="checkbox" data-k="proto_safe1"><span><span lang="ms">Tiada wayar terdedah, bucu tajam, atau sambungan AC 240V</span><span lang="en">No exposed wires, sharp edges, or 240V AC connections</span></span></label>
+        <label class="chk"><input type="checkbox" data-k="proto_safe2"><span><span lang="ms">Prototaip boleh dipegang atau diklik oleh pengguna tanpa bantuan pembina</span><span lang="en">Prototype can be held or clicked by a user without builder assistance</span></span></label>
+        <label class="f" for="f-plink"><span lang="ms">Pautan foto / video / Figma prototaip (Google Drive / Canva)</span><span lang="en">Prototype photo / video / Figma link (Google Drive / Canva)</span></label>
+        <input type="text" data-k="plink" id="f-plink" data-ph-ms="https://drive.google.com/... atau nombor meja" data-ph-en="https://drive.google.com/... or table number">
+      </div>
+      <div class="a3c o" data-em-pane="outcome">
+        <span class="lb">04 <span lang="ms">Hasil</span><span lang="en">Outcome</span></span>
+        <label class="chk"><input type="checkbox" data-k="c4_3"><span><span lang="ms">Semakan keselamatan JKE lulus dan sedia untuk Fasa 5: Uji</span><span lang="en">JKE safety check passed and ready for Phase 5: Test</span></span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Review Card -->
+  <div class="pan flat em-review" id="review">
+    <h2><span lang="ms">Semakan akhir Fasa 4: Prototaip</span><span lang="en">Final review Stage 4: Prototype</span></h2>
+    <p><span lang="ms">Pastikan prototaip selamat dan sedia sebelum menjemput 3 penguji di Fasa 5.</span><span lang="en">Ensure your prototype is safe and ready before inviting 3 testers in Stage 5.</span></p>
+    <div class="pan flat"><h2><span lang="ms">Senarai semak</span><span lang="en">Checklist</span></h2>
+      <p class="hint"><span lang="ms">Tandakan setiap item dalam kad Hasil langkah berkaitan.</span><span lang="en">Tick each item in the Outcome card of its step.</span></p>
+      <p class="live" id="rv-count" data-pfx="c4_" style="font-weight:700"></p>
+    </div>
+    <div class="stg-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nxt" style="margin-top:14px">
+      <a class="btn out sm" href="fasa-3-idea.html">← <span lang="ms">Idea</span><span lang="en">Ideate</span></a>
+      <button type="button" class="btn pk" data-done="4" aria-pressed="false"><span lang="ms">Tandakan fasa siap</span><span lang="en">Mark stage done</span></button>
+      <a class="btn dk sm" href="fasa-5-uji.html"><span lang="ms">Uji</span><span lang="en">Test</span> →</a>
+    </div>
+  </div>
+
+  <!-- Sticky Bottom Thumb Bar -->
+  <nav aria-label="Activity controls" class="em-bottom no-print">
+    <button id="em-prev" type="button">← <span lang="ms">Kembali</span><span lang="en">Previous</span></button>
+    <label class="em-complete"><input id="em-done" type="checkbox"><span lang="ms">Aktiviti siap</span><span lang="en">Activity complete</span></label>
+    <button id="em-next" type="button"><span lang="ms">Seterusnya</span><span lang="en">Next activity</span> →</button>
+  </nav>
+</div>
+</div>
+</main>
+
+<footer class="ft"><div class="wrap ftg"><div><b>dt.</b> · DEE40202 · JKE Project 1<br>Politeknik Port Dickson</div><div class="ftt"><small><span lang="ms">Trainer</span><span lang="en">Trainers</span></small><ul><li><b>Puan Razimah</b> · JKE</li><li><b>Madam Julie</b> · JPA</li><li><b>Encik Hazree</b> · JKE</li><li><b>Madam Anne</b> · JKA</li></ul></div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div></body></html>

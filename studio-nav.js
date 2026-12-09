@@ -147,7 +147,7 @@
 
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setTimeout(() => { [...select.options].forEach((o, i) => { o.textContent = i < activities.length ? `${i + 1}. ${ttl(activities[i].querySelector('h2'))}` : `✓ ${ttl(reviewBox.querySelector('h2'))}`; }); render(); }, 30)));
   const rc = document.getElementById('rv-count');
-  const upd = () => { if (!rc) return; let n = 0; ['c2_0','c2_1','c2_2','c2_3'].forEach(k => { const e = document.querySelector('[data-k="' + k + '"]'); if (e && e.checked) n++; }); rc.textContent = n + '/4 ' + (L() === 'en' ? 'checklist items ticked' : 'item senarai semak ditanda'); };
+  const upd = () => { if (!rc) return; let n = 0; const pf = rc.dataset.pfx || 'c2_'; [0,1,2,3].map(i => pf + i).forEach(k => { const e = document.querySelector('[data-k="' + k + '"]'); if (e && e.checked) n++; }); rc.textContent = n + '/4 ' + (L() === 'en' ? 'checklist items ticked' : 'item senarai semak ditanda'); };
   document.addEventListener('change', upd); upd();
   render();
 })();
