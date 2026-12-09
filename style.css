@@ -419,3 +419,76 @@ details.case[open]>summary{margin-bottom:12px}
 /* case galleries keep neutral */
 details.case{--ac:var(--lime)}
 form .pan+.pan{margin-top:24px}.lay .main>.pan+.pan{margin-top:24px}
+
+/* ===== v4: Gen Z collage — grain, torn paper, stickers, tape, hard shadows ===== */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");--grainD:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{background-image:var(--grainD)}
+.hero,.ph,.ft,.step.dark,section.dark{background-image:var(--grain)}
+/* buttons: chunky sticker */
+.btn{border:2.5px solid var(--bk);box-shadow:4px 4px 0 var(--bk);border-radius:10px;transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{transform:translate(-2px,-2px) rotate(-1deg);box-shadow:7px 7px 0 var(--bk);background:var(--pink);border-color:var(--bk)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--bk)}
+.btn.out{background:transparent}.btn.out:hover{background:var(--pink)}.btn.out:hover>*{color:var(--bk)}
+.hero .btn,.ph .btn,.dark .btn{border-color:#fff;box-shadow:4px 4px 0 var(--pink)}
+.hero .btn:first-child{border-color:var(--bk);box-shadow:4px 4px 0 #fff}
+/* panels: paper cut-outs */
+.pan:not(.flat):not(.case){border:2.5px solid var(--bk);border-top:2.5px solid var(--bk);border-radius:4px;box-shadow:8px 8px 0 var(--bk);background:color-mix(in srgb,var(--ac) 26%,#fffdf7);position:relative}
+.lay .main>.pan:nth-child(odd):not(.flat){transform:rotate(-.3deg)}.lay .main>.pan:nth-child(even):not(.flat){transform:rotate(.25deg)}
+.s-a,.s-b,.s-c,.s-d,.s-e{transform:rotate(0)!important}
+.pan:not(.flat):not(.case)::before{content:"";position:absolute;top:-14px;right:28px;width:84px;height:26px;background:#ff5ccfcc;transform:rotate(4deg);clip-path:polygon(0 8%,4% 0,12% 10%,20% 0,100% 0,96% 50%,100% 100%,8% 100%,0 90%,5% 50%);z-index:2}
+.lay .main>.pan:nth-child(3n+2)::before{background:#d4f53ccc;right:auto;left:30px;transform:rotate(-5deg)}
+.lay .main>.pan:nth-child(3n)::before{background:#c9b1ffcc;transform:rotate(-3deg)}
+.pan:not(.flat):not(.case)>h2{background:var(--pur);color:#fff;font-style:italic;font-size:.95rem;letter-spacing:.06em;padding:10px 28px 11px;border-radius:0;transform:rotate(-1.6deg);margin:-6px 0 22px -10px;clip-path:polygon(0 18%,2% 4%,30% 10%,62% 0,100% 8%,98% 52%,100% 92%,70% 100%,34% 94%,3% 100%,0 62%)}
+.pan:not(.flat):not(.case)>h2::before{display:none}
+.s-a>h2,.s-d>h2{background:var(--bk)!important;color:var(--lime)!important}
+.s-c>h2{background:var(--pur)!important}
+/* ticker */
+.tick{position:relative;height:130px;background:var(--bk);overflow:hidden;border-top:3px solid var(--bk)}
+.tk{position:absolute;left:-5%;width:110%;overflow:hidden;white-space:nowrap;border-block:3px solid var(--bk)}
+.tk.a{top:22px;background:var(--lime);color:var(--bk);transform:rotate(-1.6deg);z-index:1}
+.tk.b{top:54px;background:var(--pink);color:var(--bk);transform:rotate(1.3deg)}
+.trk{display:inline-block;padding:10px 0;font-weight:800;font-size:1.5rem;letter-spacing:-.01em;text-transform:uppercase;animation:mq 32s linear infinite}
+.tk.b .trk{animation-direction:reverse;font-family:var(--brush);text-transform:none;font-weight:400;font-size:1.7rem}
+.trk span{margin:0 20px}.trk i{font-style:normal;color:var(--pur)}
+@keyframes mq{to{transform:translateX(-25%)}}
+/* hero collage frame */
+.hero .frame{transform:rotate(2deg);border:7px solid #fff;box-shadow:12px 12px 0 var(--pur);background:var(--bk);margin-bottom:24px}
+.hero .frame::before{display:none}
+.hero .hv{border-radius:0}
+.stk{position:absolute;z-index:3;display:block;background-repeat:no-repeat;background-size:contain;pointer-events:none}
+.stk.tape{top:-24px;left:50%;width:120px;height:34px;margin-left:-60px;background:#ff5ccfd9;transform:rotate(-4deg);clip-path:polygon(0 10%,5% 0,14% 12%,24% 0,100% 0,95% 50%,100% 100%,10% 100%,0 88%,6% 50%)}
+.stk.smi{right:-34px;bottom:-30px;width:86px;height:86px;background-image:url(assets/doodles/smiley.svg);animation:wob 4s ease-in-out infinite}
+.stk.spk{left:-30px;top:18%;width:56px;height:56px;background-image:url(assets/doodles/spark.svg);animation:spin 9s linear infinite}
+.stk.zg{left:-18px;bottom:-26px;width:130px;height:40px;background-image:url(assets/doodles/zig.svg)}
+@keyframes wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg) scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .h1 .brush{display:inline-block}
+.hero .kick{background:var(--pink);color:var(--bk);padding:6px 14px;transform:rotate(-1.5deg);width:fit-content;border:2px solid var(--bk)}.hero .kick::before{display:none}
+/* journey tabs: tilted coloured sticky notes */
+.journey{background:var(--cream)}
+.journey .jl{gap:14px;border:0;padding:6px 4px 14px}
+.journey .jl a{border:2.5px solid var(--bk);border-radius:4px;box-shadow:5px 5px 0 var(--bk);background:var(--c,var(--lime));transition:transform .2s,box-shadow .2s;position:relative}
+.journey .jl a:nth-child(8n+1){--c:var(--lime);transform:rotate(-1.4deg)}.journey .jl a:nth-child(8n+2){--c:var(--lav);transform:rotate(1deg)}.journey .jl a:nth-child(8n+3){--c:var(--org);transform:rotate(-.8deg)}.journey .jl a:nth-child(8n+4){--c:var(--pink);transform:rotate(1.4deg)}
+.journey .jl a:nth-child(8n+5){--c:var(--lime);transform:rotate(1deg)}.journey .jl a:nth-child(8n+6){--c:var(--org);transform:rotate(-1.2deg)}.journey .jl a:nth-child(8n+7){--c:var(--lav);transform:rotate(.9deg)}.journey .jl a:nth-child(8n+8){--c:var(--pink);transform:rotate(-1deg)}
+.journey .jl a:hover{background:var(--c);color:var(--bk);transform:rotate(0) translateY(-5px);box-shadow:8px 10px 0 var(--bk)}
+.journey .jl a:hover .nm{-webkit-text-stroke-color:var(--bk);color:transparent}
+.journey .jl a[aria-current=step]{background:var(--bk);color:var(--lime);transform:rotate(0) translateY(-6px);box-shadow:8px 10px 0 var(--pur)}
+.journey .jl a::before{content:"";position:absolute;top:-12px;left:50%;width:54px;height:20px;margin-left:-27px;background:#ffffffb3;transform:rotate(-3deg);clip-path:polygon(0 12%,6% 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)}
+.journey .jl a[aria-current=step]::before{background:var(--lime)}
+/* phase header stickers */
+.ph .wrap::after{content:"";position:absolute;right:6%;bottom:-8px;width:74px;height:74px;background:url(assets/doodles/smiley.svg) no-repeat center/contain;animation:wob 4s ease-in-out infinite;z-index:3}
+.ph .wrap::before{content:"";position:absolute;left:46%;top:-18px;width:96px;height:30px;background:#ff5ccfd9;transform:rotate(-3deg);clip-path:polygon(0 10%,5% 0,14% 12%,24% 0,100% 0,95% 50%,100% 100%,10% 100%,0 88%,6% 50%);z-index:3}
+.ph.has-cover .wrap{position:relative}
+.ph{border-bottom:0}.ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--ac);clip-path:polygon(0 50%,3% 10%,8% 60%,13% 5%,19% 55%,25% 8%,31% 60%,38% 10%,44% 55%,51% 5%,57% 60%,64% 10%,70% 55%,77% 8%,83% 60%,90% 10%,96% 55%,100% 15%,100% 100%,0 100%);z-index:3}
+/* step cards and small pieces */
+.sticky,.q,.live,.tip{border-radius:3px}
+.sticky{box-shadow:4px 5px 0 #0a0a0d33;transform:rotate(-.6deg)}.sticky:nth-child(even){transform:rotate(.7deg)}
+.step .side-h .tag{border:2px solid var(--bk);transform:rotate(-2deg)}
+@media(prefers-reduced-motion:reduce){.stk,.trk,.ph .wrap::after{animation:none!important}}
+@media(max-width:720px){.tick{height:112px}.trk{font-size:1.2rem}.hero .frame{border-width:5px;box-shadow:8px 8px 0 var(--pur)}.stk.smi{right:-12px;width:64px;height:64px}.stk.spk{left:-12px}}
+@media print{.tick,.stk,.ph .wrap::after,.ph .wrap::before,.pan::before{display:none!important}.pan{box-shadow:none!important;transform:none!important}}
+.tick{height:150px}.tk.a{top:26px}.tk.b{top:74px}
+.pan.flat{border:2.5px dashed var(--bk);border-radius:4px;background:#fffdf7cc}
+details.case{border:2.5px solid var(--bk)!important;border-radius:4px!important;box-shadow:8px 8px 0 var(--pink);background:#fffdf7!important}
+details.case>summary h2{font-style:italic;color:var(--pur)}
+.tip{border-left:6px solid var(--pink);background:#ff5ccf1f;padding:14px 18px}
