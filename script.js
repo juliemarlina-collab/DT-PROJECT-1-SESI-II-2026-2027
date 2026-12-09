@@ -64,7 +64,7 @@ function bindFields(){
   $$('[data-done]').forEach(function(b){b.addEventListener('click',function(){var k='done_'+b.dataset.done;S[k]=!S[k];save();renderBinds();if(S[k])toast('Tahniah! Fasa siap 🎉','Nice! Stage done 🎉')})});
   $$('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print()})});
   $$('[data-reset]').forEach(function(b){b.addEventListener('click',function(){
-    if(confirm(lang==='en'?'Clear ALL saved work on this device?':'Padam SEMUA kerja yang disimpan pada peranti ini?')){S={};save();try{localStorage.removeItem('dtstudio.empathy.nav.v1')}catch(e){}location.reload()}
+    if(confirm(lang==='en'?'Clear ALL saved work on this device?':'Padam SEMUA kerja yang disimpan pada peranti ini?')){S={};save();location.reload()}
   })});
   $$('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
 }
