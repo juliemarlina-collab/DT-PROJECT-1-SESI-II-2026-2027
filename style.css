@@ -506,3 +506,4 @@ details.case>summary h2{font-style:italic;color:var(--pur)}
 .tl b{background:var(--bk);color:var(--lime);width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:.8rem}.tl em{font-style:normal;font-size:.75rem;background:var(--pink);padding:2px 8px;border:1.5px solid var(--bk)}
 @media(max-width:900px){.a3{grid-template-columns:1fr}}
 .vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.journey .jl{grid-template-columns:repeat(7,1fr)}@media(max-width:1080px){.journey .jl{grid-template-columns:repeat(4,1fr)}}@media(max-width:720px){.journey .jl{grid-template-columns:repeat(2,1fr)}}
