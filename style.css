@@ -542,3 +542,12 @@ details.case>summary h2{font-style:italic;color:var(--pur)}
 .ice-chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bk)}
 .ice-chip[aria-pressed=true]{background:var(--bk);color:var(--lime);box-shadow:3px 3px 0 var(--pur)}
 .ice-chip.rnd{background:var(--pur);color:#fff}
+
+/* QR band */
+.qrband{display:flex;align-items:center;gap:22px;margin:22px 0;padding:16px 20px;background:#fff;border:2.5px solid var(--bk);border-radius:16px;box-shadow:5px 5px 0 var(--bk);max-width:640px}
+.qrband img{width:132px;height:132px;border:2px solid var(--bk);border-radius:8px;flex:none;image-rendering:pixelated}
+.qrband b{display:block;font-size:1.25rem;margin-bottom:4px}
+.qrband span{display:block;font-size:.95rem;margin-bottom:6px}
+.qrband code{font-size:.72rem;word-break:break-all;background:var(--lime);padding:2px 6px}
+@media(max-width:560px){.qrband{flex-direction:column;text-align:center}}
+@media print{.qrband{box-shadow:none}}
