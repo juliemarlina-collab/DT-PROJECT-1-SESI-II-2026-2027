@@ -157,3 +157,50 @@ document.addEventListener('DOMContentLoaded',function(){
 
 ;(function(){var v=document.getElementById('hv');if(!v)return;var L=(v.dataset.srcs||'').split(','),i=0;if(L.length<2){v.loop=true;return}
 v.addEventListener('ended',function(){i=(i+1)%L.length;v.src=L[i];v.play().catch(function(){})});})();
+
+/* welcome greeting + mood reply */
+(function(){
+  function g(){var h=new Date().getHours(),ms,en;
+    if(h<12){ms='Selamat pagi';en='Good morning'}else if(h<14){ms='Selamat tengah hari';en='Good afternoon'}else if(h<19){ms='Selamat petang';en='Good afternoon'}else{ms='Selamat malam';en='Good evening'}
+    var e=document.getElementById('wlGreet');if(!e)return;var s=e.querySelector('[lang=ms]'),n=e.querySelector('[lang=en]');if(s)s.textContent=ms;if(n)n.textContent=en}
+  function reply(){var box=document.querySelector('[data-pick=mood]'),r=document.getElementById('wlReply');if(!box||!r)return;
+    var on=box.querySelector('button[aria-pressed=true]');if(!on){r.textContent='';return}
+    var l=document.body.getAttribute('data-lang')==='en';r.textContent=l?on.dataset.ren:on.dataset.rms
+}
+  document.addEventListener('DOMContentLoaded',function(){g();var box=document.querySelector('[data-pick=mood]');if(!box)return;
+    box.addEventListener('click',function(){setTimeout(reply,20)});
+    document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setTimeout(reply,40)})});setTimeout(reply,150)})
+})();
+
+/* ice-breaking object picker */
+document.addEventListener('DOMContentLoaded',function(){
+  var box=document.getElementById('iceBox'),inp=document.querySelector('[data-k=ice_obj]');if(!box||!inp)return;
+  var chips=Array.prototype.slice.call(box.querySelectorAll('.ice-chip[data-ms]'));
+  function lang(){return document.body.getAttribute('data-lang')==='en'?'en':'ms'}
+  function mark(){var v=inp.value.trim().toLowerCase();chips.forEach(function(c){c.setAttribute('aria-pressed',(c.dataset.ms.toLowerCase()===v||c.dataset.en.toLowerCase()===v)?'true':'false')})}
+  function setv(c){inp.value=c.dataset[lang()];inp.dispatchEvent(new Event('input',{bubbles:true}));mark()}
+  chips.forEach(function(c){c.addEventListener('click',function(){setv(c)})});
+  var r=document.getElementById('iceRnd');if(r)r.addEventListener('click',function(){setv(chips[Math.floor(Math.random()*chips.length)])});
+  inp.addEventListener('input',mark);setTimeout(mark,200);
+});
+
+/* ice-breaking: send team idea to Google Sheet */
+document.addEventListener('DOMContentLoaded',function(){
+  var btn=document.getElementById('iceSend');if(!btn)return;
+  var msg=document.getElementById('iceMsg');
+  function en(){return document.body.getAttribute('data-lang')==='en'}
+  function L(m,e){return en()?e:m}
+  function st(){try{return JSON.parse(localStorage.getItem('dtstudio.v1')||'{}')}catch(x){return {}}}
+  btn.addEventListener('click',function(){
+    var S=st();var obj=(S.ice_obj||'').trim(),idea=(S.ice_idea||'').trim();
+    if(!obj||!idea){msg.textContent=L('Pilih satu benda dan tulis idea inovasi anda dahulu.','Pick a thing and write your innovation idea first.');return}
+    var sid='';try{sid=localStorage.getItem('dtstudio.gsid')||'';if(!sid){sid='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);localStorage.setItem('dtstudio.gsid',sid)}}catch(x){}
+    var d={type:'ice',sid:sid,supervisor:S.sup||'',group_name:S.group||'',object:obj,idea:idea,lang:en()?'en':'ms',client_ts:new Date().toISOString()};
+    var URL_=(window.DT_CONFIG&&window.DT_CONFIG.SCRIPT_URL)||'';
+    if(!URL_){msg.textContent=L('Idea disimpan pada peranti ini. Pautan pengumpulan data belum disambung.','Idea saved on this device. The data collection link is not connected yet.');return}
+    btn.disabled=true;msg.textContent=L('Menghantar…','Sending…');
+    fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+      .then(function(r){if(!r.ok)throw new Error('http');msg.textContent=L('Idea dihantar. Terima kasih!','Idea sent. Thank you!');btn.disabled=false})
+      .catch(function(){btn.disabled=false;msg.textContent=L('Gagal menghantar. Semak internet dan cuba lagi.','Could not send. Check your internet and try again.')});
+  });
+});

@@ -1,7 +1,7 @@
 /**
  * DT Studio · pengumpul data + ringkasan automatik (Google Apps Script)
  * Tampal dalam Extensions > Apps Script pada Google Sheet baharu, kemudian Deploy sebagai Web app.
- * Tab dicipta automatik:  Kumpulan (pendaftaran),  Pre,  Post,  Ringkasan (purata Pre vs Post).
+ * Tab dicipta automatik:  Kumpulan (pendaftaran),  IceBreaking (benda + idea inovasi),  Pre,  Post,  Ringkasan (purata Pre vs Post).
  * Ringkasan menggunakan formula, jadi ia dikemas kini sendiri setiap kali jawapan masuk.
  */
 var KEY = {C1:'B', C2:'C', C3:'D', C4:'A', C5:'C'};   // kunci jawapan Seksyen C
@@ -12,12 +12,12 @@ function doPost(e) {
   try {
     lock.waitLock(25000);
     var d = JSON.parse(e.postData.contents);
-    var name = d.type === 'post' ? 'Post' : (d.type === 'group' ? 'Kumpulan' : 'Pre');
+    var name = d.type === 'post' ? 'Post' : (d.type === 'group' ? 'Kumpulan' : (d.type === 'ice' ? 'IceBreaking' : 'Pre'));
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(name) || ss.insertSheet(name);
 
     Object.keys(d).forEach(function (k) { if (NUMERIC.test(k) && d[k] !== '' && !isNaN(d[k])) d[k] = Number(d[k]); });
-    if (d.type !== 'group') {
+    if (d.type === 'pre' || d.type === 'post') {
       var score = 0;
       for (var k in KEY) if (d[k] === KEY[k]) score++;
       d.C_score = score;
@@ -35,7 +35,7 @@ function doPost(e) {
       found = sh.getRange(2, sidCol, sh.getLastRow() - 1, 1).createTextFinder(String(d.sid)).matchEntireCell(true).findNext();
     }
     if (found) {
-      if (d.type === 'group') {            // pendaftaran dihantar semula: kemas kini baris yang sama
+      if (d.type === 'group' || d.type === 'ice') {   // pendaftaran / idea dihantar semula: kemas kini baris yang sama
         sh.getRange(found.getRow(), 1, 1, headers.length).setValues([rowVals]);
         return out({ok: true, updated: true});
       }
