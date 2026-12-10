@@ -179,8 +179,9 @@ document.addEventListener('DOMContentLoaded',function(){
   function lang(){return document.body.getAttribute('data-lang')==='en'?'en':'ms'}
   function mark(){var v=inp.value.trim().toLowerCase();chips.forEach(function(c){c.setAttribute('aria-pressed',(c.dataset.ms.toLowerCase()===v||c.dataset.en.toLowerCase()===v)?'true':'false')})}
   function setv(c){inp.value=c.dataset[lang()];inp.dispatchEvent(new Event('input',{bubbles:true}));mark()}
-  chips.forEach(function(c){c.addEventListener('click',function(){setv(c)})});
-  var r=document.getElementById('iceRnd');if(r)r.addEventListener('click',function(){setv(chips[Math.floor(Math.random()*chips.length)])});
+  function rev(){box.classList.remove('mystery')}
+  chips.forEach(function(c){c.addEventListener('click',function(){rev();setv(c)})});var rv=document.getElementById('iceRev');if(rv)rv.addEventListener('click',rev);
+  var r=document.getElementById('iceRnd');if(r)r.addEventListener('click',function(){rev();setv(chips[Math.floor(Math.random()*chips.length)])});
   inp.addEventListener('input',mark);setTimeout(mark,200);
 });
 
