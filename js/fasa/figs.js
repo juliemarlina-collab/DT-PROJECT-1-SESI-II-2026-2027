@@ -1,4 +1,4 @@
-/* Infografik automatik: letak fail WebP dengan nama di bawah dalam folder assets, gambar muncul sendiri dalam Belajar > Konsep.
+/* Infografik automatik: letak fail WebP dengan nama di bawah dalam folder assets/img/<nama-halaman>/ (contoh assets/img/fasa-4-prototaip/p3-bina.webp), gambar muncul sendiri dalam Belajar > Konsep.
    Jika fail belum ada, tiada apa-apa dipaparkan dan tiada ralat. */
 (function(){
 'use strict';
@@ -13,7 +13,7 @@ var P=M[page];if(!P)return;
 function add(id,v){
   var act=document.getElementById(id);if(!act)return;
   var pane=act.querySelector('[data-em-pane="learn"]');if(!pane||pane.querySelector('.gen-fig'))return;
-  var src='./assets/'+v[0]+'.webp';
+  var src='./assets/img/'+page.replace('.html','')+'/'+v[0]+'.webp';
   var im=new Image();
   im.onload=function(){
     var f=document.createElement('figure');f.className='gen-fig';f.style.cssText='margin:12px 0 0';
@@ -28,15 +28,15 @@ function add(id,v){
   im.src=src;
 }
 document.addEventListener('DOMContentLoaded',function(){for(var id in P)add(id,P[id])});
-/* Gambar bidang dalam kad Laluan bidang: deq-1-empati.webp, deg-3-idea.webp, dep-5-uji.webp ... */
+/* Gambar bidang dalam kad Laluan bidang: assets/img/bidang/deq/deq-1-empati.webp, deg/deg-3-idea.webp, dtk/dtk-5-uji.webp ... */
 var SUF={'fasa-1-empati.html':['1','empati'],'fasa-2-definisi.html':['2','definisi'],'fasa-3-idea.html':['3','idea'],'fasa-4-prototaip.html':['4','prototaip'],'fasa-5-uji.html':['5','uji']};
-var CODES=['deq','deg','det','dep','dtk'];
+var CODES=['deq','deg','det','dtk'];
 document.addEventListener('DOMContentLoaded',function(){
   var sf=SUF[page];if(!sf)return;
   var cards=document.querySelectorAll('.c-bidang .sticky');
   cards.forEach(function(c,i){
     var code=CODES[i];if(!code||c.querySelector('.gen-fig'))return;
-    var src='./assets/'+code+'-'+sf[0]+'-'+sf[1]+'.webp',im=new Image();
+    var src='./assets/img/bidang/'+code+'/'+code+'-'+sf[0]+'-'+sf[1]+'.webp',im=new Image();
     im.onload=function(){var a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener';a.className='gen-fig';
       im.alt=code.toUpperCase()+' '+sf[1];im.loading='lazy';im.style.cssText='width:100%;height:auto;border:2px solid #151515;border-radius:10px;display:block;margin:0 0 8px';
       a.appendChild(im);c.insertBefore(a,c.firstChild)};
@@ -45,3 +45,17 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 })();
+
+/* Ringkasan 4 bidang: matriks sebelum kad, produk akhir selepas kad (Fasa 5). Fail: assets/img/ringkasan/ dan assets/img/produk/. Tiada fail = tiada paparan. */
+document.addEventListener('DOMContentLoaded',function(){
+  var first=document.querySelector('.c-bidang .sticky');if(!first)return;var grid=first.parentNode;
+  function fig(src,ms,en,w){var f=document.createElement('figure');f.className='gen-fig';f.style.cssText='margin:0 0 12px';var im=new Image();
+    im.onload=function(){var a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener';im.alt=en;im.loading='lazy';im.style.cssText='width:100%;height:auto;border:2px solid #151515;border-radius:12px;display:block';a.appendChild(im);f.appendChild(a);
+      var c=document.createElement('figcaption');c.style.cssText='font-size:.82rem;margin-top:4px';c.innerHTML='<span lang="ms">'+ms+'</span><span lang="en">'+en+'</span>';f.appendChild(c);if(f.parentNode)return;w(f)};im.onerror=function(){};im.src=src;return f}
+  fig('./assets/img/ringkasan/ringkasan-matriks.webp','Satu MakCik Aminah, empat bidang, lima fasa','One MakCik Aminah, four fields, five stages',function(f){grid.parentNode.insertBefore(f,grid)});
+  if(location.pathname.indexOf('fasa-5-uji')>-1){
+    var box=document.createElement('div');box.style.cssText='margin-top:14px';grid.parentNode.insertBefore(box,grid.nextSibling);
+    fig('./assets/img/ringkasan/ringkasan-4-penyelesaian.webp','Empat penyelesaian ErgoClean','The four ErgoClean solutions',function(f){box.appendChild(f)});
+    var g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px';box.appendChild(g);
+    [['eco','ErgoClean Eco (DEQ)'],['green','ErgoClean Green (DEG)'],['motor','ErgoClean Motor (DET)'],['log','ErgoClean Log (DTK)']].forEach(function(p){fig('./assets/img/produk/ergoclean-'+p[0]+'.webp',p[1],p[1],function(f){g.appendChild(f)})})}
+});
