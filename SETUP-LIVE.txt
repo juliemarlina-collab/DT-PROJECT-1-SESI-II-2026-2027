@@ -1,0 +1,11 @@
+LIVE DISPLAY SETUP (10 minit)
+1. Buat Google Sheet baharu. Extensions > Apps Script. Padam kod lama, tampal Code.gs. Save.
+2. Deploy > New deployment > jenis Web app. Execute as: Me. Who has access: Anyone. Deploy. Benarkan akses.
+3. Salin URL yang berakhir /exec.
+4. Buka studio3.js. Baris 3: var SUBMIT_URL = "URL-ANDA";  (simpan)
+5. Buka live.html. Cari var API="";  tampal URL yang sama. (atau tampal terus pada skrin live.html masa mula)
+6. Upload studio3.js, live.html, dt.css, semua .html ke GitHub. Hard refresh.
+7. Test: isi kod + tick persetujuan di Pra-ujian, tekan "Submit pre-test". Baris muncul dalam sheet "Responses". Buka .../live.html: kiraan naik dalam 8 saat.
+Paparkan live.html di projektor (butang Full screen).
+Nota: pelajar mesti tick kotak persetujuan sebelum Submit. Kod yang sama menghantar semula = kemas kini baris, bukan duplikat.
+Jika tak sempat setup: laman tetap berfungsi tanpa URL (butang Submit tersembunyi; guna Download research data .csv).

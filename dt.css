@@ -248,31 +248,3 @@ body[data-phase=define] .example-box{background:#efe9ff;border-left-color:#b9a7f
 .resume{display:inline-flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:16px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(228,255,60,.5);color:#fff;text-decoration:none;font-size:15px}
 .resume b{color:#e4ff3c}
 .obp-c.nx{outline:2px solid #e4ff3c;outline-offset:2px}
-
-/* v7.4 native worked examples in "See example" */
-.xv{display:grid;gap:10px;margin-top:12px;color:#111}
-.xv-t{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid #111;border-radius:12px;overflow:hidden;font-size:14px;line-height:1.4}
-.xv-t th,.xv-t td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid #e3dccf}
-.xv-t tr:last-child th,.xv-t tr:last-child td{border-bottom:0}
-.xv-t tbody th{width:104px;background:#ffb3d1;white-space:nowrap}
-.xv-t tbody th b{font-size:20px;display:block;line-height:1}
-.xv-t tbody th small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.xv-3 thead th{background:#111;color:#e4ff3c;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.xv-you td{background:#fffbe0;border-top:2px dashed #111;color:#4a4a42;font-style:italic}
-.xv-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.xv-ok,.xv-bad{border-radius:12px;padding:10px 12px;font-size:14px;border:2px solid #111;background:#fff}
-.xv-ok{border-color:#2d7a00;background:#f2ffd0}.xv-bad{border-color:#b3261e;background:#ffe9e7}
-.xv-ok ul,.xv-bad ul{margin:6px 0 0;padding-left:18px}.xv-ok li,.xv-bad li{margin:4px 0}
-.xv-say{border-radius:12px;padding:12px 14px;background:#fff3c2;border:2px dashed #111;font-size:14px}.xv-say p{margin:4px 0 0;font-size:15px}
-.xv-chips{display:flex;flex-wrap:wrap;gap:8px}.xv-chips span{background:#111;color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
-.xv-no{margin:0!important;font-size:13px!important;color:#4a3d63}
-.xv-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.xv-map>div{border-radius:12px;border:2px solid #111;padding:10px 12px;min-height:84px;font-size:14px;line-height:1.35}
-.xv-map b{display:block;font-size:14px;letter-spacing:.04em;margin-bottom:4px}.xv-map i{font-style:normal;font-size:10px;font-weight:700;text-transform:uppercase;opacity:.7}
-.xv-map .s1{background:#ffb3d1}.xv-map .s2{background:#b9a7ff}.xv-map .s3{background:#e4ff3c}.xv-map .s4{background:#8fd6ff}
-.xv-persona{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start;background:#fff;border:2px solid #111;border-radius:14px;padding:12px}
-.xv-persona img{width:112px;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:#eee}
-.xv-persona h4{font-size:20px;margin:2px 0;text-transform:uppercase}.xv-persona p{margin:0 0 6px;font-size:13px;color:#555}
-.xv-persona dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:13px}.xv-persona dt{font-weight:800}.xv-persona dd{margin:0}
-.xv-draft{display:inline-block;background:#111;color:#e4ff3c;font-size:10px;font-weight:800;letter-spacing:.1em;border-radius:6px;padding:2px 8px}
-@media(max-width:520px){.xv-2{grid-template-columns:1fr}.xv-persona{grid-template-columns:84px minmax(0,1fr)}.xv-persona img{width:84px}.xv-t tbody th{width:88px}}

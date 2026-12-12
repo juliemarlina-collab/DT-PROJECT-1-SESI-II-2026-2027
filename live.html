@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DT Studio · Live results</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--l:#e4ff3c;--k:#0b0b0b;--v:#c9b6ff;--w:#f6f4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--k);color:var(--w);font-family:"Space Grotesk",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 28px;border-bottom:2px solid #222}
+header h1{font-size:clamp(22px,3vw,40px);margin:0;letter-spacing:-.02em}header h1 b{color:var(--l)}
+.dot{width:12px;height:12px;border-radius:50%;background:#666;display:inline-block;margin-right:8px}.dot.ok{background:var(--l);box-shadow:0 0 12px var(--l)}.dot.bad{background:#ff5a5a}
+.meta{margin-left:auto;font-size:14px;opacity:.7;text-align:right}
+main{padding:22px 28px 40px;display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.c{background:#151515;border:2px solid #2a2a2a;border-radius:18px;padding:18px 20px}
+.c h2{margin:0 0 12px;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--v)}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media(max-width:1000px){.s3,.s4,.s6,.s8{grid-column:span 12}}
+.big{white-space:nowrap;font-size:clamp(36px,4.6vw,76px);font-weight:800;line-height:1;color:var(--l)}.big small{font-size:.35em;color:var(--w);opacity:.6;font-weight:600}
+.lab{font-size:14px;opacity:.7;margin-top:6px}.delta{color:var(--l);font-weight:700}
+.row{display:grid;grid-template-columns:minmax(150px,42%) 1fr 56px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar{height:12px;background:#262626;border-radius:8px;overflow:hidden;position:relative;margin:2px 0}.bar i{display:block;height:100%;border-radius:8px;transition:width .8s}
+.pre i{background:var(--v)}.post i{background:var(--l)}.one i{background:var(--l)}
+.v{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.leg{font-size:12px;opacity:.75;display:flex;gap:16px;margin-bottom:6px}.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--v)}.leg span+span:before{background:var(--l)}
+.cm{max-height:330px;overflow:hidden}.cm p{margin:0 0 10px;padding:10px 12px;background:#1d1d1d;border-left:4px solid var(--l);border-radius:8px;font-size:clamp(14px,1.4vw,19px);animation:in .6s}
+.cm p small{display:block;opacity:.5;font-size:11px;margin-top:3px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+button,input{font:inherit}.cfg{display:none;padding:28px}.cfg.on{display:block}.cfg input{width:min(640px,90%);padding:10px;border-radius:8px;border:2px solid var(--l);background:#111;color:#fff}.cfg button{padding:10px 18px;border-radius:8px;border:0;background:var(--l);font-weight:700;margin-left:8px;cursor:pointer}
+.ghost{background:none;border:2px solid #333;color:var(--w);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px}
+.empty{opacity:.5;font-size:14px}
+</style></head><body>
+<header><h1>DT <b>Studio</b> · Live results</h1><span><span class="dot" id="dot"></span><span id="st">Connecting…</span></span>
+<div class="meta"><div id="up"></div><button class="ghost" id="chg">Change data link</button> <button class="ghost" id="fs">Full screen</button></div></header>
+<div class="cfg" id="cfg"><p>Paste the Apps Script Web app URL (ends with /exec):</p><input id="url" placeholder="https://script.google.com/macros/s/…/exec"><button id="go">Start</button></div>
+<main id="m">
+<div class="c s3"><h2>Responses</h2><div class="big" id="n">0</div><div class="lab"><span id="npre">0</span> pre · <span id="npost">0</span> after</div></div>
+<div class="c s3"><h2>Knowledge check (/5)</h2><div class="big"><span id="kpre">–</span><small> → </small><span id="kpost">–</span></div><div class="lab">Average score · <span class="delta" id="kd"></span></div></div>
+<div class="c s3"><h2>Confidence (1–5)</h2><div class="big"><span id="cpre">–</span><small> → </small><span id="cpost">–</span></div><div class="lab">Average of 6 statements · <span class="delta" id="cd"></span></div></div>
+<div class="c s3"><h2>Website helped</h2><div class="big"><span id="wp">–</span><small>%</small></div><div class="lab">rated 4–5 on average (<span id="wn">0</span> answers)</div></div>
+<div class="c s6"><h2>Skills &amp; confidence: before vs after</h2><div class="leg"><span>Before</span><span>After</span></div><div id="lk"></div></div>
+<div class="c s6"><h2>Knowledge check · % correct</h2><div class="leg"><span>Before</span><span>After</span></div><div id="kq"></div></div>
+<div class="c s6"><h2>Did the website help? (mean 1–5)</h2><div id="wl"></div></div>
+<div class="c s6"><h2>Most helpful part</h2><div id="wb"></div></div>
+<div class="c s4"><h2>Programme / semester</h2><div id="d1"></div></div>
+<div class="c s4"><h2>Used design thinking before?</h2><div id="d2"></div></div>
+<div class="c s4"><h2>AI use for study / gender / age</h2><div id="d3"></div></div>
+<div class="c s6"><h2>What students learned</h2><div class="cm" id="lr"><p class="empty">Waiting for answers…</p></div></div>
+<div class="c s6"><h2>Fix or add on the website</h2><div class="cm" id="fx"><p class="empty">Waiting for answers…</p></div></div>
+</main>
+<script>
+var API="";  /* paste your Apps Script /exec URL here, or use the box on screen */
+var LKT=["Find a good project topic","Understand the 5 DT stages","Confident interviewing users","Confident using AI to learn","Confident presenting my idea","Tell real problem from assumption"];
+var KQT=["Empathy focus","Best interview question","Proper need statement","SCAMPER meaning","Why prototype early"];
+var WLT=["Helped me follow the steps","Instructions were clear","AI prompts made me think","Templates and examples useful","Easy to use on my device","Would use it again for FYP"];
+var $=function(i){return document.getElementById(i)};
+try{API=API||new URLSearchParams(location.search).get("api")||localStorage.getItem("dtlive")||""}catch(e){}
+function num(x){x=parseFloat(x);return isNaN(x)?null:x}
+function avg(a){a=a.filter(function(x){return x!=null});return a.length?a.reduce(function(s,x){return s+x},0)/a.length:null}
+function f1(x){return x==null?"–":x.toFixed(1)}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function bars(el,items,max,cls){el.innerHTML=items.length?items.map(function(x){return '<div class="row"><div>'+esc(x[0])+'</div><div class="bar '+(cls||"one")+'"><i style="width:'+Math.round(x[1]/max*100)+'%"></i></div><div class="v">'+x[2]+'</div></div>'}).join(""):'<div class="empty">No data yet</div>'}
+function dual(el,labels,a,b,max,fmt){el.innerHTML=labels.map(function(t,i){return '<div class="row"><div>'+esc(t)+'</div><div><div class="bar pre"><i style="width:'+((a[i]||0)/max*100)+'%"></i></div><div class="bar post"><i style="width:'+((b[i]||0)/max*100)+'%"></i></div></div><div class="v">'+fmt(a[i])+'<br>'+fmt(b[i])+'</div></div>'}).join("")}
+function tally(rows,key,clean){var c={};rows.forEach(function(r){var v=String(r[key]||"").trim();if(!v)return;if(clean)v=clean(v);c[v]=(c[v]||0)+1});return Object.keys(c).map(function(k){return[k,c[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function en(v){return v.split(" / ")[0]}
+function render(d){
+ var R=d.rows,pre=R.filter(function(r){return r.set=="pre"}),post=R.filter(function(r){return r.set=="post"});
+ $("n").textContent=R.length;$("npre").textContent=pre.length;$("npost").textContent=post.length;
+ var sc=function(a){return avg(a.map(function(r){return num(r.score)}))};
+ var kp=sc(pre),ko=sc(post);$("kpre").textContent=f1(kp);$("kpost").textContent=f1(ko);$("kd").textContent=kp!=null&&ko!=null?(ko-kp>=0?"+":"")+(ko-kp).toFixed(1):"";
+ var lm=function(a,i){return avg(a.map(function(r){return num(r["l"+(i+1)])}))};
+ var pa=[],po=[];for(var i=0;i<6;i++){pa.push(lm(pre,i));po.push(lm(post,i))}
+ var cp=avg(pa),co=avg(po);$("cpre").textContent=f1(cp);$("cpost").textContent=f1(co);$("cd").textContent=cp!=null&&co!=null?(co-cp>=0?"+":"")+(co-cp).toFixed(1):"";
+ dual($("lk"),LKT,pa,po,5,function(x){return x==null?"–":x.toFixed(1)});
+ var kk=function(a,i){var v=a.map(function(r){return num(r["k"+(i+1)])}).filter(function(x){return x!=null});return v.length?avg(v)*100:null};
+ var ka=[],kb=[];for(i=0;i<5;i++){ka.push(kk(pre,i));kb.push(kk(post,i))}
+ dual($("kq"),KQT,ka,kb,100,function(x){return x==null?"–":Math.round(x)+"%"});
+ var wm=[];for(i=0;i<6;i++)wm.push(lm(post.map(function(r){var o={};o["l"+(i+1)]=r["w"+(i+1)];return o}),i));
+ bars($("wl"),WLT.map(function(t,i){return[t,wm[i]||0,f1(wm[i])]}),5);
+ var wr=post.map(function(r){var v=[1,2,3,4,5,6].map(function(k){return num(r["w"+k])}).filter(function(x){return x!=null});return v.length?avg(v):null}).filter(function(x){return x!=null});
+ $("wn").textContent=wr.length;$("wp").textContent=wr.length?Math.round(wr.filter(function(x){return x>=4}).length/wr.length*100):"–";
+ var wb=tally(post,"wbest",en);bars($("wb"),wb.map(function(x){return[x[0],x[1],x[1]]}),wb.length?wb[0][1]:1);
+ var all=pre.concat(post.filter(function(p){return !pre.some(function(q){return String(q.code).toUpperCase()==String(p.code).toUpperCase()})}));
+ var t1=tally(all,"prog",function(v){return v.toUpperCase()}).slice(0,4).concat(tally(all,"sem",en).slice(0,3));bars($("d1"),t1.map(function(x){return[x[0],x[1],x[1]]}),Math.max.apply(null,t1.map(function(x){return x[1]}).concat([1])));
+ var t2=tally(all,"dt",en);bars($("d2"),t2.map(function(x){return[x[0],x[1],x[1]]}),Math.max.apply(null,t2.map(function(x){return x[1]}).concat([1])));
+ var t3=tally(pre,"ai",en).concat(tally(all,"gender",en),tally(all,"age"));bars($("d3"),t3.map(function(x){return[x[0],x[1],x[1]]}),Math.max.apply(null,t3.map(function(x){return x[1]}).concat([1])));
+ var cm=function(el,key){var a=post.filter(function(r){return String(r[key]||"").trim()}).sort(function(a,b){return String(b.ts)<String(a.ts)?-1:1}).slice(0,8);el.innerHTML=a.length?a.map(function(r){return '<p>'+esc(String(r[key]).slice(0,220))+'<small>'+esc(r.prog||"")+(r.group?" · Group "+esc(r.group):"")+'</small></p>'}).join(""):'<p class="empty">Waiting for answers…</p>'};
+ cm($("lr"),"learned");cm($("fx"),"wfix");
+ $("up").textContent="Updated "+new Date().toLocaleTimeString()}
+function tick(){if(!API)return;
+ var cb="dtcb"+Date.now(),s=document.createElement("script"),done=false;
+ window[cb]=function(d){done=true;$("dot").className="dot ok";$("st").textContent="Live";render(d);s.remove();delete window[cb]};
+ s.onerror=function(){$("dot").className="dot bad";$("st").textContent="Cannot reach data link";s.remove()};
+ s.src=API+(API.indexOf("?")>-1?"&":"?")+"callback="+cb+"&_="+Date.now();document.head.appendChild(s);
+ setTimeout(function(){if(!done){$("dot").className="dot bad";$("st").textContent="No response"}},12000)}
+function init(){if(!API){$("cfg").className="cfg on";$("st").textContent="Not connected";return}$("cfg").className="cfg";tick()}
+$("go").onclick=function(){API=$("url").value.trim();try{localStorage.setItem("dtlive",API)}catch(e){}init()};
+$("chg").onclick=function(){$("cfg").className="cfg on";$("url").value=API};
+$("fs").onclick=function(){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement)};
+init();setInterval(tick,8000);
+</script></body></html>
