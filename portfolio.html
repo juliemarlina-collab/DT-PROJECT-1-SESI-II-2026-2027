@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio kumpulan · DT Studio</title>
+<meta name="description" content="Understand real users before you look for solutions.">
+<meta property="og:type" content="website"><meta property="og:title" content="1 · Empathise · DT Studio"><meta property="og:description" content="Understand real users before you look for solutions.">
+<!-- Tukar kepada URL penuh selepas deploy, cth: https://NAMA.github.io/NAMA-REPO/assets/og-dt.jpg -->
+<meta property="og:image" content="./assets/og-dt.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b10"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b10'/%3E%3Ctext x='10' y='44' font-family='Arial' font-weight='900' font-size='34' fill='white'%3Edt%3C/text%3E%3Ccircle cx='51' cy='42' r='5' fill='%23d4f53c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kaushan+Script&display=swap"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/panduan.css"><script src="./js/core/script.js" defer></script><script src="./js/fasa/preview.js" defer></script></head>
+<body class="dt-studio" data-lang="ms">
+<header class="hd"><div class="wrap"><a class="logo" href="index.html" aria-label="DT Studio">dt<i>.</i></a>
+<nav class="nav" aria-label="Navigasi"><a href="index.html"><span lang="ms">Utama</span><span lang="en">Home</span></a><a href="fasa-1-empati.html"><span class="n">1</span><span lang="ms">Empati</span><span lang="en">Empathise</span></a><a href="fasa-2-definisi.html"><span class="n">2</span><span lang="ms">Definisi</span><span lang="en">Define</span></a><a href="fasa-3-idea.html"><span class="n">3</span><span lang="ms">Idea</span><span lang="en">Ideate</span></a><a href="fasa-4-prototaip.html"><span class="n">4</span><span lang="ms">Prototaip</span><span lang="en">Prototype</span></a><a href="fasa-5-uji.html"><span class="n">5</span><span lang="ms">Uji</span><span lang="en">Test</span></a><a href="panduan.html" aria-current=page><span lang="ms">Panduan</span><span lang="en">Guide</span></a><a href="ringkasan.html"><span lang="ms">Ringkasan</span><span lang="en">Summary</span></a></nav>
+<div class="hd-r"><a class="gchip" id="gchip" href="daftar.html">Daftar kumpulan</a><span class="prog"><span lang="ms">Siap</span><span lang="en">Done</span> <b>0</b>/5</span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="true">BM</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></div></header>
+<main id="main" class="gd">
+<div class="gd-top"><small><span lang="ms">Portfolio Design Thinking kumpulan</span><span lang="en">Team Design Thinking portfolio</span></small>
+<h1 id="pfTitle"></h1><p style="margin:0;color:#ffffffcc" id="pfMeta"></p></div>
+<div id="pfBody" style="display:grid;gap:18px"></div>
+<div class="gd-go no-print" style="margin-top:20px"><button class="btn" type="button" data-print><span lang="ms">Cetak / simpan PDF</span><span lang="en">Print / save PDF</span></button><a class="btn out" href="panduan.html"><span lang="ms">Kembali ke panduan</span><span lang="en">Back to guide</span></a></div>
+<p class="gd-hint no-print"><span lang="ms">Portfolio ini dijana daripada jawapan yang disimpan pada peranti ini. Gunakan peranti yang sama untuk melihatnya. Gunakannya untuk bersedia membentangkan Project 1.</span><span lang="en">This portfolio is built from answers saved on this device. Use the same device to view it. Use it to prepare your Project 1 presentation.</span></p>
+</main>
+<footer class="ft"><div class="wrap ftg"><div><b>dt.</b> · DEE40202 · JKE Project 1<br>Politeknik Port Dickson</div><div class="ftt"><small><span lang="ms">Trainer</span><span lang="en">Trainers</span></small><ul><li><b>Puan Razimah</b> · JKE</li><li><b>Madam Julie</b> · JPA</li><li><b>Encik Hazree</b> · JKE</li><li><b>Madam Anne</b> · JKA</li></ul></div></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>document.addEventListener('DOMContentLoaded',function(){var s=DT_PREVIEW.read();var g=(s.group||'').trim();
+document.getElementById('pfTitle').innerHTML=g?g.replace(/</g,'&lt;'):'<span lang="ms">Kumpulan anda</span><span lang="en">Your team</span>';
+document.getElementById('pfMeta').textContent=[s.project,s.gcode,s.sup].filter(Boolean).join(' · ');
+document.getElementById('pfBody').innerHTML=DT_PREVIEW.keys.map(function(k){return DT_PREVIEW.card(k,s,false)}).join('')});</script></body></html>
