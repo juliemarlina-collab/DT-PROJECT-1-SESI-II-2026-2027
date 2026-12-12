@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DT Studio · Live results</title>
-<link rel="stylesheet" href="fonts.css">
+<title>DT Studio · Live results</title><script src="./config.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
 <style>
 :root{--l:#e4ff3c;--k:#0b0b0b;--v:#c9b6ff;--w:#f6f4ef}
-*{box-sizing:border-box}body{margin:0;background:var(--k);color:var(--w);font-family:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--k);color:var(--w);font-family:"Manrope",system-ui,sans-serif}
 header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 28px;border-bottom:2px solid #222}
 header h1{font-size:clamp(22px,3vw,40px);margin:0;letter-spacing:-.02em}header h1 b{color:var(--l)}
 .dot{width:12px;height:12px;border-radius:50%;background:#666;display:inline-block;margin-right:8px}.dot.ok{background:var(--l);box-shadow:0 0 12px var(--l)}.dot.bad{background:#ff5a5a}
@@ -52,38 +52,39 @@ var LKT=["Find a good project topic","Understand the 5 DT stages","Confident int
 var KQT=["Empathy focus","Best interview question","Proper need statement","SCAMPER meaning","Why prototype early"];
 var WLT=["Helped me follow the steps","Instructions were clear","AI prompts made me think","Templates and examples useful","Easy to use on my device","Would use it again for FYP"];
 var $=function(i){return document.getElementById(i)};
-try{API=API||new URLSearchParams(location.search).get("api")||localStorage.getItem("dtlive")||""}catch(e){}
+try{API=API||new URLSearchParams(location.search).get("api")||(window.DT_CONFIG&&window.DT_CONFIG.SCRIPT_URL)||localStorage.getItem("dtlive")||""}catch(e){}
 function num(x){x=parseFloat(x);return isNaN(x)?null:x}
 function avg(a){a=a.filter(function(x){return x!=null});return a.length?a.reduce(function(s,x){return s+x},0)/a.length:null}
 function f1(x){return x==null?"–":x.toFixed(1)}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
 function bars(el,items,max,cls){el.innerHTML=items.length?items.map(function(x){return '<div class="row"><div>'+esc(x[0])+'</div><div class="bar '+(cls||"one")+'"><i style="width:'+Math.round(x[1]/max*100)+'%"></i></div><div class="v">'+x[2]+'</div></div>'}).join(""):'<div class="empty">No data yet</div>'}
 function dual(el,labels,a,b,max,fmt){el.innerHTML=labels.map(function(t,i){return '<div class="row"><div>'+esc(t)+'</div><div><div class="bar pre"><i style="width:'+((a[i]||0)/max*100)+'%"></i></div><div class="bar post"><i style="width:'+((b[i]||0)/max*100)+'%"></i></div></div><div class="v">'+fmt(a[i])+'<br>'+fmt(b[i])+'</div></div>'}).join("")}
-function tally(rows,key,clean){var c={};rows.forEach(function(r){var v=String(r[key]||"").trim();if(!v)return;if(clean)v=clean(v);c[v]=(c[v]||0)+1});return Object.keys(c).map(function(k){return[k,c[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function tally(rows,key,clean){var c={};rows.forEach(function(r){var v=String(r[key]===undefined?"":r[key]).trim();if(!v)return;if(clean)v=clean(v);c[v]=(c[v]||0)+1});return Object.keys(c).map(function(k){return[k,c[k]]}).sort(function(a,b){return b[1]-a[1]})}
 function en(v){return v.split(" / ")[0]}
+var KEY={C1:"B",C2:"C",C3:"D",C4:"A",C5:"C"};
 function render(d){
- var R=d.rows,pre=R.filter(function(r){return r.set=="pre"}),post=R.filter(function(r){return r.set=="post"});
+ var pre=d.pre||[],post=d.post||[],R=pre.concat(post);
  $("n").textContent=R.length;$("npre").textContent=pre.length;$("npost").textContent=post.length;
- var sc=function(a){return avg(a.map(function(r){return num(r.score)}))};
+ var sc=function(a){return avg(a.map(function(r){return num(r.C_score)}))};
  var kp=sc(pre),ko=sc(post);$("kpre").textContent=f1(kp);$("kpost").textContent=f1(ko);$("kd").textContent=kp!=null&&ko!=null?(ko-kp>=0?"+":"")+(ko-kp).toFixed(1):"";
- var lm=function(a,i){return avg(a.map(function(r){return num(r["l"+(i+1)])}))};
+ var lm=function(a,i){return avg(a.map(function(r){return num(r["B"+(i+1)])}))};
  var pa=[],po=[];for(var i=0;i<6;i++){pa.push(lm(pre,i));po.push(lm(post,i))}
  var cp=avg(pa),co=avg(po);$("cpre").textContent=f1(cp);$("cpost").textContent=f1(co);$("cd").textContent=cp!=null&&co!=null?(co-cp>=0?"+":"")+(co-cp).toFixed(1):"";
  dual($("lk"),LKT,pa,po,5,function(x){return x==null?"–":x.toFixed(1)});
- var kk=function(a,i){var v=a.map(function(r){return num(r["k"+(i+1)])}).filter(function(x){return x!=null});return v.length?avg(v)*100:null};
+ var kk=function(a,i){var q="C"+(i+1),v=a.filter(function(r){return r[q]!==""&&r[q]!=null}).map(function(r){return String(r[q]).toUpperCase()===KEY[q]?1:0});return v.length?avg(v)*100:null};
  var ka=[],kb=[];for(i=0;i<5;i++){ka.push(kk(pre,i));kb.push(kk(post,i))}
  dual($("kq"),KQT,ka,kb,100,function(x){return x==null?"–":Math.round(x)+"%"});
- var wm=[];for(i=0;i<6;i++)wm.push(lm(post.map(function(r){var o={};o["l"+(i+1)]=r["w"+(i+1)];return o}),i));
+ var wm=[];for(i=0;i<6;i++)wm.push(avg(post.map(function(r){return num(r["E"+(i+1)])})));
  bars($("wl"),WLT.map(function(t,i){return[t,wm[i]||0,f1(wm[i])]}),5);
- var wr=post.map(function(r){var v=[1,2,3,4,5,6].map(function(k){return num(r["w"+k])}).filter(function(x){return x!=null});return v.length?avg(v):null}).filter(function(x){return x!=null});
+ var wr=post.map(function(r){var v=[1,2,3,4,5,6].map(function(k){return num(r["E"+k])}).filter(function(x){return x!=null});return v.length?avg(v):null}).filter(function(x){return x!=null});
  $("wn").textContent=wr.length;$("wp").textContent=wr.length?Math.round(wr.filter(function(x){return x>=4}).length/wr.length*100):"–";
- var wb=tally(post,"wbest",en);bars($("wb"),wb.map(function(x){return[x[0],x[1],x[1]]}),wb.length?wb[0][1]:1);
- var all=pre.concat(post.filter(function(p){return !pre.some(function(q){return String(q.code).toUpperCase()==String(p.code).toUpperCase()})}));
- var t1=tally(all,"prog",function(v){return v.toUpperCase()}).slice(0,4).concat(tally(all,"sem",en).slice(0,3));bars($("d1"),t1.map(function(x){return[x[0],x[1],x[1]]}),Math.max.apply(null,t1.map(function(x){return x[1]}).concat([1])));
- var t2=tally(all,"dt",en);bars($("d2"),t2.map(function(x){return[x[0],x[1],x[1]]}),Math.max.apply(null,t2.map(function(x){return x[1]}).concat([1])));
- var t3=tally(pre,"ai",en).concat(tally(all,"gender",en),tally(all,"age"));bars($("d3"),t3.map(function(x){return[x[0],x[1],x[1]]}),Math.max.apply(null,t3.map(function(x){return x[1]}).concat([1])));
- var cm=function(el,key){var a=post.filter(function(r){return String(r[key]||"").trim()}).sort(function(a,b){return String(b.ts)<String(a.ts)?-1:1}).slice(0,8);el.innerHTML=a.length?a.map(function(r){return '<p>'+esc(String(r[key]).slice(0,220))+'<small>'+esc(r.prog||"")+(r.group?" · Group "+esc(r.group):"")+'</small></p>'}).join(""):'<p class="empty">Waiting for answers…</p>'};
- cm($("lr"),"learned");cm($("fx"),"wfix");
+ var wb=tally(post,"E7");bars($("wb"),wb.map(function(x){return[x[0],x[1],x[1]]}),wb.length?wb[0][1]:1);
+ var mx=function(t){return Math.max.apply(null,t.map(function(x){return x[1]}).concat([1]))};
+ var t1=tally(pre,"A6",function(v){return v.toUpperCase()}).slice(0,4).concat(tally(pre,"A7").slice(0,3));bars($("d1"),t1.map(function(x){return[x[0],x[1],x[1]]}),mx(t1));
+ var t2=tally(pre,"A8");bars($("d2"),t2.map(function(x){return[x[0],x[1],x[1]]}),mx(t2));
+ var t3=tally(pre,"A9").concat(tally(pre,"A4"),tally(pre,"A5"));bars($("d3"),t3.map(function(x){return[x[0],x[1],x[1]]}),mx(t3));
+ var cm=function(el,key){var a=post.filter(function(r){return String(r[key]||"").trim()}).reverse().slice(0,8);el.innerHTML=a.length?a.map(function(r){return '<p>'+esc(String(r[key]).slice(0,220))+'<small>'+esc(r.A2||"")+'</small></p>'}).join(""):'<p class="empty">Waiting for answers…</p>'};
+ cm($("lr"),"D6");cm($("fx"),"E8");
  $("up").textContent="Updated "+new Date().toLocaleTimeString()}
 function tick(){if(!API)return;
  var cb="dtcb"+Date.now(),s=document.createElement("script"),done=false;
