@@ -34,8 +34,9 @@ var CODES=['deq','deg','det','dtk'];
 document.addEventListener('DOMContentLoaded',function(){
   var sf=SUF[page];if(!sf)return;
   var cards=document.querySelectorAll('.c-bidang .sticky');
+  document.querySelectorAll('.c-bidang summary em span').forEach(function(x){x.textContent=x.textContent.replace(/ · DEP/g,'')});
   cards.forEach(function(c,i){
-    var code=CODES[i];if(!code||c.querySelector('.gen-fig'))return;
+    var match=c.textContent.trim().match(/^(DEQ|DEG|DET|DEP|DTK)\b/i);var code=match&&match[1].toLowerCase();if(code==='dep'){c.hidden=true;c.style.display='none';return;}if(!CODES.includes(code)||c.querySelector('.gen-fig'))return;
     var src='./assets/img/bidang/'+code+'/'+code+'-'+sf[0]+'-'+sf[1]+'.webp',im=new Image();
     im.onload=function(){var a=document.createElement('a');a.href=src;a.target='_blank';a.rel='noopener';a.className='gen-fig';
       im.alt=code.toUpperCase()+' '+sf[1];im.loading='lazy';im.style.cssText='width:100%;height:auto;border:2px solid #151515;border-radius:10px;display:block;margin:0 0 8px';
