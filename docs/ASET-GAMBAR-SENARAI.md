@@ -1,46 +1,54 @@
 # Senarai nama fail infografik
 
-Simpan sebagai WebP, lebar 1280 px, dalam folder `assets`. Gambar muncul sendiri; tiada sunting HTML diperlukan.
+Simpan sebagai WebP, lebar 1280 px. Letak dalam folder halaman masing-masing di `assets/img/`. Gambar muncul sendiri; tiada sunting HTML diperlukan.
 
 ## Infografik aktiviti (muncul dalam 1 BELAJAR > Konsep)
 
-| Fail | Fasa | Aktiviti |
-|---|---|---|
-| `a2-empati.webp` | Fasa 1 | a2 Apa itu empati |
-| `a5-soalan.webp` | Fasa 1 | a5 Soalan temu bual |
-| `a8-transkripsi.webp` | Fasa 1 | a8 Transkripsi |
-| `a9-peta-empati.webp` | Fasa 1 | a9 Peta empati |
-| `d2-insight.webp` | Fasa 2 | d2 3 insight |
-| `d5-hmw.webp` | Fasa 2 | d5 Soalan HMW |
-| `d6-pilih-hmw.webp` | Fasa 2 | d6 Pilih HMW |
-| `i5-kekangan.webp` | Fasa 3 | i5 Kekangan |
-| `i2-crazy8.webp` | Fasa 3 | i2 Crazy 8 |
-| `i6-scamper.webp` | Fasa 3 | i6 SCAMPER |
-| `i7-gabung.webp` | Fasa 3 | i7 Gabung 3 konsep |
-| `i8-realiti.webp` | Fasa 3 | i8 Semakan realiti |
-| `i4-pilih.webp` | Fasa 3 | i4 Pilih 1 idea |
-| `p1-andaian.webp` | Fasa 4 | p1 Andaian |
-| `p2-aliran.webp` | Fasa 4 | p2 Aliran 3 langkah |
-| `p3-bina.webp` | Fasa 4 | p3 Bina prototaip |
-| `p4-selamat.webp` | Fasa 4 | p4 Keselamatan |
-| `t1-tugasan.webp` | Fasa 5 | t1 Tugasan ujian |
-| `t2-tiga-pengguna.webp` | Fasa 5 | t2 3 pengguna |
-| `t3-belajar.webp` | Fasa 5 | t3 Apa kita belajar |
-| `t4-pitch.webp` | Fasa 5 | t4 Pitch 60 saat |
+| Fail | Folder |
+|---|---|
+| `a2-empati.webp` | `assets/img/fasa-1-empati/` |
+| `a5-soalan.webp` | `assets/img/fasa-1-empati/` |
+| `a8-transkripsi.webp` | `assets/img/fasa-1-empati/` |
+| `a9-peta-empati.webp` | `assets/img/fasa-1-empati/` |
+| `d2-insight.webp` | `assets/img/fasa-2-definisi/` |
+| `d5-hmw.webp` | `assets/img/fasa-2-definisi/` |
+| `d6-pilih-hmw.webp` | `assets/img/fasa-2-definisi/` |
+| `i5-kekangan.webp` | `assets/img/fasa-3-idea/` |
+| `i2-crazy8.webp` | `assets/img/fasa-3-idea/` |
+| `i6-scamper.webp` | `assets/img/fasa-3-idea/` |
+| `i7-gabung.webp` | `assets/img/fasa-3-idea/` |
+| `i8-realiti.webp` | `assets/img/fasa-3-idea/` |
+| `i4-pilih.webp` | `assets/img/fasa-3-idea/` |
+| `p1-andaian.webp` | `assets/img/fasa-4-prototaip/` |
+| `p2-aliran.webp` | `assets/img/fasa-4-prototaip/` |
+| `p3-bina.webp` | `assets/img/fasa-4-prototaip/` |
+| `p4-selamat.webp` | `assets/img/fasa-4-prototaip/` |
+| `t1-tugasan.webp` | `assets/img/fasa-5-uji/` |
+| `t2-tiga-pengguna.webp` | `assets/img/fasa-5-uji/` |
+| `t3-belajar.webp` | `assets/img/fasa-5-uji/` |
+| `t4-pitch.webp` | `assets/img/fasa-5-uji/` |
 
 ## Gambar bidang (muncul di atas kad dalam Laluan bidang)
 
-Format: `<bidang>-<nombor fasa>-<nama fasa>.webp`, bidang = deq, deg, det, dep, dtk.
+Folder: satu subfolder setiap bidang, `assets/img/bidang/<bidang>/`, bidang = deq, deg, det, dtk. Nama: `<bidang>-<nombor fasa>-<nama fasa>.webp`, contoh `assets/img/bidang/deq/deq-1-empati.webp`. Semua 20 gambar bidang (DEQ, DEG, DET, DTK) sudah siap.
+Contoh: `deq-1-empati.webp`, `deg-3-idea.webp`, `det-4-prototaip.webp`, `dtk-5-uji.webp`. (4 bidang x 5 fasa = 20 gambar.)
 
-| Fasa | Nama fail akhir |
-|---|---|
-| 1 | `deq-1-empati.webp` ... `dtk-1-empati.webp` |
-| 2 | `deq-2-definisi.webp` ... `dtk-2-definisi.webp` |
-| 3 | `deq-3-idea.webp` ... `dtk-3-idea.webp` |
-| 4 | `deq-4-prototaip.webp` ... `dtk-4-prototaip.webp` |
-| 5 | `deq-5-uji.webp` ... `dtk-5-uji.webp` |
+## Susunan folder assets
+```
+assets/
+├─ img/
+│  ├─ fasa-1-empati/ ... fasa-5-uji/   gambar dan infografik setiap fasa
+│  ├─ bidang/                          25 gambar bidang (belum ada)
+│  ├─ aminah/                          persona, kes MakCik Aminah, hero ErgoClean
+│  ├─ hero/  cover/  umum/             gambar laman utama, kulit, og-dt.jpg, kod QR
+├─ video/                              empathy-dt, hero-present, hero-sticky, intro-dt (MP4)
+├─ doodles/                            SVG hiasan
+└─ _arsip/                             gambar lama yang tiada halaman guna (boleh dipadam)
+```
 
-(5 bidang × 5 fasa = 25 gambar.)
-
-## Gambar lain (tiada pautan automatik; guna dalam slaid atau tambah sendiri)
-`eco-prototaip.webp`, `green-prototaip.webp`, `motor-prototaip.webp`, `link-prototaip.webp`, `log-prototaip.webp`, `5-bidang-5-fasa.webp`.
+## Produk dan ringkasan (siap)
+| Fail | Folder | Dipaparkan |
+|---|---|---|
+| ringkasan-matriks.webp | assets/img/ringkasan/ | Atas kad bidang, kelima-lima fasa |
+| ringkasan-4-penyelesaian.webp | assets/img/ringkasan/ | Fasa 5, selepas kad bidang |
+| ergoclean-eco / green / motor / log .webp | assets/img/produk/ | Fasa 5, galeri produk akhir |
