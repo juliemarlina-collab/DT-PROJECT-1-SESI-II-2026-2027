@@ -1,0 +1,39 @@
+/* Hab 3x3 (Belajar / Panduan / Giliran Anda). Guna warna & gaya sedia ada. */
+.hub{display:grid;gap:8px}
+.hub-main,.hub-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hub-main button{border:1.5px solid #ffffff38;background:#1e1e26;color:#fff;padding:11px 6px;font:800 .82rem var(--sans);letter-spacing:.08em;border-radius:6px;cursor:pointer;min-height:46px}
+.hub-main button:hover{border-color:var(--lime)}
+.hub-main button[aria-pressed=true]{background:var(--lime);color:var(--bk);border-color:var(--lime)}
+.hub-sub button{border:2px solid var(--lav);background:transparent;color:#fff;padding:9px 6px;font:700 .78rem var(--sans);border-radius:6px;cursor:pointer;min-height:42px}
+.hub-sub button[aria-pressed=true]{background:var(--lav);color:var(--bk)}
+.em-ready .pp-stages,.em-ready .em-selectrow select,.em-ready .em-tabs{display:none!important}
+.em-ready .em-selectrow{justify-content:flex-end}
+.hub-po [data-em-pane]>:not(.prompt):not(.lb){display:none!important}
+.hub-np [data-em-pane=outcome]>.prompt{display:none!important}
+.hub-only .em-activity,.hub-only .em-review{display:none!important}
+.hub-kes .em-activity,.hub-kes .em-review{display:none!important}
+.hub-panel{display:none}
+.hub-panel .pan{margin:0}
+.hub-steps{list-style:none;margin:0;padding:0}
+.hub-steps li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-weight:600;line-height:1.5}
+.hub-steps li:first-child{border-top:0}
+.hub-steps li b{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--lime);border:2px solid var(--bk);font-size:.82rem}
+.hub-go{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.case-am.hub-hide{display:none}
+@media print{.hub{display:none!important}}
+.hub-pos{font:800 .7rem var(--sans);letter-spacing:.16em;color:var(--lime)}
+.hub-hint{margin:0;font-size:.82rem;font-weight:700;color:#ffffffcc}
+.hub-np .a3c .prompt{display:none!important}
+.hub-panel.on{display:block;margin:0 0 16px}
+.hub-only .hub-panel.on{display:block}
+.hub-carry{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.hub-carry:first-of-type{border-top:0}
+.hub-carry b{flex:0 0 100%;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pur)}
+.hub-carry span{flex:1 1 260px;line-height:1.5}
+.hub-prev{margin-top:0}
+.bridge .br-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:start;margin-top:10px}
+.bridge .br-arrow{align-self:center;font-weight:800;font-size:1.8rem;color:var(--pur)}
+.bridge .br-lb{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.7rem;color:var(--pur)}
+.bridge h4{font-size:1.05rem}
+@media(max-width:760px){.bridge .br-grid{grid-template-columns:1fr}.bridge .br-arrow{transform:rotate(90deg);justify-self:center}}
+@media print{.bridge{display:none}}
