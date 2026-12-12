@@ -17,7 +17,7 @@
 .hub-steps{list-style:none;margin:0;padding:0}
 .hub-steps li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-weight:600;line-height:1.5}
 .hub-steps li:first-child{border-top:0}
-.hub-steps li b{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--lime);border:2px solid var(--bk);font-size:.82rem}
+.hub-steps li>b{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:50%;background:var(--lime);border:2px solid var(--bk);font-size:.82rem}
 .hub-go{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .case-am.hub-hide{display:none}
 @media print{.hub{display:none!important}}
@@ -37,3 +37,13 @@
 .bridge h4{font-size:1.05rem}
 @media(max-width:760px){.bridge .br-grid{grid-template-columns:1fr}.bridge .br-arrow{transform:rotate(90deg);justify-self:center}}
 @media print{.bridge{display:none}}
+
+.hub-steps li>span b{display:inline;background:none;border:0;border-radius:0;padding:0;font-size:inherit;font-weight:800;width:auto;height:auto}
+
+/* 2 butang utama; 3 kumpulan aktiviti (SEDIA/LATIH/BUAT) ganti 9 nombor */
+.hub-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+.em-ready .em-progress{display:none!important}
+.em-ready .pp-stages{display:grid!important}
+@media(max-width:720px){.em-ready .em-bottom{bottom:84px}}
+
+@media(min-width:721px){.c-bidang .g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
