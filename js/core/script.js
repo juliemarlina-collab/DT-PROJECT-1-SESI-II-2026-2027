@@ -43,7 +43,7 @@ function bindFields(){
   $$('[data-k]').forEach(function(e){
     var k=e.dataset.k;
     if(e.type==='checkbox')e.checked=!!S[k];else e.value=S[k]||'';
-    e.addEventListener('input',function(){S[k]=e.type==='checkbox'?e.checked:e.value;calc();save();renderBinds();if(/^idea\d$/.test(k))renderMatrix();});
+    e.addEventListener('input',function(){S[k]=e.type==='checkbox'?e.checked:e.value;calc();save();renderBinds();if(/^idea\d$/.test(k)){renderMatrix();renderQuad();}});
   });
   $$('[data-pick]').forEach(function(box){
     var k=box.dataset.pick;
@@ -118,10 +118,13 @@ function drag(el,box,i){
     el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   });
 }
+// Ideate V4.6 accessible alternative to dragging; same original state keys.
+document.addEventListener('dt:matrix-place',function(e){var mx=$('#mx');if(!mx)return;var i=Number(e.detail?.idea),q=e.detail?.quadrant;if(!Number.isInteger(i)||i<1||i>8||!['win','big','fill','skip'].includes(q)||!String(S['idea'+i]||'').trim())return;S.mx=S.mx||{};S.mxq=S.mxq||{};var el=mx.querySelector('.stk[data-i="'+i+'"]');var w=mx.clientWidth||400,h=mx.clientHeight||360,ew=el?.offsetWidth||100,eh=el?.offsetHeight||48;var cx=((q==='win'||q==='fill') ? .25 : .75),cy=((q==='win'||q==='big') ? .25 : .75);S.mx[i]={x:Math.max(0,Math.min(100-ew/w*100,cx*100-ew/w*50)),y:Math.max(0,Math.min(100-eh/h*100,cy*100-eh/h*50))};S.mxq[i]=q;save();renderMatrix();renderQuad();});
 function renderQuad(){
   var out=$('#quad');if(!out)return;S.mxq=S.mxq||{};
   var names={win:['Menang cepat (impak tinggi, usaha rendah)','Quick wins (high impact, low effort)'],big:['Projek besar','Major projects'],fill:['Pengisi','Fill-ins'],skip:['Elakkan','Skip']};
   var g={win:[],big:[],fill:[],skip:[]};
+  var summary=$('#id-matrix-summary');if(summary){var lines=[];for(var j=1;j<=8;j++){if(S['idea'+j]&&S.mxq[j])lines.push('Idea '+j+' ['+S.mxq[j]+']: '+S['idea'+j]);}summary.value=lines.join('\n');S.id_matrix_summary=summary.value;save();}
   for(var i=1;i<=8;i++){var t=(S['idea'+i]||'').trim();if(t&&S.mxq[i])g[S.mxq[i]].push(t)}
   if(!g.win.length&&!g.big.length&&!g.fill.length&&!g.skip.length){out.textContent=lang==='en'?'Drag the stickies to see your sorted list.':'Seret nota untuk lihat senarai tersusun.';return}
   out.innerHTML='';
