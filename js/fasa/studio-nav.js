@@ -4,7 +4,7 @@
 
   const pageKey = location.pathname.split('/').pop() || 'stage';
   const storeKey = `dt_deck_${pageKey}`;
-  const state = JSON.parse(localStorage.getItem(storeKey) || '{"idx":0,"tab":"learn","done":{}}');
+  let state;try{state=JSON.parse(localStorage.getItem(storeKey)||'{}')||{}}catch(e){state={}};state.idx=Math.max(0,Math.min(activities.length,Number(state.idx)||0));state.tab=state.tab||'learn';state.done=state.done||{};
 
   const nav = document.querySelector('.em-nav');
   const progressBox = document.getElementById('em-progress');
@@ -13,7 +13,8 @@
   const countEl = document.getElementById('em-count');
   const prevBtn = document.getElementById('em-prev');
   const nextBtn = document.getElementById('em-next');
-  const doneChk = document.getElementById('em-done');
+  let doneChk = document.getElementById('em-done');
+  if(!doneChk){const label=document.createElement('label');label.className='em-complete';label.style.cssText='display:flex;gap:8px;align-items:center;padding:8px 0';label.innerHTML='<input id="em-done" type="checkbox"><span lang="ms">Aktiviti siap</span><span lang="en">Activity complete</span>';nav.appendChild(label);doneChk=label.querySelector('input');}
   const modeBtn = document.getElementById('em-mode');
   const reviewBox = document.getElementById('review');
   const sideLinks = [...document.querySelectorAll('.tl a')];
@@ -24,7 +25,8 @@
 
   const L = () => (document.body.dataset.lang === 'en' ? 'en' : 'ms');
   const ttl = h => { const s = h.querySelector(':scope > span[lang="' + L() + '"]'); return s ? s.textContent.trim() : h.textContent.trim(); };
-  const save = () => localStorage.setItem(storeKey, JSON.stringify(state));
+  const save = () => {try{localStorage.setItem(storeKey, JSON.stringify(state))}catch(e){}};
+  const refreshDone=()=>{if(window.DT_PROGRESS)activities.forEach((a,i)=>{state.done[i]=DT_PROGRESS.activity(a.id)})};
 
   // Build step pills & mobile dropdown
   activities.forEach((act, i) => {
@@ -68,6 +70,7 @@
   });
 
   function render() {
+    refreshDone();
     const total = activities.length;
     const isReview = state.idx >= total;
     activities.forEach((act, i) => {
@@ -94,7 +97,7 @@
     });
 
     select.value = state.idx;
-    const doneCount = Object.values(state.done).filter(Boolean).length;
+    const doneCount = activities.filter((a,i)=>state.done[i]===true).length;
     countEl.textContent = `${doneCount}/${total}`;
 
     if (isReview) {
@@ -106,6 +109,10 @@
       if (doneChk) {
         doneChk.parentElement.hidden = false;
         doneChk.checked = !!state.done[state.idx];
+        const isManual=!!window.DT_PROGRESS&&DT_PROGRESS.manual(activities[state.idx].id);
+        doneChk.disabled = !isManual;
+        doneChk.parentElement.querySelector('[lang=ms]').textContent=isManual?'Saya telah memahami / melengkapkan aktiviti ini':'Status automatik berdasarkan hasil aktiviti';
+        doneChk.parentElement.querySelector('[lang=en]').textContent=isManual?'I have understood / completed this activity':'Automatic status based on activity outcomes';
       }
     }
 
@@ -125,7 +132,7 @@
   nextBtn?.addEventListener('click', () => go(state.idx + 1));
   select?.addEventListener('change', e => go(Number(e.target.value)));
   doneChk?.addEventListener('change', e => {
-    state.done[state.idx] = e.target.checked;
+    if(window.DT_PROGRESS&&activities[state.idx])DT_PROGRESS.confirm(activities[state.idx].id,e.target.checked);
     save();
     render();
   });
@@ -151,5 +158,7 @@
   const upd = () => { if (!rc) return; let n = 0; const pf = rc.dataset.pfx || 'c2_'; const all = [...document.querySelectorAll('[data-k^="' + pf + '"]')]; const keys = [...new Set(all.map(e => e.dataset.k))]; keys.forEach(k => { const e = document.querySelector('[data-k="' + k + '"]'); if (e && e.checked) n++; }); rc.textContent = n + '/' + keys.length + ' ' + (L() === 'en' ? 'checklist items ticked' : 'item senarai semak ditanda'); };
   document.addEventListener('change', upd); upd();
   render();
+  function refreshProgress(){refreshDone();pillBtns.forEach((b,i)=>b.classList.toggle('is-done',!!state.done[i]));sideLinks.forEach((a,i)=>a.classList.toggle('is-done',!!state.done[i]));countEl.textContent=activities.filter((a,i)=>state.done[i]===true).length+'/'+activities.length;if(doneChk&&activities[state.idx])doneChk.checked=!!state.done[state.idx];}
+  document.addEventListener('input',()=>setTimeout(refreshProgress,50));document.addEventListener('change',()=>setTimeout(refreshProgress,50));window.addEventListener('storage',refreshProgress);window.addEventListener('pageshow',refreshProgress);window.addEventListener('focus',refreshProgress);document.addEventListener('DOMContentLoaded',refreshProgress);document.addEventListener('dt:progress-updated',()=>setTimeout(refreshProgress,50));
   new MutationObserver(() => { [...select.options].forEach((o, i) => { o.textContent = i < activities.length ? `${i + 1}. ${ttl(activities[i].querySelector('h2'))}` : `✓ ${ttl(reviewBox.querySelector('h2'))}`; }); render(); upd(); }).observe(document.body, { attributes: true, attributeFilter: ['data-lang'] });
 })();
