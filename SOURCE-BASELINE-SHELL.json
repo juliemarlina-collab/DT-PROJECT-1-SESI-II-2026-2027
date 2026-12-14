@@ -1,0 +1,21 @@
+{
+  "repository": "juliemarlina-collab/DT-PROJECT-1-SESI-II-2026-2027",
+  "branch": "main",
+  "source_blobs_before_update": {
+    "daftar.html": "5c9a3c5b0769e6c7abf7d867b757867d71177844",
+    "fasa-1-empati.html": "31d2bfc72edeb0aabeb1fbf7d07f61db8e22eff8",
+    "fasa-2-definisi.html": "890d2771321904a71d95b73277a712f5957b8fd9",
+    "fasa-3-idea.html": "3044a200118d99ca803d496747c23690fb1ef944",
+    "fasa-4-prototaip.html": "fa9a51ef1b3d96248f9f08235abc6f78b018560c",
+    "fasa-5-uji.html": "02225bbfe84b384e5b68e5858a4fd16e47aacbe3",
+    "index.html": "7d0c1b88c2b79f7fe119195ab397d43af945a855",
+    "panduan.html": "cc6c14866ec011f10fb298e4ca8fe2e8a4c4542c",
+    "portfolio.html": "6d548c11f1f9d3a6a0565936e2f3f0b83a77a36a",
+    "posttest.html": "546e624cedff211fd24a1425e93e6a73a4f22dd1",
+    "pretest.html": "ceefccefe75be3106420a21d9c09daceae62b6f9",
+    "ringkasan.html": "1f20ff99c14811ad1c8967a39287a6fc0b10554e",
+    "js/fasa/guidance-foundation-v490.js": "da77e1f3424a64844f78cdc3202479619c5954aa",
+    "js/fasa/guidance-ideate-v46.js": "99a0763b68c97ccbb57787b39bc3b919fe8a8735",
+    "js/fasa/guidance-lab-v48.js": "e8f156ff0e5ec3f644438ae7c9f7ca08021158af"
+  }
+}
