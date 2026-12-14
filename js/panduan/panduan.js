@@ -54,6 +54,19 @@ var STOPS=[
 window.DT_STOPS=STOPS;
 var card=$('#gdCard'),pills=$('#gdPills');
 if(!card)return;
+// A bare Panduan URL opens the master directory. Legacy step hashes still open the guide.
+var directory=document.getElementById('masterDirectory');
+if(directory){
+ var params=new URLSearchParams(location.search),raw=(location.hash||'').slice(1);
+ var guided=params.get('view')==='guide'||STOPS.some(function(s){return s.id===raw})||/^[1-7]$/.test(raw);
+ if(guided){directory.hidden=true;document.getElementById('main').classList.remove('md-default');document.getElementById('mdBack').hidden=false;}
+ else{
+  var toggle=document.getElementById('mdToggle'),groups=Array.from(directory.querySelectorAll('details'));
+  function syncToggle(){var all=groups.every(function(g){return g.open});toggle.innerHTML=all?T('Ringkaskan semua','Collapse all'):T('Kembangkan semua','Expand all');}
+  toggle.addEventListener('click',function(){var open=!groups.every(function(g){return g.open});groups.forEach(function(g){g.open=open});syncToggle()});
+  groups.forEach(function(g){g.addEventListener('toggle',syncToggle)});syncToggle();return;
+ }
+}
 function lang(){return document.body.getAttribute('data-lang')==='en'?'en':'ms'}
 function toast(){var t=$('#toast');if(!t)return;t.textContent=lang()==='en'?'Copied ✓':'Disalin ✓';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1600)}
 function pitchHTML(){var s=S();
@@ -111,4 +124,29 @@ document.addEventListener('DOMContentLoaded',function(){
  render();
  window.addEventListener('pageshow',function(e){if(e.persisted){G=rd(GK,G);G.done=G.done||{};render()}});window.addEventListener('storage',function(e){if(e.key===SK||e.key==='dtstudio.post')render()});document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){if(STOPS[G.cur].pitch)render()})});
 });
+})();
+
+/* Direct activity links from the master directory. Uses existing phase navigation APIs/controls. */
+(function(){
+ 'use strict';
+ var target=new URLSearchParams(location.search).get('activity');
+ if(!target)return;
+ function openActivity(){
+  var activities=Array.from(document.querySelectorAll('.em-activity'));
+  var select=document.getElementById('em-select'),nav=document.querySelector('.em-nav');
+  if(!activities.length||!select||!nav)return;
+  var idx=target==='review'&&document.getElementById('review')?activities.length:activities.findIndex(function(a){return a.id===target});
+  if(idx<0||!Array.from(select.options).some(function(o){return o.value===String(idx)}))return;
+  select.value=String(idx);select.dispatchEvent(new Event('change',{bubbles:true}));
+  // Start a linked activity in its existing Learn / Concept panel, not a previously saved unrelated panel.
+  if(idx<activities.length){
+   var concept=document.querySelector('.hub-main button');
+   if(concept)concept.click();else{var learn=activities[idx].querySelector('[data-em-tab="learn"]');if(learn)learn.click()}
+  }
+  var back=document.createElement('a');back.href='panduan.html';back.className='btn out sm';back.innerHTML='← <span lang="ms">Senarai induk</span><span lang="en">Master directory</span>';
+  var wrap=document.createElement('div');wrap.style.margin='0 0 12px';wrap.appendChild(back);nav.parentNode.insertBefore(wrap,nav);
+  // Keep the link shareable and avoid changing answer/completion storage directly.
+  nav.scrollIntoView({block:'start'});
+ }
+ if(document.readyState==='complete')openActivity();else window.addEventListener('load',openActivity,{once:true});
 })();
