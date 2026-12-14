@@ -11,7 +11,7 @@ if(!acts.length||!nav||!review)return;
 const N=acts.length,key='dt_deck_'+page,state=H.readDeck(key,acts),T=(ms,en)=>`<span lang="ms">${ms}</span><span lang="en">${en}</span>`,L=()=>document.body.dataset.lang==='en'?'en':'ms';
 const pages=['fasa-1-empati.html','fasa-2-definisi.html','fasa-3-idea.html','fasa-4-prototaip.html','fasa-5-uji.html'];
 const labels=[['Empati','Empathise'],['Definisi','Define'],['Idea','Ideate'],['Prototaip','Prototype'],['Uji','Test']];
-const thumbs=phase===1?['./assets/img/cover/cover-empathy.webp','a2-empati','empathy-cleaning-challenge','empathy-team-roles','a5-soalan','empathy-toolkit','empathy-interview','a8-transkripsi','a9-peta-empati']:['define-clustering','d2-insight','./assets/img/aminah/persona-aminah.webp','./assets/img/aminah/case-problem.webp','d5-hmw','d6-pilih-hmw'];
+const thumbs=phase===1?['./assets/img/cover/cover-empathy.webp','a2-empati','empathy-cleaning-challenge','empathy-team-roles','a5-soalan','empathy-toolkit','empathy-interview','a8-transkripsi','a9-peta-empati']:['define-clustering','d2-insight','./assets/persona-aminah.webp','./assets/case-problem.webp','d5-hmw','d6-pilih-hmw'];
 const thumbSrc=x=>x.startsWith('./')?x:`./assets/img/${page.replace('.html','')}/${x}.webp`;
 const colors=['#c9b1ff','#ffb3d1','#d4f53c','#8fd6ff','#ffa566','#c9b1ff','#ffb3d1','#8fd6ff','#d4f53c'];
 const main=nav.parentElement,note=$('.main .devnote'),side=$('.lay .side');
