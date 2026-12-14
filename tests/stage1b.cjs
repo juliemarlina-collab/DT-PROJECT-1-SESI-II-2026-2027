@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const root=process.argv[2]||path.join(__dirname,'..');
+const load=n=>fs.readFileSync(path.join(root,n),'utf8');
+const core=load('js/core/script.js');
+const store=new Map();const ls={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)};
+const document={readyState:'loading',body:{dataset:{lang:'ms'}},getElementById(){return null},querySelector(){return null},querySelectorAll(){return[]},addEventListener(){},dispatchEvent(){}};
+function tab(){const c={window:{},document,localStorage:ls,location:{pathname:'/fasa-2-definisi.html'},console,Event:function(){}};vm.createContext(c);vm.runInContext(core.replace('/* language */','window.__test={save:save,set:(k,v)=>{S[k]=v;protectCarry(k)},reload:reloadSaved,init:initialiseCarry};\n/* language */'),c);return c.window;}
+const put=s=>ls.setItem('dtstudio.v1',JSON.stringify(s));const get=()=>JSON.parse(ls.getItem('dtstudio.v1'));
+put({group:'Team A',user:'Real user',insight:'Real insight',em_pain:'Actual pain',chosen:'An idea',m1:'Member'});let a=tab();a.__test.init();assert.equal(get().ps_user,'Real user');assert.equal(get().ps_need,undefined);assert.equal(get().ps_why,undefined);assert.equal(get().chosen,'An idea');assert.equal(get().m1,'Member');
+a.__test.set('user','Updated user');assert(a.__test.save());assert.equal(get().ps_user,'Updated user');
+a.__test.set('user','');assert(a.__test.save());assert.equal(get().ps_user,'');a.__test.set('user','New user');assert(a.__test.save());assert.equal(get().ps_user,'New user');
+a.__test.set('ps_user','Refined persona');assert(a.__test.save());a.__test.set('user','Another user');assert(a.__test.save());assert.equal(get().ps_user,'Refined persona');a.__test.set('ps_user','');assert(a.__test.save());a.__test.set('user','Changed again');assert(a.__test.save());assert.equal(get().ps_user,'');
+put({user:'Earlier user',ps_user:'Existing manual'});a=tab();a.__test.init();a.__test.set('user','Later user');assert(a.__test.save());assert.equal(get().ps_user,'Existing manual');
+put({user:'First'});a=tab();a.__test.init();let b=tab();b.__test.set('ps_user','Manual in tab B');assert(b.__test.save());a.__test.set('user','Updated in tab A');assert(a.__test.save());assert.equal(get().ps_user,'Manual in tab B');
+console.log('PASS: equivalent user carried, source updates and deletions propagated, legacy/manual/blank values protected, no new interpretation or evidence fabricated, sequential stale tab merge.');
+const c={window:{},document,localStorage:ls,location:{pathname:'/fasa-5-uji.html'},console};vm.createContext(c);vm.runInContext(load('js/fasa/bridge.js'),c);vm.runInContext(load('js/core/wajib.js'),c);
+const H=c.window.DT_HANDOFF,R=c.window.DT_REQ;let s={ps_user:'User',ps_need:'Support',ps_why:'Evidence',chosen:'Selected idea',quotes:'Actual quote\nOther quote',em_pain:'Reported pain',insight:'Earlier insight',scr1:'First',scr2:'Second',scr3:'Third',learn:'Observed limitation',change:'Proposed change',t1_like:'Like 1',t2_wish:'Wish 2'};
+assert.equal(H.drafts(s,false).ps_why,'Earlier insight');assert.equal(H.drafts(s,true).pi_prob,'User needs Support because Evidence');assert.equal(H.drafts(s,false).pi_imp,'');assert(!R.complete(5,s));s.t3_what='Question 3';assert(H.drafts(s,false).pi_imp.includes('Question 3'));assert(H.drafts(s,true).pi_imp.includes('Proposed improvement: Proposed change'));assert(!R.complete(5,s));
+let d=R.pitchDefaults(s,false);assert.equal(d.pitch_demo,'1. First\n2. Second\n3. Third');assert.equal(d.pitch_quote,'Actual quote');assert.equal(d.pitch_learn,'Observed limitation\nProposed change');assert.equal(d.pitch_ask,undefined);delete s.scr2;assert.equal(R.pitchDefaults(s,true).pitch_demo,'');assert.equal(R.pitchDefaults(s,true).pitch_need,'User needs Support because Evidence');
+assert.equal(Object.values(R.REQ).flat().length,18);let summary=load('ringkasan.html');for(const k of Object.values(R.REQ).flat())assert(new RegExp('data-(show|bind)="'+k+'"').test(summary),k);
+console.log('PASS: actual-source pitch drafts, no invented 3-user feedback, incomplete storyboard excluded, W1–W18 source bindings preserved, BM/EN connectors.');

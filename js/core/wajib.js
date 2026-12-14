@@ -4,7 +4,7 @@
 var REQ={1:['user','context','quotes','insight'],2:['ps_user','ps_need','ps_why','hmw_pick'],3:['chosen','chosen_why'],4:['assume','proto_type','proto_materials'],5:['learn','change','pi_prob','pi_sol','pi_imp']};
 var PAGE={1:'fasa-1-empati.html',2:'fasa-2-definisi.html',3:'fasa-3-idea.html',4:'fasa-4-prototaip.html',5:'fasa-5-uji.html'};
 var NAME={1:['Empati','Empathise'],2:['Definisi','Define'],3:['Idea','Ideate'],4:['Prototaip','Prototype'],5:['Uji','Test']};
-var OFF={1:0,2:4,3:8,4:10,5:13};var ALL={};Object.keys(REQ).forEach(function(p){REQ[p].forEach(function(k){ALL[k]=+p})});
+var ALL={};Object.keys(REQ).forEach(function(p){REQ[p].forEach(function(k){ALL[k]=+p})});
 function S(){try{return JSON.parse(localStorage.getItem('dtstudio.v1')||'{}')}catch(e){return{}}}
 function has(s,k){return String(s[k]==null?'':s[k]).trim().length>0}
 function count(p,s){s=s||S();var n=0;REQ[p].forEach(function(k){if(has(s,k))n++});return n}
@@ -16,8 +16,7 @@ function evidenceField(k){return k==='c4_2'||/^t[123]_(like|wish|what)$/.test(k)
 function total(){var n=0,t=0,s=S();for(var p=1;p<=5;p++){n+=count(p,s);t+=REQ[p].length}return[n,t]}
 function T(a,b){return '<span lang="ms">'+a+'</span><span lang="en">'+b+'</span>'}
 var LBL={user:T('Pengguna','User'),context:T('Konteks','Context'),quotes:T('Petikan sebenar','Real quotes'),insight:T('Insight','Insight'),ps_user:T('Pengguna','User'),ps_need:T('Keperluan','Need'),ps_why:T('Kerana (insight)','Because (insight)'),hmw_pick:T('HMW dipilih','Chosen HMW'),chosen:T('Idea terpilih','Chosen idea'),chosen_why:T('Sebab dipilih','Why chosen'),assume:T('Andaian paling berisiko','Riskiest assumption'),proto_type:T('Jenis prototaip','Prototype type'),proto_materials:T('Bahan','Materials'),learn:T('Kami belajar','We learned'),change:T('Satu pembaikan utama','One key improvement'),pi_prob:T('Pitch: masalah','Pitch: problem'),pi_sol:T('Pitch: penyelesaian','Pitch: solution'),pi_imp:T('Pitch: impak','Pitch: impact')};
-function wnum(k){var p=ALL[k];return p?OFF[p]+REQ[p].indexOf(k)+1:0}
-window.DT_REQ={wnum:wnum,LBL:LBL,REQ:REQ,ALL:ALL,PAGE:PAGE,count:count,complete:complete,total:total,evidence:evidence,allComplete:allComplete,state:state};
+window.DT_REQ={LBL:LBL,REQ:REQ,ALL:ALL,PAGE:PAGE,count:count,complete:complete,total:total,evidence:evidence,allComplete:allComplete,state:state};
 var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){return[].slice.call((r||document).querySelectorAll(q))};
 function pageNo(){var m=location.pathname.match(/fasa-(\d)-/);return m?+m[1]:0}
 
@@ -27,8 +26,8 @@ function tagFields(){
     var k=el.getAttribute('data-k');if((el.type==='checkbox'&&!evidenceField(k))||k==='group'||k==='project'||k==='v_note')return;
     if(el.dataset.wj)return;el.dataset.wj='1';
     var ev=evidenceField(k),req=ALL[k]===P||ev,lab=(el.id?document.querySelector('label[for="'+el.id+'"]'):null)||el.closest('label');
-    el.classList.add(req?'is-req':'is-opt');if(lab)lab.classList.add(req?'is-req':'is-opt');if(req&&!ev){el.classList.add('wp'+P);if(lab)lab.classList.add('wp'+P)}
-    if(lab){var t=document.createElement('em');t.className='wj-tag '+(req?'req':'opt')+(req&&!ev?' wp'+P:'');t.innerHTML=ev?T('HASIL FASA','STAGE EVIDENCE'):req?'W'+wnum(k)+' · '+T('WAJIB','REQUIRED'):T('pilihan','optional');lab.appendChild(t)}
+    el.classList.add(req?'is-req':'is-opt');if(lab)lab.classList.add(req?'is-req':'is-opt');
+    if(lab){var t=document.createElement('em');t.className='wj-tag '+(req?'req':'opt');t.innerHTML=ev?T('HASIL FASA','STAGE EVIDENCE'):req?T('WAJIB · pitch','REQUIRED · pitch'):T('pilihan','optional');lab.appendChild(t)}
   });
 }
 function bar(){
@@ -58,51 +57,37 @@ function paint(){
 function summary(){
   var m=$('.lay .main');if(!m||!/ringkasan/.test(location.pathname)||$('#wjMiss'))return;
   m.id='pitch';
+  // Preserve the existing layout; expose the new DT48 textual outcomes in the optional appendix.
+  var extras={Definisi:[['p_role','Peranan / konteks persona','Persona role / context']],Prototaip:[['p_cost','Kos prototaip','Prototype cost'],['p_build_notes','Catatan binaan','Build notes']],Uji:[['t_v2_status','Status V2','V2 status'],['decision','Keputusan selepas ujian','Decision after testing']]};
+  $$('.pan',m).forEach(function(pan){var h=pan.querySelector('h2 span[lang="ms"]');if(!h||!extras[h.textContent.trim()])return;extras[h.textContent.trim()].forEach(function(x){if(m.querySelector('[data-show="'+x[0]+'"]'))return;var e=document.createElement('div');e.className='sum opt';e.innerHTML='<h3>'+T(x[1],x[2])+'</h3><p class="v" data-show="'+x[0]+'"></p>';pan.appendChild(e)})});
+
   $$('.sum [data-show]',m).forEach(function(p){var k=p.dataset.show;if(!ALL[k]&&!evidenceField(k)&&k!=='group'&&k!=='sup'&&k!=='project')p.parentNode.classList.add('opt')});
   var d=document.createElement('div');d.id='wjMiss';d.className='no-print';m.insertBefore(d,m.firstChild);
   var o=document.createElement('label');o.className='wj-opt no-print';o.innerHTML='<input type="checkbox" id="wjOpt"> '+T('Sertakan jawapan pilihan dalam cetakan (lampiran)','Include optional answers in the printout (appendix)');
   m.insertBefore(o,d.nextSibling);
   $('#wjOpt').addEventListener('change',function(e){document.body.classList.toggle('show-opt',e.target.checked)});
-  var nm=['Empati','Definisi','Idea','Prototaip','Uji'],first=null;
-  $$('.pan',m).forEach(function(pan){var h=pan.querySelector('h2 span');if(!h||pan.classList.contains('no-print'))return;
-    if(pan.querySelector('[data-show=group]')&&pan.querySelector('[data-show=sup]')){pan.parentNode.removeChild(pan);return}
-    var i=nm.indexOf(h.textContent.trim());if(i<0||!pan.querySelector('.sum'))return;pan.classList.add('appx');pan.dataset.p=i+1;if(!first)first=pan;
-    var t=pan.querySelector('h2');t.insertAdjacentHTML('beforeend','<em class="wj-tag opt">'+T('lampiran pilihan','optional appendix')+'</em>')});
-  var sh=document.createElement('section');sh.id='pitchSheet';sh.className='pitch-sheet';if(first)m.insertBefore(sh,first);else m.appendChild(sh);
-  var nav=document.createElement('nav');nav.className='wj-jump no-print';nav.id='wjJump';nav.innerHTML=[1,2,3,4,5].map(function(p){return '<a class="wp'+p+'" href="#sh'+p+'">'+p+' · '+T(NAME[p][0],NAME[p][1])+' <i data-p="'+p+'"></i></a>'}).join('')+'<a href="#pitchScript">'+T('Skrip pitch','Pitch script')+'</a>';
+  var nm=['Empati','Definisi','Idea','Prototaip','Uji'];
+  $$('.pan',m).forEach(function(pan){var h=pan.querySelector('h2 span');if(!h||!pan.querySelector('.sum [data-show]'))return;var i=nm.indexOf(h.textContent.trim());if(i<0||pan.id)return;
+    pan.id='ph'+(i+1);var e=document.createElement('em');e.className='wj-tag req wj-ph';e.dataset.p=i+1;pan.querySelector('h2').appendChild(e)});
+  var nav=document.createElement('nav');nav.className='wj-jump no-print';nav.id='wjJump';nav.innerHTML=[1,2,3,4,5].map(function(p){return '<a href="#ph'+p+'">'+p+' · '+T(NAME[p][0],NAME[p][1])+' <i data-p="'+p+'"></i></a>'}).join('')+'<a href="#pitchScript">'+T('Pitch','Pitch')+'</a>';
   m.insertBefore(nav,d);
+  var ps=document.createElement('div');ps.className='pan';ps.id='pitchScript';m.appendChild(ps);
   fillMiss();
 }
-function esc(v){return String(v).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-function sheet(s){
-  var mem=[1,2,3,4,5,6].map(function(i){return String(s['m'+i]||'').trim()}).filter(Boolean);
-  var EMP='<span class="sh-empty">'+T('BELUM DIISI','NOT FILLED YET')+'</span>';
-  function val(v){v=String(v==null?'':v).trim();return v?esc(v).replace(/\n/g,'<br>'):EMP}
-  var h='<div class="sh-cover"><span class="sh-kick">'+T('Lembaran Pitching · DEE40202 Project 1','Pitching Sheet · DEE40202 Project 1')+'</span><div class="sh-grid">'+
-   '<div class="sh-f"><small>'+T('Nama kumpulan','Group name')+'</small><b>'+val(s.group)+'</b></div>'+
-   '<div class="sh-f"><small>'+T('Nama penyelia','Supervisor')+'</small><b>'+val(s.sup)+'</b></div>'+
-   '<div class="sh-f wide"><small>'+T('Tajuk inovasi','Innovation title')+'</small><b>'+val(s.project)+'</b></div>'+
-   '<div class="sh-f wide"><small>'+T('Ahli kumpulan','Group members')+'</small>'+(mem.length?'<ol class="sh-mem">'+mem.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>':'<b>'+EMP+'</b>')+'</div></div>'+
-   '<p class="sh-key">'+T('18 hasil WAJIB, kod warna ikut fasa. W1 hingga W18.','18 REQUIRED outcomes, colour-coded by stage. W1 to W18.')+'</p></div>';
-  for(var p=1;p<=5;p++){var c=count(p,s),ok=complete(p,s);
-    h+='<div class="sh-ph wp'+p+'" id="sh'+p+'"><div class="sh-hd"><b>'+T('Fasa '+p+' · '+NAME[p][0],'Stage '+p+' · '+NAME[p][1])+'</b><span>'+c+'/'+REQ[p].length+(ok?' ✓':'')+'</span></div>';
-    REQ[p].forEach(function(k){var e=has(s,k);h+='<div class="sh-it'+(e?'':' miss')+'"><i>W'+wnum(k)+'</i><div><small>'+LBL[k]+'</small><p>'+val(s[k])+'</p></div></div>'});
-    if(p===4)h+='<p class="sh-ev '+(evidence(4,s)?'ok':'')+'">'+(evidence(4,s)?T('✓ Prototaip disahkan sedia diuji','✓ Prototype confirmed ready for testing'):T('Prototaip belum disahkan sedia diuji','Prototype not yet confirmed ready for testing'))+'</p>';
-    if(p===5){[1,2,3].forEach(function(u){var nm=String(s['t'+u+'_name']||'').trim(),L=[[T('Suka','Likes'),'like'],[T('Harap','Wishes'),'wish'],[T('Bagaimana jika','What if'),'what']].map(function(x){var v=String(s['t'+u+'_'+x[1]]||'').trim();return v?'<b>'+x[0]+':</b> '+esc(v):''}).filter(Boolean);
-      h+='<div class="sh-it sh-test"><i>U'+u+'</i><div><small>'+T('Hasil ujian · Pengguna ','Test result · User ')+u+(nm?' · '+esc(nm):'')+'</small><p>'+(L.length?L.join('<br>'):EMP)+'</p></div></div>'})}
-    if(p===5)h+='<p class="sh-ev '+(evidence(5,s)?'ok':'')+'">'+(evidence(5,s)?T('✓ Maklum balas 3 pengguna direkodkan','✓ Feedback from 3 users recorded'):T('Maklum balas 3 pengguna belum lengkap','Feedback from 3 users incomplete'))+'</p>';
-    h+='</div>'}
-  h+='<div class="sh-ph sh-pitch" id="pitchScript"><div class="sh-hd"><b>'+T('Skrip pitch (disusun automatik)','Pitch script (auto-composed)')+'</b></div>'+pitchLines(s).map(function(r){return '<div class="sh-it"><i>•</i><div><small>'+r[0]+'</small><p>'+(r[1]?esc(r[1]):'<span class="sh-empty">—</span>')+'</p></div></div>'}).join('')+'</div>';
-  return h}
-function pitchDefaults(s,en){return {pitch_quote:String(s.quotes||'').split('\n')[0],pitch_need:(s.ps_user&&s.ps_need)?s.ps_user+(en?' needs ':' perlukan ')+s.ps_need+(s.ps_why?(en?' because ':' kerana ')+s.ps_why:''):'',pitch_idea:s.pi_sol||s.chosen||'',pitch_learn:s.pi_imp||s.change||s.learn||''}}
+function pitchDefaults(s,en){
+ function txt(k){return String(s[k]==null?'':s[k]).trim()}
+ var steps=['scr1','scr2','scr3'].map(txt);var demo=steps.every(Boolean)?steps.map(function(v,i){return (i+1)+'. '+v}).join('\n'):'';
+ return {pitch_quote:txt('quotes').split('\n')[0],pitch_need:txt('ps_user')&&txt('ps_need')?txt('ps_user')+(en?' needs ':' perlukan ')+txt('ps_need')+(txt('ps_why')?(en?' because ':' kerana ')+txt('ps_why'):''):'',pitch_idea:txt('pi_sol')||txt('chosen'),pitch_demo:demo,pitch_learn:[txt('learn'),txt('change')].filter(Boolean).join('\n')||txt('pi_imp')};
+}
 window.DT_REQ.pitchDefaults=pitchDefaults;
 function pitchLines(s){var d=pitchDefaults(s,document.body.dataset.lang==='en'),meta={};try{meta=JSON.parse(localStorage.getItem('dtstudio.pitch.auto')||'{}')||{}}catch(e){}
  function v(k){var old=String(s[k]||'');return String((Object.prototype.hasOwnProperty.call(d,k)&&((!Object.prototype.hasOwnProperty.call(s,k))||(typeof meta[k]==='string'&&old===meta[k])))?d[k]:old).trim()}
  return [[T('1 Masalah (petikan pengguna)','1 Problem (user quote)'),v('pitch_quote')],[T('2 Keperluan','2 Need'),v('pitch_need')],[T('3 Idea','3 Idea'),v('pitch_idea')],[T('4 Demo','4 Demo'),v('pitch_demo')],[T('5 Kami belajar','5 We learned'),v('pitch_learn')],[T('6 Soalan kepada pengguna','6 Question for the user'),v('pitch_ask')]]}
 function fillMiss(){
   var d=$('#wjMiss');if(!d)return;var s=S(),h='',t=total();
-  var shEl=$('#pitchSheet');if(shEl){var sh=sheet(s);if(shEl.__o!==sh){shEl.__o=sh;shEl.innerHTML=sh}}
+  $$('.wj-ph').forEach(function(e){var p=+e.dataset.p,c=count(p,s),x=c+'/'+REQ[p].length+(complete(p,s)?' ✓':'');if(e.textContent!==x)e.textContent=x});
   $$('#wjJump i').forEach(function(e){var p=+e.dataset.p,c=count(p,s),x=c+'/'+REQ[p].length;if(e.textContent!==x)e.textContent=x;e.className=complete(p,s)?'ok':''});
+  var ps=$('#pitchScript');if(ps){var ph='<h2>'+T('Skrip pitch (disusun automatik)','Pitch script (auto-composed)')+'</h2>'+pitchLines(s).map(function(r){var v=r[1];return '<div class="sum"><h3>'+r[0]+'</h3><p class="v">'+(v?v.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]}):'')+'</p></div>'}).join('');if(ps.__o!==ph){ps.__o=ph;ps.innerHTML=ph}}
   var lab=Object.assign({},LBL,{proto_type:T('Jenis prototaip','Prototype type'),ps_why:T('Kerana (insight)','Because (insight)'),hmw_pick:T('HMW dipilih','Chosen HMW')});$$('.sum').forEach(function(x){var p=x.querySelector('[data-show]');if(p)lab[p.dataset.show]=x.querySelector('h3').innerHTML});
   for(var p=1;p<=5;p++){var miss=REQ[p].filter(function(k){return!has(s,k)});
     if(miss.length)h+='<li><a href="'+PAGE[p]+'">'+T('Fasa '+p+' ('+NAME[p][0]+')','Stage '+p+' ('+NAME[p][1]+')')+'</a>: '+miss.map(function(k){return lab[k]||k}).join(', ')+'</li>'}
@@ -111,7 +96,7 @@ function fillMiss(){
 function init(){tagFields();bar();summary();paint();
   document.addEventListener('input',function(){setTimeout(paint,30)});
   document.addEventListener('change',function(){setTimeout(paint,30)});
-  window.addEventListener('storage',paint);
+  window.addEventListener('storage',paint);document.addEventListener('dt:data-updated',paint);window.addEventListener('focus',paint);
   var mo=new MutationObserver(function(records){if(!records.some(function(r){return Array.from(r.addedNodes).some(function(n){return n.nodeType===1&&(n.matches('[data-k],a[href^="fasa-"]')||n.querySelector('[data-k],a[href^="fasa-"]'))})}))return;tagFields();clearTimeout(window.__wj);window.__wj=setTimeout(paint,80)});mo.observe(document.body,{childList:true,subtree:true});
   window.addEventListener('pageshow',paint);window.addEventListener('beforeprint',paint);document.addEventListener('click',function(){setTimeout(paint,30)});
 }
