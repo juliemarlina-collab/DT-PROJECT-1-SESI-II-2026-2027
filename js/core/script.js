@@ -1,13 +1,41 @@
 (function(){
 'use strict';
 var KEY='dtstudio.v1',LK='dtstudio.lang';
-var S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+/* V4.9.0 Stage 1A: retain the existing schema; merge only changed fields. */
+var S={}, baseline={}, readOK=true;
+function readAnswers(){var raw=localStorage.getItem(KEY), obj=JSON.parse(raw===null?'{}':raw);if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Invalid saved answers');return obj;}
+function copy(o){return JSON.parse(JSON.stringify(o));}
+function own(o,k){return Object.prototype.hasOwnProperty.call(o,k);}
+function equal(a,b){return JSON.stringify(a)===JSON.stringify(b);}
+function object(v){return v!==null&&typeof v==='object'&&!Array.isArray(v);}
+function mergeChanges(before,after,current){
+  var result=copy(current);
+  Object.keys(Object.assign({},before,after)).forEach(function(k){
+    if(k==='__proto__'||k==='constructor'||k==='prototype')return;
+    if(own(before,k)===own(after,k)&&equal(before[k],after[k]))return;
+    if(!own(after,k)){delete result[k];return;}
+    if(object(before[k])&&object(after[k])&&object(current[k]))result[k]=mergeChanges(before[k],after[k],current[k]);
+    else result[k]=copy(after[k]);
+  });return result;
+}
+try{S=readAnswers();baseline=copy(S)}catch(e){readOK=false}
+var scopeKey='dtstudio.visual.scope';
+function visualScope(){try{var scope=localStorage.getItem(scopeKey);if(scope)return scope;var a=readAnswers();scope=String(a.gcode||a.group||'unregistered');localStorage.setItem(scopeKey,scope);return scope}catch(e){return String(S.gcode||S.group||'unregistered')}}
+// Capture the existing workspace identity before any registration/name edits.
+var workspaceScope=readOK?visualScope():null;
+function assertWorkspace(){if(workspaceScope===null||localStorage.getItem(scopeKey)!==workspaceScope)throw Error("Workspace changed; reload before editing");}
+function storageWarning(){var e=document.getElementById('dt-storage-warning');if(!e){e=document.createElement('p');e.id='dt-storage-warning';e.setAttribute('role','alert');e.style.cssText='padding:12px;margin:8px;border:2px solid #b3001b;background:#fff;color:#8b0018;font-weight:700';(document.querySelector('main')||document.body).prepend(e)}e.textContent=lang==='en'?'Local storage could not be read or saved. Keep this page open and back up your work before continuing.':'Data peranti tidak dapat dibaca atau disimpan. Jangan tutup halaman ini; buat sandaran kerja sebelum meneruskan.';}
+function clearWarning(){var e=document.getElementById('dt-storage-warning');if(e)e.remove();}
+
 var lang='ms';try{lang=localStorage.getItem(LK)||'ms'}catch(e){}
 
 function inits(n){var skip=/^(en|encik|puan|pn|cik|dr|ts|ir|prof|madam|hj|hjh|haji|hajah|dato|datuk|datin|sr|gs|bin|binti|b|bt|bte|a\/l|a\/p)\.?$/i;
   return (n||'').trim().split(/\s+/).filter(function(w){return w&&!skip.test(w)}).map(function(w){return w.charAt(0)}).join('').toUpperCase().slice(0,4)}
 function calc(){var no=(S.grpno||'').toString().trim(),i=inits(S.sup);S.gcode=(no&&i)?('G'+no+'-'+i):'';}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{assertWorkspace();var current=readAnswers();if(!readOK)throw Error('Original data unreadable');var merged=mergeChanges(baseline,S,current);localStorage.setItem(KEY,JSON.stringify(merged));S=merged;baseline=copy(S);clearWarning();return true}catch(e){storageWarning();return false}}
+function syncFields(skip){$$('[data-k]').forEach(function(e){if(e===skip)return;var v=S[e.dataset.k];if(e.type==='checkbox')e.checked=!!v;else if(e.value!==String(v==null?'':v))e.value=v==null?'':v});$$('[data-pick]').forEach(function(box){$$('button',box).forEach(function(b){b.setAttribute('aria-pressed',S[box.dataset.pick]===b.dataset.v)})});}
+function reloadSaved(){try{assertWorkspace();if(!readOK)throw Error('Original data unreadable');var current=readAnswers();S=mergeChanges(baseline,S,current);baseline=copy(current);syncFields();renderBinds();renderMatrix();renderQuad()}catch(e){storageWarning()}}
+window.DT_DATA={read:readAnswers,visualScope:function(){return workspaceScope||visualScope()},assertWorkspace:assertWorkspace,mergeChanges:mergeChanges};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function toast(ms,en){var t=$('#toast');if(!t)return;t.textContent=lang==='en'?en:ms;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1800)}
@@ -36,6 +64,14 @@ function renderBinds(){
   var mm=$('#members');if(mm){mm.innerHTML='';if(S.gcode)for(var q=1;q<=6;q++){var sp=document.createElement('span');sp.textContent=S.gcode+'-'+q;mm.appendChild(sp)}}
   var cb=$('#codeBox');if(cb)cb.classList.toggle('empty',!S.gcode);
   var g=$('#grpName');if(g)g.textContent=(S.group||'').trim();
+  var members=$('[data-group-members]');if(!members&&/ringkasan\.html$/.test(location.pathname)){
+    var group=$('.sum [data-show="group"]'),pan=group&&group.closest('.pan');
+    if(pan&&!Array.from(pan.querySelectorAll('h3')).some(function(h){return /ahli kumpulan|group members|team members/i.test(h.textContent)})){
+      var block=document.createElement('div');block.className='sum';var head=document.createElement('h3');head.innerHTML='<span lang="ms">Ahli kumpulan</span><span lang="en">Group members</span>';members=document.createElement('p');members.className='v';members.setAttribute('data-group-members','');block.appendChild(head);block.appendChild(members);pan.appendChild(block);
+    }
+  }
+  if(members){var names=[];for(var j=1;j<=6;j++){var name=String(S['m'+j]||'').trim();if(name)names.push(name)}members.textContent=names.join(' · ');}
+
 }
 
 /* fields */
@@ -43,7 +79,7 @@ function bindFields(){
   $$('[data-k]').forEach(function(e){
     var k=e.dataset.k;
     if(e.type==='checkbox')e.checked=!!S[k];else e.value=S[k]||'';
-    e.addEventListener('input',function(){S[k]=e.type==='checkbox'?e.checked:e.value;calc();save();renderBinds();if(/^idea\d$/.test(k))renderMatrix();});
+    e.addEventListener('input',function(){S[k]=e.type==='checkbox'?e.checked:e.value;calc();save();syncFields(e);renderBinds();if(/^idea\d$/.test(k))renderMatrix();});
   });
   $$('[data-pick]').forEach(function(box){
     var k=box.dataset.pick;
@@ -61,10 +97,10 @@ function bindFields(){
       });
     });
   });
-  $$('[data-done]').forEach(function(b){b.addEventListener('click',function(){var k='done_'+b.dataset.done;if(window.DT_REQ){if(!DT_REQ.complete(+b.dataset.done,S)){toast('Lengkapkan medan wajib dan bukti hasil fasa.','Complete required fields and stage evidence.');return}S[k]=true}else S[k]=!S[k];save();renderBinds();if(S[k])toast('Tahniah! Fasa siap 🎉','Nice! Stage done 🎉')})});
+  $$('[data-done]').forEach(function(b){b.addEventListener('click',function(){var k='done_'+b.dataset.done;if(window.DT_REQ){if(!DT_REQ.complete(+b.dataset.done,S)){toast('Lengkapkan medan wajib dan bukti hasil fasa.','Complete required fields and stage evidence.');return}S[k]=true}else S[k]=!S[k];var saved=save();renderBinds();if(saved&&S[k])toast('Tahniah! Fasa siap 🎉','Nice! Stage done 🎉')})});
   $$('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print()})});
   $$('[data-reset]').forEach(function(b){b.addEventListener('click',function(){
-    if(confirm(lang==='en'?'Clear ALL saved work on this device?':'Padam SEMUA kerja yang disimpan pada peranti ini?')){S={};save();try{localStorage.removeItem('dtstudio.guide');localStorage.removeItem('dtstudio.pitch.auto')}catch(e){}location.reload()}
+    if(confirm(lang==='en'?'Clear ALL saved work on this device?':'Padam SEMUA kerja yang disimpan pada peranti ini?')){try{localStorage.setItem(scopeKey,'workspace-'+(window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(KEY,'{}');localStorage.removeItem('dtstudio.guide');localStorage.removeItem('dtstudio.pitch.auto');location.reload()}catch(e){storageWarning()}}
   })});
   $$('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
 }
@@ -137,7 +173,7 @@ function journey(){
     var i=ids.indexOf(id);if(i<0)i=0;
     st.forEach(function(x,k){x.classList.toggle('on',k===i)});
     $$('.jl a').forEach(function(a){if(a.dataset.go===ids[i])a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
-    if(history.replaceState&&(scroll||ids.indexOf((location.hash||'').slice(1))>-1))history.replaceState(null,'','#'+ids[i]);
+    if(history.replaceState)history.replaceState(null,'','#'+ids[i]);
     if(scroll){var t=$('#journey');if(t){var y=t.getBoundingClientRect().bottom+window.scrollY-72;window.scrollTo({top:y,behavior:'smooth'})}}
   }
   $$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.dataset.go,true)})});
@@ -151,8 +187,8 @@ function journey(){
 document.addEventListener('DOMContentLoaded',function(){
   document.documentElement.classList.add('js');calc();journey();
   bindFields();explorer();setLang(lang);renderQuad();
-  function reloadSaved(){try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){};$$('[data-k]').forEach(function(e){if(e.type==='checkbox')e.checked=!!S[e.dataset.k];else e.value=S[e.dataset.k]||''});renderBinds();renderMatrix();renderQuad()}
-  window.addEventListener('pageshow',function(e){if(e.persisted)reloadSaved()});window.addEventListener('storage',function(e){if(e.key===KEY)reloadSaved()});
+  if(!readOK)storageWarning();
+  window.addEventListener('pageshow',function(e){if(e.persisted)reloadSaved()});window.addEventListener('storage',function(e){if(e.key===KEY||e.key===scopeKey||e.key===null)reloadSaved()});window.addEventListener('focus',reloadSaved);document.addEventListener('dt:data-updated',reloadSaved);
   var sk=$('#skip');if(sk)sk.addEventListener('click',function(){var m=$('main');if(m){m.setAttribute('tabindex','-1');m.focus()}});
 });
 })();
