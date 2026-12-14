@@ -151,4 +151,5 @@
   const upd = () => { if (!rc) return; let n = 0; const pf = rc.dataset.pfx || 'c2_'; const all = [...document.querySelectorAll('[data-k^="' + pf + '"]')]; const keys = [...new Set(all.map(e => e.dataset.k))]; keys.forEach(k => { const e = document.querySelector('[data-k="' + k + '"]'); if (e && e.checked) n++; }); rc.textContent = n + '/' + keys.length + ' ' + (L() === 'en' ? 'checklist items ticked' : 'item senarai semak ditanda'); };
   document.addEventListener('change', upd); upd();
   render();
+  new MutationObserver(() => { [...select.options].forEach((o, i) => { o.textContent = i < activities.length ? `${i + 1}. ${ttl(activities[i].querySelector('h2'))}` : `✓ ${ttl(reviewBox.querySelector('h2'))}`; }); render(); upd(); }).observe(document.body, { attributes: true, attributeFilter: ['data-lang'] });
 })();

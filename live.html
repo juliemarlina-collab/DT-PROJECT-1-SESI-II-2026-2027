@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DT Studio · Live results</title><script src="./js/core/config.js"></script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Kaushan+Script&display=swap"><link rel="stylesheet" href="./css/style.css"><script src="./js/core/wajib.js" defer></script><script src="./js/core/script.js" defer></script>
 <style>
 :root{--l:#e4ff3c;--k:#0b0b0b;--v:#c9b6ff;--w:#f6f4ef}
 *{box-sizing:border-box}body{margin:0;background:var(--k);color:var(--w);font-family:"Manrope",system-ui,sans-serif}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 28px;border-bottom:2px solid #222}
-header h1{font-size:clamp(22px,3vw,40px);margin:0;letter-spacing:-.02em}header h1 b{color:var(--l)}
+.tool-hd{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 28px;border-bottom:2px solid #222}
+.tool-hd h1{font-size:clamp(22px,3vw,40px);margin:0;letter-spacing:-.02em}.tool-hd h1 b{color:var(--l)}
 .dot{width:12px;height:12px;border-radius:50%;background:#666;display:inline-block;margin-right:8px}.dot.ok{background:var(--l);box-shadow:0 0 12px var(--l)}.dot.bad{background:#ff5a5a}
 .meta{margin-left:auto;font-size:14px;opacity:.7;text-align:right}
 main{padding:22px 28px 40px;display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
@@ -28,7 +28,10 @@ button,input{font:inherit}.cfg{display:none;padding:28px}.cfg.on{display:block}.
 .ghost{background:none;border:2px solid #333;color:var(--w);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13px}
 .empty{opacity:.5;font-size:14px}
 </style></head><body>
-<header><h1>DT <b>Studio</b> · Live results</h1><span><span class="dot" id="dot"></span><span id="st">Connecting…</span></span>
+<header class="hd"><div class="wrap"><a class="logo" href="index.html" aria-label="DT Studio">dt<i>.</i></a>
+<nav class="nav" aria-label="Navigasi"><a href="index.html"><span lang="ms">Utama</span><span lang="en">Home</span></a><a href="fasa-1-empati.html"><span class="n">1</span><span lang="ms">Empati</span><span lang="en">Empathise</span></a><a href="fasa-2-definisi.html"><span class="n">2</span><span lang="ms">Definisi</span><span lang="en">Define</span></a><a href="fasa-3-idea.html"><span class="n">3</span><span lang="ms">Idea</span><span lang="en">Ideate</span></a><a href="fasa-4-prototaip.html"><span class="n">4</span><span lang="ms">Prototaip</span><span lang="en">Prototype</span></a><a href="fasa-5-uji.html"><span class="n">5</span><span lang="ms">Uji</span><span lang="en">Test</span></a><a href="ringkasan.html"><span lang="ms">Ringkasan</span><span lang="en">Summary</span></a></nav>
+<div class="hd-r"><a class="hlp" href="panduan.html" title="Bantuan / Help" aria-label="Bantuan / Help">?</a><a class="gchip" id="gchip" href="daftar.html">Daftar kumpulan</a><span class="prog"><span lang="ms">Siap</span><span lang="en">Done</span> <b>0</b>/5</span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="true">BM</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></div></header>
+<header class="tool-hd"><h1>DT <b>Studio</b> · Live results</h1><span><span class="dot" id="dot"></span><span id="st">Connecting…</span></span>
 <div class="meta"><div id="up"></div><button class="ghost" id="chg">Change data link</button> <button class="ghost" id="fs">Full screen</button></div></header>
 <div class="cfg" id="cfg"><p>Paste the Apps Script Web app URL (ends with /exec):</p><input id="url" placeholder="https://script.google.com/macros/s/…/exec"><button id="go">Start</button></div>
 <main id="m">
@@ -97,4 +100,6 @@ $("go").onclick=function(){API=$("url").value.trim();try{localStorage.setItem("d
 $("chg").onclick=function(){$("cfg").className="cfg on";$("url").value=API};
 $("fs").onclick=function(){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement)};
 init();setInterval(tick,8000);
-</script></body></html>
+</script>
+<footer class="ft"><div class="wrap ftg"><div>Politeknik Port Dickson · Created by Madam Julie Marlina (JPA)</div></div></footer>
+</body></html>

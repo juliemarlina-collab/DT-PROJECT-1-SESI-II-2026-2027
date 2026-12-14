@@ -24,10 +24,10 @@ function payload(){
 }
 if(!window.DT_CONFIG){var cs=document.createElement('script');cs.src='./js/core/config.js';document.head.appendChild(cs)}
 var box=document.createElement('div');
-box.style.cssText='position:fixed;right:14px;bottom:14px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:92vw';
+box.id='hsBox';box.style.cssText='position:static;display:flex;flex-direction:column;align-items:stretch;gap:8px;max-width:1180px;margin:28px auto 56px;padding:0 18px';
 box.innerHTML='<div id="hsMsg" style="display:none;background:#0a0a0d;color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;font-size:.9rem"></div><button type="button" id="hsBtn" class="btn" style="box-shadow:4px 4px 0 #7b2ff7"></button>';
 document.addEventListener('DOMContentLoaded',function(){
-  document.body.appendChild(box);
+  (document.querySelector('main')||document.body).appendChild(box);
   var b=document.getElementById('hsBtn'),m=document.getElementById('hsMsg');
   function lab(){b.textContent=L('Hantar hasil fasa ke guru','Send stage results to lecturer')}
   lab();new MutationObserver(lab).observe(document.body,{attributes:true,attributeFilter:['data-lang']});

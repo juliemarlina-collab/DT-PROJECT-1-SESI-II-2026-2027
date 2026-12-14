@@ -1,6 +1,6 @@
 # DT Studio · DEE40202 JKE Project 1 · Sesi II 2026/2027
 
-Laman Design Thinking untuk pelajar diploma kejuruteraan elektrik (DEQ, DEG, DET, DEP, DTK). Hos: GitHub Pages dari akar repo.
+Laman Design Thinking untuk pelajar diploma kejuruteraan elektrik (DEQ, DEG, DET, DTK). Hos: GitHub Pages dari akar repo.
 
 ## Susunan folder
 ```
@@ -18,7 +18,7 @@ Laman Design Thinking untuk pelajar diploma kejuruteraan elektrik (DEQ, DEG, DET
 │  └─ panduan/                panduan.js
 ├─ backend/apps-script.gs     Kod Google Apps Script (Sheet)
 ├─ docs/                      PANDUAN-SETUP.md, ASET-GAMBAR-SENARAI.md, soalan pra/pasca ujian
-└─ assets/                    Gambar, video, doodle (WebP, MP4, SVG)
+└─ assets/                    img/ (setiap fasa, bidang, aminah, hero, cover, umum), video/, doodles/, _arsip/
 ```
 Halaman HTML kekal di akar supaya pautan dan kod QR yang sudah dikongsi tidak berubah.
 
@@ -26,4 +26,11 @@ Halaman HTML kekal di akar supaya pautan dan kod QR yang sudah dikongsi tidak be
 Baca `docs/PANDUAN-SETUP.md` untuk menyambung Google Sheet. URL web app diletak dalam `js/core/config.js`.
 
 ## Infografik
-Letak WebP dalam `assets/` dengan nama dalam `docs/ASET-GAMBAR-SENARAI.md`. Ia muncul sendiri.
+Letak WebP dalam `assets/img/<nama-halaman>/` (atau `assets/img/bidang/<bidang>/`, `assets/img/produk/`, `assets/img/ringkasan/`) dengan nama dalam `docs/ASET-GAMBAR-SENARAI.md`. Ia muncul sendiri.
+
+
+## Kemas kini 14 Dis 2026
+- `js/core/wajib.js`: 18 medan WAJIB untuk pitching (Fasa 1: 4, Fasa 2: 4, Fasa 3: 2, Fasa 4: 3, Fasa 5: 5). Medan lain ialah pilihan. Ubah senarai di pemboleh ubah `REQ`.
+- Cetakan hanya di `ringkasan.html` (wajib sahaja; lampiran pilihan melalui kotak semak).
+- Progres header, kad fasa di index dan Panduan dikira automatik daripada medan wajib.
+- Panduan: Pra-ujian dan Ice breaking dibuang (sudah di halaman utama). Kini 7 langkah (Pengenalan DT juga dibuang).

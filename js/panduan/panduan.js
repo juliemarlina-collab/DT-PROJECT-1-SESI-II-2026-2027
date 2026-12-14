@@ -4,7 +4,7 @@ var SK='dtstudio.v1',GK='dtstudio.guide';
 function rd(k,d){try{return JSON.parse(localStorage.getItem(k)||'')||d}catch(e){return d}}
 function S(){return rd(SK,{})}
 function setS(k,v){var s=S();s[k]=v;try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}
-var G=rd(GK,{cur:0,done:{}});function saveG(){try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}}
+var G=rd(GK,{cur:0,done:{}});G.done=G.done||{};function saveG(){try{G.version=7;G.step=STOPS[G.cur].id;localStorage.setItem(GK,JSON.stringify(G))}catch(e){}}
 function $(s,r){return (r||document).querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function T(ms,en){return '<span lang="ms">'+ms+'</span><span lang="en">'+en+'</span>'}
@@ -14,17 +14,6 @@ function P(id,ms,en,bms,ben){return '<div class="prompt"><header><span>'+T('Prom
 var PASTE=function(ms,en){return '<mark class="empty">['+ms+']</mark>'};
 
 var STOPS=[
-{id:'pre',t:T('Pra-ujian','Pre-test'),why:T('Dua soalan penting sebelum mula: apa yang anda tahu sekarang? Jawab sendiri, tanpa AI.','Before we start: what do you know now? Answer on your own, without AI.'),tm:'±10 min',
- do:[T('Buka pra-ujian.','Open the pre-test.'),T('Isi kod penyelidikan (pilihan) dan nama penyelia. Jangan tulis nama atau No. matrik.','Enter your research code (optional) and supervisor name. Do not write your name or matric number.'),T('Jawab bahagian A, B dan C, kemudian tekan Hantar.','Answer sections A, B and C, then press Submit.')],
- link:['pretest.html',T('Buka pra-ujian','Open pre-test')],prompts:function(){return ''},hint:T('Tiada prompt AI di sini. Pra-ujian mengukur apa yang anda tahu sendiri.','No AI prompt here. The pre-test measures what you know on your own.')},
-{id:'ice',t:T('Ice breaking','Ice breaking'),why:T('Panaskan otak kreatif: jadikan satu benda biasa berguna untuk semua orang.','Warm up your creative brain: make one everyday object useful for everyone.'),tm:'10 min',
- do:[T('Pilih SATU benda daripada 20 pilihan (atau tekan Rawak).','Pick ONE thing from the 20 (or press Random).'),T('Setiap ahli tulis 1 cara menjadikannya lebih berguna, tanpa AI (2 min).','Each member writes 1 way to make it more useful, without AI (2 min).'),T('Salin prompt AI di bawah dan minta 5 idea. Tambah idea kumpulan sendiri.','Copy the AI prompt below and ask for 5 ideas. Add your own team ideas.'),T('Pilih satu idea dan tekan Hantar idea kumpulan.','Pick one idea and press Send team idea.')],
- link:['index.html#icebreak',T('Buka Ice breaking','Open Ice breaking')],
- prompts:function(){return P('pi','Inovasi benda harian','Everyday object innovation','Kami kumpulan pelajar politeknik. Benda harian yang kami pilih: '+V('ice_obj','benda / object')+'. Bantu kami berfikir secara kreatif untuk menginovasikan benda ini supaya lebih berguna untuk semua orang. Beri 5 idea berbeza, termasuk 1 idea yang pelik tetapi mungkin berguna. Untuk setiap idea tulis: nama pendek, apa yang berubah, dan siapa yang paling terbantu. Guna bahasa mudah, satu baris bagi setiap bahagian.','We are a group of polytechnic students. Our everyday object: '+V('ice_obj','object')+'. Help us think creatively about improving it so it is more useful for everyone. Give 5 different ideas, including 1 odd but possibly useful one. For each idea write: a short name, what changes, and who benefits most. Use simple language, one line per part.')}},
-{id:'intro',t:T('Pengenalan Design Thinking','Introduction to Design Thinking'),why:T('Fahami peta hari ini: 5 fasa, satu masalah sebenar, satu inovasi untuk pengguna anda.','Understand today\'s map: 5 stages, one real problem, one innovation for your user.'),tm:'±15 min',
- do:[T('Baca "Introduction to Design Thinking" dan "The Five Phases".','Read "Introduction to Design Thinking" and "The Five Phases".'),T('Lihat kes MakCik Aminah sebagai contoh sepanjang hari.','Look at the MakCik Aminah case as the running example.'),T('Terangkan 5 fasa kepada rakan dengan ayat anda sendiri.','Explain the 5 stages to a teammate in your own words.')],
- link:['index.html#intro',T('Buka pengenalan','Open introduction')],
- prompts:function(){return P('pn','Terangkan DT dengan mudah','Explain DT simply','Saya pelajar diploma kejuruteraan. Terangkan Design Thinking 5 fasa (Empati, Definisi, Idea, Prototaip, Uji) dalam bahasa mudah. Untuk setiap fasa beri 1 ayat tujuan dan 1 contoh kecil menggunakan kes MakCik Aminah (63 tahun, suri rumah, sakit belakang bila mengemop). Akhir sekali beri 3 kesilapan biasa pelajar.','I am an engineering diploma student. Explain the 5 Design Thinking stages (Empathise, Define, Ideate, Prototype, Test) in simple language. For each stage give 1 sentence of purpose and 1 small example using the MakCik Aminah case (63 years old, housewife, back pain when mopping). Finish with 3 common student mistakes.')}},
 {id:'emp',t:T('Fasa 1 · Empati','Stage 1 · Empathise'),why:T('Fahami pengguna sebenar sebelum cari penyelesaian.','Understand real users before you look for solutions.'),tm:'67 min',
  do:[T('Pilih konteks dan pengguna. Penyelia menetapkan 2 orang untuk ditemu bual.','Pick your context and user. Your supervisor assigns 2 people to interview.'),T('Tulis 6 soalan terbuka dan baiki dengan prompt di bawah.','Write 6 open questions and improve them with the prompt below.'),T('Temu bual dengan kebenaran rakam. Catat petikan sebenar.','Interview with permission to record. Capture real quotes.'),T('Transkripsi, bersihkan, kemudian isi Peta Empati.','Transcribe, clean, then fill the Empathy Map.')],
  link:['fasa-1-empati.html',T('Buka Fasa 1','Open Stage 1')],
@@ -76,45 +65,50 @@ function pitchHTML(){var s=S();
  F('pitch_demo','4. Demo 30 saat: apa yang pengguna nampak','4. 30-second demo: what the user sees','Langkah 1, 2, 3')+
  F('pitch_learn','5. Apa kami belajar daripada ujian','5. What we learned from testing','Satu perubahan yang kami buat')+
  F('pitch_ask','6. Satu soalan untuk pengguna','6. One question for the user','Adakah ini sesuai untuk anda?')+'</div>'+
- '<div class="gd-go"><button class="btn out sm" type="button" id="pfFill">'+T('Isi daripada jawapan fasa lalu','Fill from earlier stages')+'</button></div>'+
- '<div id="pitchWrap"><h3>'+T('Skrip pitch anda','Your pitch script')+'</h3><div class="gd-out" id="pitchOut"></div><div class="gd-go"><button class="btn sm" type="button" id="pfCopy">'+T('Salin skrip','Copy script')+'</button><button class="btn out sm" type="button" id="pfPrint">'+T('Cetak satu halaman','Print one page')+'</button></div></div>'}
+ '<div class="gd-go"><button class="btn out sm" type="button" id="pfFill">'+T('Isi / segar semula jawapan automatik','Fill / refresh automatic answers')+'</button></div>'+
+ '<div id="pitchWrap"><h3>'+T('Skrip pitch anda','Your pitch script')+'</h3><div class="gd-out" id="pitchOut"></div><div class="gd-go"><button class="btn sm" type="button" id="pfCopy">'+T('Salin skrip','Copy script')+'</button><a class="btn out sm" href="ringkasan.html#pitch">'+T('Cetak di Ringkasan','Print in Summary')+' →</a></div></div>'}
 function pitchOut(){var s=S();function m(k){var v=(s[k]||'').trim();return v?esc(v):'<mark>…</mark>'}
  var el=$('#pitchOut');if(!el)return;
  el.innerHTML='<p><b>'+T('1 Masalah','1 Problem')+'</b>'+T('Kami bercakap dengan pengguna dan dia berkata: ','We spoke to a user and they said: ')+'“'+m('pitch_quote')+'”</p>'+
  '<p><b>'+T('2 Keperluan','2 Need')+'</b>'+m('pitch_need')+'</p><p><b>'+T('3 Idea','3 Idea')+'</b>'+m('pitch_idea')+'</p><p><b>'+T('4 Demo','4 Demo')+'</b>'+m('pitch_demo')+'</p><p><b>'+T('5 Belajar','5 Learned')+'</b>'+m('pitch_learn')+'</p><p><b>'+T('6 Soalan','6 Question')+'</b>'+m('pitch_ask')+'</p>'}
-function renderPills(){pills.innerHTML=STOPS.map(function(s,i){return '<button type="button" data-i="'+i+'" class="'+(i===G.cur?'cur':'')+' '+(G.done[s.id]?'done':'')+'">'+(G.done[s.id]?'✓ ':'')+(i+1)+'</button>'}).join('');
- var n=Object.keys(G.done).filter(function(k){return G.done[k]}).length;$('#gdBar').style.width=Math.round(n/STOPS.length*100)+'%';
+var PH={emp:1,def:2,ide:3,pro:4,uji:5};
+function autoDone(){if(!window.DT_REQ)return;STOPS.forEach(function(s){if(PH[s.id])G.done[s.id]=DT_REQ.complete(PH[s.id]);else if(s.id==='pit'){if(!['pitch_quote','pitch_need','pitch_idea','pitch_demo','pitch_learn','pitch_ask'].every(function(k){return String(S()[k]||'').trim()}))G.done.pit=false}else if(s.id==='end'){if(!rd('dtstudio.post',null)||!DT_REQ.allComplete(S()))G.done.end=false}})}
+function outcomeHTML(n){if(!window.DT_REQ)return '';var s=S(),R=DT_REQ.REQ[n],c=DT_REQ.count(n,s);
+ var st=DT_REQ.state(n,s),status=st==='complete'?T('Lengkap','Complete'):st==='progress'?T('Dalam proses','In progress'):T('Belum mula','Not started');return '<h3>'+T('Medan pitching (automatik)','Pitch fields (automatic)')+' · '+c+'/'+R.length+'</h3><p>'+status+(n===4&&!DT_REQ.evidence(n,s)?' · '+T('Sahkan prototaip sedia diuji','Confirm prototype ready to test'):n===5&&!DT_REQ.evidence(n,s)?' · '+T('Catat maklum balas setiap 3 pengguna','Record feedback from each of 3 users'):'')+'</p><div class="gd-out">'+R.map(function(k){var v=(s[k]||'').toString().trim();if(v.length>160)v=v.slice(0,160)+'…';return '<p><b>'+DT_REQ.LBL[k]+'</b> '+(v?'<mark>'+esc(v)+'</mark>':'<mark class="empty">'+T('belum diisi','not filled yet')+'</mark>')+'</p>'}).join('')+'</div><p class="gd-hint">'+T('Terisi sendiri apabila anda menjawab di halaman fasa. Semua hasil dikumpul di Ringkasan untuk dicetak.','Fills itself as you answer on the stage page. Everything is collected in the Summary for printing.')+'</p>'}
+function renderPills(){autoDone();pills.innerHTML=STOPS.map(function(s,i){return '<button type="button" data-i="'+i+'" class="'+(i===G.cur?'cur':'')+' '+(G.done[s.id]?'done':'')+'">'+(G.done[s.id]?'✓ ':'')+(i+1)+'</button>'}).join('');
+ var n=STOPS.filter(function(s){return G.done[s.id]}).length;$('#gdBar').style.width=Math.round(n/STOPS.length*100)+'%';
  var cur=pills.querySelector('.cur');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest',inline:'center'})}
-function render(){var s=STOPS[G.cur],i=G.cur;
+function render(){autoDone();var s=STOPS[G.cur],i=G.cur;
  $('#gdTitle').innerHTML=T('Langkah '+(i+1)+' daripada '+STOPS.length,'Step '+(i+1)+' of '+STOPS.length);
  var h='<span class="no">'+T('Langkah','Step')+' '+(i+1)+'</span><h2>'+s.t+'</h2><p class="why">'+s.why+'</p><span class="tm">⏱ '+s.tm+'</span>';
  h+='<h3>'+T('Buat','Do')+'</h3><ol class="gd-do" style="list-style:none;padding:0;margin:0">'+s.do.map(function(d,k){return '<li data-n="'+(k+1)+'"><span>'+d+'</span></li>'}).join('')+'</ol>';
  if(s.link){h+='<div class="gd-go"><a class="btn" href="'+s.link[0]+'">'+s.link[1]+' →</a>'+(s.link2?'<a class="btn out" href="'+s.link2[0]+'">'+s.link2[1]+' →</a>':'')+'</div>'}
+ if(PH[s.id])h+=outcomeHTML(PH[s.id]);
  if(s.pitch)h+=pitchHTML();
  var p=s.prompts();
  if(p)h+='<h3>'+T('Prompt AI untuk langkah ini','AI prompts for this step')+'</h3><p class="gd-hint">'+T('Bahagian kuning dalam [ ] perlu anda ganti. Bahagian hijau diambil daripada jawapan anda yang sudah disimpan.','Yellow parts in [ ] need you to replace them. Green parts come from your saved answers.')+'</p>'+p;
  if(s.hint)h+='<p class="gd-hint">'+s.hint+'</p>';
- card.innerHTML=h;$('#gdDone').checked=!!G.done[s.id];
+ card.innerHTML=h;$('#gdDone').checked=!!G.done[s.id];$('#gdDone').disabled=!!PH[s.id];var check=$('#gdDone').closest('label');check.querySelector('[lang=ms]').textContent=PH[s.id]?'Status automatik':s.id==='pit'?'Saya telah membentang':'Saya telah semak dan simpan ringkasan';check.querySelector('[lang=en]').textContent=PH[s.id]?'Automatic status':s.id==='pit'?'I have presented':'I reviewed and saved the summary';
  $('#gdPrev').disabled=i===0;$('#gdPrev').style.opacity=i===0?.4:1;
- var nx=$('#gdNext');nx.style.opacity=i===STOPS.length-1?.4:1;
- if(s.pitch){pitchOut();bindPitch()}
- renderPills();G.cur=i;saveG();try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+ var nx=$('#gdNext');nx.disabled=i===STOPS.length-1;nx.style.opacity=i===STOPS.length-1?.4:1;
+ if(s.pitch){if(autoPitch(true)){render();return}pitchOut();bindPitch()}
+ renderPills();G.cur=i;saveG();try{history.replaceState(null,'','#'+s.id)}catch(e){}}
 function go(i){G.cur=Math.max(0,Math.min(STOPS.length-1,i));render();window.scrollTo({top:0,behavior:'smooth'})}
+function autoPitch(refresh){var s=S(),d=DT_REQ.pitchDefaults(s,lang()==='en');
+ var meta=rd('dtstudio.pitch.auto',{}),ch=false;Object.keys(d).forEach(function(k){var old=String(s[k]||'');if((!old.trim()&&d[k]&&!Object.prototype.hasOwnProperty.call(s,k))||(refresh&&typeof meta[k]==='string'&&old===meta[k]&&old!==d[k])){setS(k,d[k]);meta[k]=d[k];ch=true}});try{localStorage.setItem('dtstudio.pitch.auto',JSON.stringify(meta))}catch(e){}return ch}
 function bindPitch(){
- card.querySelectorAll('[data-pk]').forEach(function(e){e.addEventListener('input',function(){setS(e.dataset.pk,e.value);pitchOut()})});
- $('#pfFill').onclick=function(){var s=S();var q=(s.quotes||'').split('\n')[0];
-  var d={pitch_quote:q,pitch_need:(s.ps_user&&s.ps_need)?s.ps_user+' perlukan '+s.ps_need+(s.ps_why?' kerana '+s.ps_why:''):'',pitch_idea:s.chosen||'',pitch_learn:s.change||s.learn||''};
-  Object.keys(d).forEach(function(k){if(!(s[k]||'').trim()&&d[k])setS(k,d[k])});render()};
- $('#pfCopy').onclick=function(){var t=$('#pitchOut').innerText.trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(toast,function(){})};
- $('#pfPrint').onclick=function(){document.body.classList.add('print-pitch');window.print();setTimeout(function(){document.body.classList.remove('print-pitch')},500)}}
+ card.querySelectorAll('[data-pk]').forEach(function(e){e.addEventListener('input',function(){var m=rd('dtstudio.pitch.auto',{});m[e.dataset.pk]=null;try{localStorage.setItem('dtstudio.pitch.auto',JSON.stringify(m))}catch(x){}setS(e.dataset.pk,e.value);pitchOut();renderPills();$('#gdDone').checked=!!G.done.pit;saveG()})});
+ $('#pfFill').onclick=function(){autoPitch(true);render()};
+ $('#pfCopy').onclick=function(){var t=$('#pitchOut').innerText.trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(toast,function(){})};}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-copy]');if(b&&card.contains(b)){var t=document.getElementById(b.dataset.copy);if(!t)return;var txt=t.innerText.trim();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(toast,function(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast()}catch(x){}s.removeAllRanges()})}
  var p=e.target.closest('#gdPills button');if(p)go(+p.dataset.i)});
 document.addEventListener('DOMContentLoaded',function(){
- var h=parseInt((location.hash||'').slice(1),10);if(h>=1&&h<=STOPS.length)G.cur=h-1;
+ G.done=G.done||{};var raw=(location.hash||'').slice(1),h=parseInt(raw,10),idx=STOPS.findIndex(function(s){return s.id===raw});if(idx>=0)G.cur=idx;else if(h>=1&&h<=STOPS.length)G.cur=h-1;else if(G.step){var saved=STOPS.findIndex(function(s){return s.id===G.step});if(saved>=0)G.cur=saved}else if(!G.version&&Object.prototype.hasOwnProperty.call(G.done,'intro'))G.cur=Math.max(0,G.cur-1);delete G.done.intro;
  $('#gdPrev').onclick=function(){go(G.cur-1)};
- $('#gdNext').onclick=function(){var s=STOPS[G.cur];G.done[s.id]=true;saveG();go(G.cur+1)};
- $('#gdDone').onchange=function(){var s=STOPS[G.cur];G.done[s.id]=this.checked;saveG();renderPills()};
+ $('#gdNext').onclick=function(){go(G.cur+1)};
+ $('#gdDone').onchange=function(){var s=STOPS[G.cur];if(!PH[s.id])G.done[s.id]=this.checked;renderPills();this.checked=!!G.done[s.id];saveG()};
+ if(G.cur>=STOPS.length||G.cur<0)G.cur=0;
  render();
- window.addEventListener('pageshow',function(){G=rd(GK,G);render()});
+ window.addEventListener('pageshow',function(e){if(e.persisted){G=rd(GK,G);G.done=G.done||{};render()}});window.addEventListener('storage',function(e){if(e.key===SK||e.key==='dtstudio.post')render()});document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){if(STOPS[G.cur].pitch)render()})});
 });
 })();

@@ -16,7 +16,7 @@ Jika anda ubah kod Apps Script kemudian, buat **Deploy > Manage deployments > Ed
 - `portfolio.html` portfolio kumpulan boleh cetak. `worksheets.html` lembaran kerja cetak. `live.html` papan guru (keputusan semasa).
 
 ## Infografik
-Letak fail WebP dalam folder `assets` dengan nama yang betul (lihat `docs/ASET-GAMBAR-SENARAI.md`). Gambar muncul sendiri dalam **1 BELAJAR > Konsep** (aktiviti) dan dalam kad **Laluan bidang** (DEQ, DEG, DET, DEP, DTK). Jika fail belum ada, tiada apa-apa dipaparkan.
+Letak fail WebP dalam `assets/img/<nama-halaman>/` dengan nama yang betul (lihat `docs/ASET-GAMBAR-SENARAI.md`). Gambar muncul sendiri dalam **1 BELAJAR > Konsep** (aktiviti) dan dalam kad **Laluan bidang** (DEQ, DEG, DET, DTK). Jika fail belum ada, tiada apa-apa dipaparkan.
 
 ## Sebelum bengkel
 Buka `pretest.html` pada telefon, hantar satu pendaftaran dan satu jawapan ujian, hantar satu hasil fasa daripada `fasa-1-empati.html`, kemudian padam baris ujian itu daripada Sheet. Jika `js/core/config.js` kosong, jawapan hanya disimpan pada peranti pelajar.

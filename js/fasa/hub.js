@@ -1,4 +1,4 @@
-/* Hab 3x3 berpandu: 9 langkah bagi setiap aktiviti (Belajar > Panduan > Giliran Anda). Guna studio-nav.js sedia ada. */
+/* Hab 3x3 berpandu: 6 langkah bagi setiap aktiviti (Belajar > Giliran Anda). Guna studio-nav.js sedia ada. */
 (function(){
 'use strict';
 function $(s,r){return (r||document).querySelector(s)}
@@ -10,17 +10,17 @@ document.addEventListener('DOMContentLoaded',function(){
   var nav=$('.em-nav');if(!nav)return;
   var page=location.pathname.split('/').pop()||'x',SK='dt_hub_'+page;
   var PH={'fasa-1-empati.html':'emp','fasa-2-definisi.html':'def','fasa-3-idea.html':'ide','fasa-4-prototaip.html':'pro','fasa-5-uji.html':'uji'}[page];
-  var SEQ=[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]];
-  var st={m:0,s:0};try{var z=JSON.parse(localStorage.getItem(SK)||'');if(z&&z.m>=0)st=z}catch(e){}
+  var SEQ=[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],LAST=SEQ.length-1,leave=false;
+  var st={m:0,s:0};try{var z=JSON.parse(localStorage.getItem(SK)||'');if(z&&z.m>=0&&z.m<=1&&z.s>=0&&z.s<=2)st=z}catch(e){}
   var MAIN=[
-    {t:T('1 · BELAJAR','1 · LEARN'),h:T('Fahami ilmu sebelum buat','Understand before you do'),subs:[T('Konsep','Concept'),T('Contoh','Example'),T('Kajian Kes','Case study')]},
-    {t:T('2 · PANDUAN','2 · GUIDE'),h:T('Tahu cara melakukannya','Know how to do it'),subs:[T('Langkah','Steps'),T('Prompt AI','AI prompt'),T('Semakan','Checklist')]},
-    {t:T('3 · GILIRAN ANDA','3 · YOUR TURN'),h:T('Aplikasikan dalam projek kumpulan','Apply it to your team project'),subs:[T('Templat','Template'),T('Hasil','Outcome'),T('Hantar','Send')]}
+    {t:T('1 · BELAJAR','1 · LEARN'),h:T('Fahami dahulu: konsep, contoh dan kes MakCik Aminah','Understand first: concept, example and the MakCik Aminah case'),subs:[T('Konsep','Concept'),T('Contoh','Example'),T('Kes MakCik Aminah','MakCik Aminah case')]},
+    {t:T('2 · GILIRAN ANDA','2 · YOUR TURN'),h:T('Buat dalam projek kumpulan anda','Do it in your team project'),subs:[T('Templat','Template'),T('Prompt AI','AI prompt'),T('Hasil','Outcome')]}
   ];
+
   var hub=document.createElement('div');hub.className='hub';
   hub.innerHTML='<div class="hub-pos" id="hubPos"></div><div class="hub-main" role="group"></div><p class="hub-hint" id="hubHint"></p><div class="hub-sub" role="group"></div>';
   var hm=$('.hub-main',hub),hs=$('.hub-sub',hub);
-  MAIN.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.innerHTML=m.t;b.addEventListener('click',function(){st.m=i;st.s=0;apply(true)});hm.appendChild(b)});
+  MAIN.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.innerHTML=m.t;b.addEventListener('click',function(){st.m=i;st.s=0;leave=true;apply(true)});hm.appendChild(b)});
   var ref=$('.pp-stages',nav)||$('.em-progress',nav);nav.insertBefore(hub,ref);
   var acts=$$('.em-activity'),review=$('#review'),selEl=$('#em-select');
   var panel=document.createElement('div');panel.className='hub-panel';panel.id='hubPanel';nav.parentNode.insertBefore(panel,nav.nextSibling);
@@ -36,9 +36,10 @@ document.addEventListener('DOMContentLoaded',function(){
   function click(tab){var a=cur();var b=a&&a.querySelector('[data-em-tab="'+tab+'"]');if(b)b.click()}
   function toIdx(i){if(selEl){selEl.value=i;selEl.dispatchEvent(new Event('change'))}}
   function seqPos(){for(var i=0;i<SEQ.length;i++)if(SEQ[i][0]===st.m&&SEQ[i][1]===st.s)return i;return 0}
+  function stepTitle(h){var c=h.cloneNode(true);var sm=c.querySelector('small');var ph=sm?label(sm):'';if(sm)sm.remove();var t=label(c);return (ph?ph+' \u00b7 ':'')+t}
   function steps(){
     var a=cur(),h=a.querySelector('h2'),fields=$$('[data-em-pane="do"] label.f,[data-em-pane="do"] .sticky>b,[data-em-pane="do"] .q>b,[data-em-pane="outcome"] label.f',a).map(label).filter(Boolean);
-    var n=1,o='<div class="pan"><h2>'+T('Langkah anda','Your steps')+'</h2><p><b>'+(h?label(h):'')+'</b></p><ol class="hub-steps">';
+    var n=1,o='<div class="pan"><h2>'+T('Langkah anda','Your steps')+'</h2><p><b>'+(h?stepTitle(h):'')+'</b></p><ol class="hub-steps">';
     function li(x){o+='<li><b>'+(n++)+'</b><span>'+x+'</span></li>'}
     li(T('Baca <b>Konsep</b> dan lihat <b>Contoh</b> serta <b>Kajian Kes</b> MakCik Aminah.','Read the <b>Concept</b> and see the <b>Example</b> and MakCik Aminah <b>Case study</b>.'));
     if(fields.length)li(T('Dalam <b>Templat</b>, isi: ','In the <b>Template</b>, fill in: ')+fields.slice(0,6).map(function(f){return '<i>'+esc(f)+'</i>'}).join(' · '));
@@ -70,47 +71,59 @@ document.addEventListener('DOMContentLoaded',function(){
   function run(scroll){
     try{localStorage.setItem(SK,JSON.stringify(st))}catch(e){}
     var b=document.body;['hub-po','hub-np','hub-only','hub-kes'].forEach(function(c){b.classList.remove(c)});
-    var k=st.m+''+st.s;
-    // pulang daripada paparan Semakan ke aktiviti terakhir
-    if(k!=='12'&&review&&!review.hidden)toIdx(lastAct);
-    $$('.hub-main button',hub).forEach(function(x,i){x.setAttribute('aria-pressed',i===st.m)});
-    $('#hubHint').innerHTML=MAIN[st.m].h;
-    hs.innerHTML='';MAIN[st.m].subs.forEach(function(t,i){var x=document.createElement('button');x.type='button';x.innerHTML=t;x.setAttribute('aria-pressed',i===st.s);x.addEventListener('click',function(){st.s=i;apply(true)});hs.appendChild(x)});
-    var ca=$('.case-am');$$('.case-am').forEach(function(x){x.classList.toggle('hub-hide',k!=='02')});
+    var inRev=idxNow()>=acts.length&&!leave;leave=false;
+    var k=inRev?'rev':st.m+''+st.s;
+    if(!inRev&&review&&!review.hidden)toIdx(lastAct);
+    $$('.hub-main button',hub).forEach(function(x,i){x.setAttribute('aria-pressed',!inRev&&i===st.m)});
+    $('#hubHint').innerHTML=inRev?T('Semak semua aktiviti, kemudian hantar kepada guru','Check all activities, then send to your lecturer'):MAIN[st.m].h;
+    hs.innerHTML='';MAIN[st.m].subs.forEach(function(t,i){var x=document.createElement('button');x.type='button';x.innerHTML=t;x.setAttribute('aria-pressed',!inRev&&i===st.s);x.addEventListener('click',function(){st.s=i;leave=true;apply(true)});hs.appendChild(x)});
+    $$('.case-am').forEach(function(x){x.classList.toggle('hub-hide',k!=='02')});
     setPanel('',null);b.classList.add('hub-np');
     if(k==='00')click('learn');
     else if(k==='01')click('example');
     else if(k==='02'){b.classList.add('hub-kes');$$('.case-am').forEach(function(x){x.open=true})}
-    else if(k==='10'){b.classList.add('hub-only');setPanel(steps(),'nav')}
+    else if(k==='10'){click('do');setPanel(carry(),'before')}
     else if(k==='11'){var a=cur(),has=a&&a.querySelector('.prompt');
       if(has){var pane=has.closest('[data-em-pane]');if(pane)click(pane.dataset.emPane);b.classList.remove('hub-np');b.classList.add('hub-po')}
       else{b.classList.add('hub-only');setPanel(bank(),'nav')}}
-    else if(k==='12'){if(review){if(idxNow()<acts.length)lastAct=idxNow();toIdx(acts.length)}}
-    else if(k==='20'){click('do');setPanel(carry(),'before')}
-    else if(k==='21'){click('outcome');setPanel(preview(),'after')}
-    else if(k==='22'){b.classList.add('hub-only');setPanel(send(),'nav')}
+    else if(k==='12'){click('outcome');setPanel(preview(),'after')}
     var pos=seqPos(),ai=Math.min(idxNow(),acts.length-1);
-    $('#hubPos').innerHTML=(idxNow()>=acts.length?T('SEMAKAN AKHIR FASA','FINAL STAGE REVIEW'):T('AKTIVITI ','ACTIVITY ')+(ai+1)+' / '+acts.length+' · '+T('LANGKAH ','STEP ')+(pos+1)+' / 9');
-    hp.innerHTML='← '+T('Kembali','Back');hn.innerHTML=(pos===8&&ai>=acts.length-1?T('Semakan akhir','Final review'):(pos===8?T('Aktiviti seterusnya','Next activity'):T('Seterusnya','Next')))+' →';
-    hp.disabled=(pos===0&&ai===0);
+    $('#hubPos').innerHTML=(idxNow()>=acts.length?T('SEMAKAN AKHIR FASA','FINAL STAGE REVIEW'):T('AKTIVITI ','ACTIVITY ')+(ai+1)+' / '+acts.length+' · '+T('LANGKAH ','STEP ')+(pos+1)+' / '+(LAST+1));
+    hp.innerHTML='← '+T('Kembali','Back');hn.innerHTML=(inRev?T('Hantar ↓','Send ↓'):(pos===LAST&&ai>=acts.length-1?T('Semakan akhir','Final review'):(pos===LAST?T('Aktiviti seterusnya','Next activity'):T('Seterusnya','Next'))))+' →';
+    hp.disabled=(!inRev&&pos===0&&ai===0);
     if(scroll){var t=nav.getBoundingClientRect();if(t.top<0||t.top>200)nav.scrollIntoView({behavior:'smooth',block:'start'})}
   }
-  hn.addEventListener('click',function(){var pos=seqPos();
-    if(pos<8){st.m=SEQ[pos+1][0];st.s=SEQ[pos+1][1];apply(true)}
-    else{var ai=idxNow();if(ai<acts.length-1){st={m:0,s:0};lastIdx=-1;if(nx)nx.click();setTimeout(function(){apply(true)},0)}else{st={m:1,s:2};apply(true)}}});
-  hp.addEventListener('click',function(){var pos=seqPos();
+  hn.addEventListener('click',function(){
+    if(idxNow()>=acts.length){var h=document.getElementById('hsBtn');if(h)h.scrollIntoView({behavior:'smooth',block:'center'});return}
+    var pos=seqPos();
+    if(pos<LAST){st.m=SEQ[pos+1][0];st.s=SEQ[pos+1][1];apply(true)}
+    else{var ai=idxNow();if(ai<acts.length-1){st={m:0,s:0};lastIdx=-1;if(nx)nx.click();setTimeout(function(){apply(true)},0)}else{lastAct=ai;toIdx(acts.length);apply(true)}}});
+  hp.addEventListener('click',function(){
+    if(idxNow()>=acts.length){st={m:1,s:2};leave=true;apply(true);return}
+    var pos=seqPos();
     if(pos>0){st.m=SEQ[pos-1][0];st.s=SEQ[pos-1][1];apply(true)}
-    else if(idxNow()>0){st={m:2,s:2};pendingEnd=true;if(pv)pv.click();setTimeout(function(){apply(true)},0)}});
+    else if(idxNow()>0){st={m:1,s:2};pendingEnd=true;if(pv)pv.click();setTimeout(function(){apply(true)},0)}});
   panel.addEventListener('click',function(e){
     if(e.target.closest('[data-hub-send]')){var h=document.getElementById('hsBtn');if(h)h.click();return}
     var f=e.target.closest('[data-fill]');if(f){var p=f.dataset.fill.split('|'),el=$('[data-k="'+p[0]+'"]');if(el&&!el.value){el.value=S()[p[1]]||'';el.dispatchEvent(new Event('input',{bubbles:true}))}apply(false);return}
     var c=e.target.closest('[data-copy]');if(c){var t=document.getElementById(c.dataset.copy);if(!t)return;var txt=t.innerText.trim();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(function(){var o=$('#toast');if(o){o.textContent=en()?'Copied ✓':'Disalin ✓';o.classList.add('on');setTimeout(function(){o.classList.remove('on')},1500)}},function(){})}
   });
-  document.addEventListener('input',function(e){if(st.m===2&&st.s===1&&e.target.matches&&e.target.matches('[data-k]')){var pn=$('.hub-prev');if(pn&&window.DT_PREVIEW){var d=document.createElement('div');d.innerHTML=DT_PREVIEW.card(PH,S(),true);pn.replaceWith(d.firstChild)}}});
+  document.addEventListener('input',function(e){if(st.m===1&&st.s===2&&e.target.matches&&e.target.matches('[data-k]')){var pn=$('.hub-prev');if(pn&&window.DT_PREVIEW){var d=document.createElement('div');d.innerHTML=DT_PREVIEW.card(PH,S(),true);pn.replaceWith(d.firstChild)}}});
   var status=$('#em-status'),lastTxt=status?status.textContent:'';
   if(status)new MutationObserver(function(){if(busy||status.textContent===lastTxt)return;lastTxt=status.textContent;
     setTimeout(function(){var i=idxNow();if(i!==lastIdx){lastIdx=i;if(i<acts.length){if(pendingEnd){pendingEnd=false}else{st={m:0,s:0}}}apply(false)}else apply(false)},0)}).observe(status,{childList:true,characterData:true,subtree:true});
   $$('.lang button').forEach(function(x){x.addEventListener('click',function(){setTimeout(function(){apply(false)},30)})});
+  // Nama kumpulan dan projek sudah diisi di Daftar: jangan tanya dua kali
+  (function(){var g=$('[data-k="group"]'),pj=$('[data-k="project"]');if(!g)return;
+    function sync(){var d=S(),gv=(d.group||'').trim(),pv=(d.project||'').trim(),box=g.closest('.g2');if(!box)return;
+      var note=$('#hubReg');if(!gv){if(note)note.remove();box.style.display='';return}
+      box.style.display='none';if(!note){note=document.createElement('p');note.id='hubReg';note.className='hint';box.parentNode.insertBefore(note,box)}
+      note.innerHTML='<b>✓ '+esc(gv)+'</b>'+(pv?' · '+esc(pv):'')+' · '+T('daripada Daftar kumpulan.','from Register group.')+' <a href="daftar.html">'+T('Ubah','Edit')+'</a>'}
+    setTimeout(sync,0)})();
+  // Isi awal daripada fasa terdahulu (hanya jika medan kosong; boleh disunting)
+  (function(){var MAP={def:[['ps_user','user']],pro:[['proto_materials','id_rc_cost']],uji:[['pi_prob','ps_need'],['pi_sol','chosen']]}[PH];if(!MAP)return;
+    function fill(){var d=S();MAP.forEach(function(m){var el=$('[data-k="'+m[0]+'"]'),v=(d[m[1]]||'').toString().trim();if(el&&v&&!el.value.trim()){el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}})}
+    setTimeout(fill,50)})();
   apply(false);
 });
 })();
