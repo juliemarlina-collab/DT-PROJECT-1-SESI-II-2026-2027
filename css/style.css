@@ -688,3 +688,20 @@ body .em-bottom~*,main{scroll-margin-bottom:96px}
 .si-in{padding:14px 18px;border-radius:14px;border:3px solid #0a0a0d;background:var(--lime,#d4f53c);color:#0a0a0d}
 .si-in b{font-size:1rem}.si-in ol{margin:8px 0 8px 20px;padding:0}.si-in li{margin:3px 0}.si-in p{margin:4px 0 0;font-weight:600}.si-in a{color:#0a0a0d;font-weight:800}
 @media print{#dtSlideInfo{display:none!important}}
+.md-wj{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:8px;vertical-align:middle}.md-wj .wj-tag{margin-left:0}
+.md-group a.md-req{box-shadow:inset 5px 0 0 var(--pc)}
+.si-leg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}.si-leg .wj-tag{margin-left:0;font-size:.72rem}
+
+/* V4.9.5 slaid pembentangan */
+#deckPrint{display:none}
+.sd-ov{position:fixed;inset:0;z-index:99999;background:#000}
+.sd-stage{position:absolute;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;cursor:pointer}
+.sd-slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.sd-bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:10px;background:#0a0a0d;color:#fff}
+.sd-bar button{min-height:44px;padding:0 16px;border:2px solid #fff;border-radius:10px;background:#0a0a0d;color:#fff;font:700 .9rem inherit;font-family:inherit;cursor:pointer}
+.sd-bar button:hover{background:var(--lime);color:#0a0a0d}.sd-count{min-width:70px;text-align:center;font-weight:700}
+@media print{.sd-ov{display:none!important}
+ body.print-deck>*:not(#deckPrint){display:none!important}
+ body.print-deck{background:#fff!important}
+ body.print-deck #deckPrint{display:block!important;}
+ body.print-deck #deckPrint .sd-slide{position:relative;display:block;width:1920px;height:1080px;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
