@@ -1,3 +1,23 @@
+# V4.9.4 · Pemberitahuan pelajar dan padanan cetakan PDF
+
+- Kotak "Apa yang perlu siap untuk pembentangan" pada `panduan.html` (3 langkah dan kiraan slaid siap).
+- Cetakan PDF Ringkasan menyatakan bahawa nombor slaid sama dengan nombor dalam deck pembentangan.
+- Fail diubah: `js/core/wajib.js`, `css/style.css`. HTML tidak diubah.
+
+# V4.9.3 · Penanda slaid pada halaman fasa
+
+- Setiap medan yang menjadi isi slaid diberi label "Slaid N" (di sebelah label W1 hingga W18 yang sedia ada). Tiada aktiviti dibuang.
+- Jalur baharu di bawah hero setiap fasa: senarai slaid yang datang daripada fasa itu, dengan tanda siap, pautan ke slaid di Ringkasan dan kiraan slaid siap.
+- Fail diubah: `js/core/wajib.js`, `css/style.css`. HTML tidak diubah, jadi header, nav, logo dan footer kekal.
+
+# V4.9.2 · Ringkasan 17 slaid
+
+- Ringkasan kini disusun sebagai 17 slaid pembentangan, fasa demi fasa. Setiap slaid ada butang salin teks, dan ada kiraan "Slaid siap X / 17".
+- Lencana W1 hingga W18 (kod warna fasa) dikekalkan. Panel pilihan "Persiapan akhir" ditambah untuk slaid 13, 15 dan 16.
+- Cetak PDF mengikut susunan slaid yang sama; halaman pertama kosong dibetulkan.
+- Halaman baharu `contoh-makcik-aminah.html`: memuat projek contoh MakCik Aminah (dengan sandaran kerja sedia ada). Tiada pautan ditambah pada header atau footer.
+- Fail diubah: `js/core/wajib.js`, `ringkasan.html` (kandungan sahaja), `css/style.css` (blok V4.9.0 dilampirkan di hujung). Header, nav, logo dan footer tidak disentuh.
+
 # V4.8.6 changelog
 
 - Combined both supplied source ZIPs; Panduan-7-Langkah takes precedence over the earlier overlapping files.
