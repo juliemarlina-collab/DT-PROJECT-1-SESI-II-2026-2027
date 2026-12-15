@@ -59,7 +59,7 @@ function build(){var X=I();if(!X)return [];var s=X.S(),ix=en()?1:0,slides=[];
       out.push({t:'x',x:128,y:988,w:900,h:36,text:'DEE40202 Project 1 · '+n+' / 17',size:24,color:dark?'B9B6AE':C.mut,font:BF,align:'left'})}
     fn(out);slides.push({n:n,dark:dark,items:out,notes:t('Slaid ','Slide ')+n+' · '+title})}
   var G=I().SL;function SLt(n){return G.filter(function(x){return x.n===n})[0].t[ix]}
-  var members=[1,2,3,4,5,6].map(function(i){return v('m'+i)}).filter(Boolean);
+  var members=[1,2,3,4,5,6,7].map(function(i){return v('m'+i)}).filter(Boolean);
   /* 1 muka depan */
   slide(1,true,0,'',function(o){
     o.push({t:'x',x:128,y:128,w:1100,h:44,text:'DEE40202 · PROJECT 1 · '+t('PEMBENTANGAN AKHIR','FINAL PRESENTATION'),size:26,bold:true,color:C.lime,font:BF,align:'left',sp:2});

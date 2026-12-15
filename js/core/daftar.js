@@ -7,14 +7,14 @@ function L(ms,e){return en()?e:ms}
 function $(s){return document.querySelector(s)}
 function get(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-f.querySelectorAll('input[data-k]').forEach(function(i){if(i.id!=='f-m6'&&i.id!=='f-project')i.required=true});
+f.querySelectorAll('input[data-k]').forEach(function(i){if(i.id!=='f-m6'&&i.id!=='f-m7'&&i.id!=='f-project')i.required=true});
 f.addEventListener('submit',function(e){
   e.preventDefault();var err=$('#gfErr');err.textContent='';
   if(!f.checkValidity()){var bad=f.querySelector(':invalid');err.textContent=L('Sila isi semua medan wajib.','Please fill in all required fields.');bad.scrollIntoView({behavior:'smooth',block:'center'});bad.focus();return}
   var S={};try{S=JSON.parse(get('dtstudio.v1')||'{}')}catch(x){}
   var sid=get('dtstudio.gsid');if(!sid){sid='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);set('dtstudio.gsid',sid)}
   var d={type:'group',sid:sid,supervisor:S.sup||'',group_name:S.group||'',project:S.project||'',lang:en()?'en':'ms',client_ts:new Date().toISOString()};
-  for(var i=1;i<=6;i++)d['member'+i]=S['m'+i]||'';
+  for(var i=1;i<=7;i++)d['member'+i]=S['m'+i]||'';
   var btn=$('#gfGo');btn.disabled=true;btn.style.opacity=.6;
   function ok(sent){
     f.hidden=true;var box=$('#gfDone');box.hidden=false;

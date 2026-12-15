@@ -137,7 +137,7 @@ function slideStat(sl,s){var req=sl.f.filter(function(f){return typeof f==='stri
   any=sl.f.some(function(f){if(f==='#test')return [1,2,3].some(function(u){return ['like','wish','what'].some(function(k){return has(s,'t'+u+'_'+k)})});return !!fval(s,f)});
   var ok=req.length?(filled===req.length&&(!sl.ev||evidence(sl.ev,s))):any;
   return {ok:ok,req:req.length,filled:filled,any:any}}
-function slidesDone(s){var n=0;var mem=[1,2,3,4,5,6].some(function(i){return has(s,'m'+i)});
+function slidesDone(s){var n=0;var mem=[1,2,3,4,5,6,7].some(function(i){return has(s,'m'+i)});
   if(has(s,'group')&&has(s,'project'))n++;
   if(allComplete(s))n++;
   SL.forEach(function(sl){if(slideStat(sl,s).ok)n++});
@@ -150,7 +150,7 @@ function slideText(n,s){var sl=SL.filter(function(x){return x.n===n})[0];if(!sl)
   return out.join('\n')}
 function esc(v){return String(v).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function sheet(s){
-  var mem=[1,2,3,4,5,6].map(function(i){return String(s['m'+i]||'').trim()}).filter(Boolean);
+  var mem=[1,2,3,4,5,6,7].map(function(i){return String(s['m'+i]||'').trim()}).filter(Boolean);
   var EMP='<span class="sh-empty">'+T('BELUM DIISI','NOT FILLED YET')+'</span>';
   function val(v){v=String(v==null?'':v).trim();return v?esc(v).replace(/\n/g,'<br>'):EMP}
   var h='<div class="sh-cover"><span class="sh-kick">'+T('Slaid 1 · Muka depan · DEE40202 Project 1','Slide 1 · Cover · DEE40202 Project 1')+'</span><div class="sh-grid">'+
@@ -178,7 +178,7 @@ function sheet(s){
     if(sl.ev===4)rows+='<p class="sh-ev '+(evidence(4,s)?'ok':'')+'">'+(evidence(4,s)?T('✓ Prototaip disahkan sedia diuji','✓ Prototype confirmed ready for testing'):T('Prototaip belum disahkan sedia diuji','Prototype not yet confirmed ready for testing'))+'</p>';
     if(sl.ev===5)rows+='<p class="sh-ev '+(evidence(5,s)?'ok':'')+'">'+(evidence(5,s)?T('✓ Maklum balas 3 pengguna direkodkan','✓ Feedback from 3 users recorded'):T('Maklum balas 3 pengguna belum lengkap','Feedback from 3 users incomplete'))+'</p>';
     h+=card(sl.n,sl.p>=1&&sl.p<=5?'wp'+sl.p:'wp0',T(sl.t[0],sl.t[1]),rows,st,true)});
-  var memb=[1,2,3,4,5,6].map(function(i){return String(s['m'+i]||'').trim()}).filter(Boolean);
+  var memb=[1,2,3,4,5,6,7].map(function(i){return String(s['m'+i]||'').trim()}).filter(Boolean);
   h+=card(17,'wp0',T('Pasukan dan soalan','Team and questions'),'<div class="sh-it"><i>•</i><div><small>'+T('Ahli kumpulan','Group members')+'</small><p>'+(memb.length?memb.map(esc).join(', '):EMP)+'</p></div></div>',null,false);
   h+='<div class="sh-ph sh-pitch" id="pitchScript"><div class="sh-hd"><b>'+T('Skrip pitch (disusun automatik)','Pitch script (auto-composed)')+'</b></div>'+pitchLines(s).map(function(r){return '<div class="sh-it"><i>•</i><div><small>'+r[0]+'</small><p>'+(r[1]?esc(r[1]):'<span class="sh-empty">—</span>')+'</p></div></div>'}).join('')+'</div>';
   return h}

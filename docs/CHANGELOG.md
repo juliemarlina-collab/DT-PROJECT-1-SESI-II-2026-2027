@@ -71,3 +71,4 @@
 - Tab Laporan: pilih kumpulan (B3) > semua 18 wajib + 5 pitch dalam satu lembaran cetak.
 - V4.9.7 web: auto-simpan hasil fasa ke guru (senyap, selepas 8 saat berhenti menaip); autolengkap nama penyelia (js/core/penyelia.js); kunci kumpulan = penyelia + nama kumpulan.
 - V4.9.8: penyelia + kelas (72 penyelia, memo 02 Dis 2026) pada dropdown; Kod.gs: kolum Kelas, tab Pelajar/Semak Pelajar (persendirian).
+- V4.9.8: tambah Ahli 7 (pilihan) pada Daftar; Kod.gs Semak/Laporan sokong 7 ahli.

@@ -78,7 +78,7 @@ function renderBinds(){
   $$('[data-done]').forEach(function(b){var d=window.DT_REQ?DT_REQ.complete(+b.dataset.done,S):!!S['done_'+b.dataset.done];b.setAttribute('aria-pressed',d);b.querySelector('[lang=ms]').textContent=d?'✓ Fasa siap':'Tandakan fasa siap';b.querySelector('[lang=en]').textContent=d?'✓ Stage done':'Mark stage done'});
   $$('.stg-mark').forEach(function(m){$$('i',m).forEach(function(x,i){x.classList.toggle('on',window.DT_REQ?DT_REQ.complete(i+1,S):!!S['done_'+(i+1)])})});
   var gc=$('#gchip');if(gc){var gn=(S.gsent&&S.group)?S.group:'';if(gn){gc.textContent='✓ '+gn;gc.classList.add('set')}else{gc.textContent=lang==='en'?'Register group':'Daftar kumpulan';gc.classList.remove('set')}}
-  var mm=$('#members');if(mm){mm.innerHTML='';if(S.gcode)for(var q=1;q<=6;q++){var sp=document.createElement('span');sp.textContent=S.gcode+'-'+q;mm.appendChild(sp)}}
+  var mm=$('#members');if(mm){mm.innerHTML='';if(S.gcode)for(var q=1;q<=7;q++){var sp=document.createElement('span');sp.textContent=S.gcode+'-'+q;mm.appendChild(sp)}}
   var cb=$('#codeBox');if(cb)cb.classList.toggle('empty',!S.gcode);
   var g=$('#grpName');if(g)g.textContent=(S.group||'').trim();
   var members=$('[data-group-members]');if(!members&&/ringkasan\.html$/.test(location.pathname)){
@@ -87,7 +87,7 @@ function renderBinds(){
       var block=document.createElement('div');block.className='sum';var head=document.createElement('h3');head.innerHTML='<span lang="ms">Ahli kumpulan</span><span lang="en">Group members</span>';members=document.createElement('p');members.className='v';members.setAttribute('data-group-members','');block.appendChild(head);block.appendChild(members);pan.appendChild(block);
     }
   }
-  if(members){var names=[];for(var j=1;j<=6;j++){var name=String(S['m'+j]||'').trim();if(name)names.push(name)}members.textContent=names.join(' · ');}
+  if(members){var names=[];for(var j=1;j<=7;j++){var name=String(S['m'+j]||'').trim();if(name)names.push(name)}members.textContent=names.join(' · ');}
 
 }
 
