@@ -12,7 +12,7 @@
  * TAB YANG DICIPTA
  *  Kumpulan (pendaftaran), IceBreaking, Pre, Post,
  *  Fasa-1-Empati ... Fasa-5-Uji, Fasa-6-Bentang (satu baris setiap kumpulan, dikemas kini bila hantar semula),
- *  Penyelia (senarai nama rasmi), Pantau (kemajuan setiap kumpulan: 18 medan wajib), Laporan (pilih kumpulan > cetak), Ringkasan (purata Pre vs Post, formula).
+ *  Penyelia (72 penyelia + kelas), Pelajar (import CSV: agihan pelajar, persendirian) dan Semak Pelajar (siapa belum didaftar), Pantau (kemajuan setiap kumpulan: 18 medan wajib), Laporan (pilih kumpulan > cetak), Ringkasan (purata Pre vs Post, formula).
  *
  * KESELAMATAN
  *  - Sesiapa yang ada URL /exec boleh HANTAR data. Baca (live.html) boleh dikunci:  Project Settings > Script properties >
@@ -38,102 +38,93 @@ function toks_(s) {
   return String(s || '').toUpperCase().replace(/[.,'’()\/]/g, ' ').split(/\s+/).filter(function (w) { return w && !TITLES.test(w); });
 }
 function squash_(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
-var DEFAULT_SUP = [
-  "Muhamad Zahari bin Taslim",
-  "Hasyimah binti Ahmad",
-  "Nur Farahdiba binti Zulkefle",
-  "Safira binti Din",
-  "Nur Syamimi binti Rusli",
-  "Ts. Ong Seng Keong",
-  "Razimah binti Abdul Rahim",
-  "Rozanita binti Baharudin",
-  "Nur Suhana binti Suhadi",
-  "Mohd Jahidi bin Rosdi",
-  "Rahayu binti Jonit",
-  "Ts. Mohd Norhazree bin Easa",
-  "Rozaini binti Rahi",
-  "Mohd Zaini bin Kemon",
-  "Ts. Siti Zalina binti Mokhtar",
-  "Norlie Yuzzana binti Ibrahim",
-  "Noraziah binti Abu Bakar",
-  "Fadzlida binti Shamsudin",
-  "Amiza binti Yaman",
-  "Mohd Noralimi bin Mohd Ali",
-  "Ts. Noremy binti Che Azemi",
-  "Mimi Suhana binti Abd Aziz",
-  "Azrinawati binti Samaon",
-  "Masnora bte Hj. Sepikun",
-  "Suhaida binti Abdul Halim",
-  "Mohd Azirudin bin Sahhudin",
-  "Fadilah binti Mat Assain @ Hashim",
-  "Karthega a/p Shanmugam",
-  "Ts. Mohd Zaiham bin Hamzah",
-  "Mohamad Zamri bin Muhamad",
-  "Nurul Huda binti Jamil",
-  "Azlina binti Khairi",
-  "Hasnida binti Saari",
-  "Shazila Idayu binti Manja",
-  "Jumaliah binti Jahuri",
-  "Nor Juhaliza binti Md. Nordin",
-  "Mohd Nizam bin Samad",
-  "Thiruchelve a/p Ramasamy",
-  "Nursheda binti Zainudin",
-  "Yuzrina binti Md Yunus",
-  "Nurfarhanah binti Omar",
-  "Nur Afiqah binti Mohammad",
-  "Elyani binti Abu Bakar",
-  "Noor Asilah binti Yaacob",
-  "Dr. Nur Aqilah binti Mohamad Amin",
-  "Azrul Muhairi bin Mohd Badri",
-  "Ts. Dr. Norhanani binti Abd Rahman",
-  "Nur Hidayah binti Moktar",
-  "Mohd Izhar bin Ahmad",
-  "Anisah binti Mohd Noor",
-  "Zuraidi bin Md Tahir",
-  "Ts. Zulkurnain bin Hassan",
-  "Dr. Rosmilawati binti Ab Rahman",
-  "Norita binti Alwi",
-  "Kamaliah Hanim binti Samhudi Kamil",
-  "Aman Zaki bin Mamat",
-  "Amilia @ Emil binti Hasan",
-  "Nurizan binti Tahir",
-  "Suziyana binti Yaacob",
-  "Mohd Farizul Irni bin Ismail",
-  "Noor Faznyzahuda binti Fuad",
-  "Aidil Azhiim bin Shamsuddin",
-  "Huzaimah binti Hashim",
-  "Aida Normardiana binti Ayob",
-  "Nur Ilyani binti Zahare",
-  "Nor Salasiah binti Mat Rashid",
-  "Rohaila binti Mohd Radi",
-  "Abdul Razak bin Ismail",
-  "Mazita bte Ayub",
-  "Rus Nani binti Habibi",
-  "Ts. Zamri bin Zakaria",
-  "Noor Hashima binti Harun",
-  "Azlilawati binti Ishak",
-  "Khairunnisa binti Salleh",
-  "Nurulazila binti Abu Talip @ Yusof",
-  "Noraminahanim binti Abd Maulud",
-  "Farah Zurin Binti Salleh",
-  "Norulazmawati binti Ismail",
-  "Tuan Syarifah Atifah binti Tuan Mat Zin",
-  "Mohd Khairul Nizam bin Abdul Talib",
-  "Ahmad Fariz bin Fauzi",
-  "Ts. Manimekalai a/p Balasubramaniam",
-  "Azilah binti Asri",
-  "Nurul Nisa binti Mohd Nasir",
-  "Jasman Bin Esmon",
-  "Dr. Maifuza Bt Mohd Amin",
-  "Izwan Kamal bin Abdul Wahab",
-  "Ts. Mohd Johari @ Esa bin Ibrahim",
-  "Mohamad Izwan bin Ayob",
-  "Mohd Shah Rizan Nizam bin Abd Manap"
+var DEFAULT_SUP_ROWS = [   // 72 penyelia Projek 1 + kelas (Memo agihan 02 Dis 2026). Dua penyelia ada dua kelas.
+  ["Abdul Razak bin Ismail", "DEP 4A"],
+  ["Ahmad Fariz bin Fauzi", "DEQ 4A"],
+  ["Aida Normardiana binti Ayob", "DEQ 4C"],
+  ["Aidil Azhiim bin Shamsuddin", "DEG 4A"],
+  ["Aman Zaki bin Mamat", "DET 4F"],
+  ["Amiza binti Yaman", "DEG 4A"],
+  ["Anisah binti Mohd Noor", "DET 4F"],
+  ["Azilah binti Asri", "DEP 4A"],
+  ["Azlina binti Khairi", "DET 4B"],
+  ["Azrinawati binti Samaon", "DEG 4B"],
+  ["Azrul Muhairi bin Mohd Badri", "DEG 4B"],
+  ["Ts. Fadilah binti Mat Assain @ Hashim", "DTK 4A"],
+  ["Fadzlida binti Shamsudin", "DET 4A"],
+  ["Farah Zurin binti Salleh", "DEQ 4C"],
+  ["Hasyimah binti Ahmad", "DTK 4A"],
+  ["Huzaimah binti Hashim", "DTK 4B"],
+  ["Izwan Kamal bin Abdul Wahab", "DET 4D"],
+  ["Jumaliah binti Jahuri", "DET 4F"],
+  ["Kamaliah Hanim binti Samhudi Kamil", "DEQ 4D"],
+  ["Karthega a/p Shanmugam", "DEQ 4D"],
+  ["Khairunnisa binti Salleh", "DTK 4A"],
+  ["Dr. Maifuza binti Mohd Amin", "DEQ 4D"],
+  ["Ts. Manimekalai a/p Balasubramaniam", "DEP 4A; DTK 4B"],
+  ["Masnora binti Hj Sepikun", "DET 4B"],
+  ["Mazita binti Ayub", "DEG 4A"],
+  ["Mimi Suhana binti Abd Aziz", "DET 4E"],
+  ["Mohamad Izwan bin Ayob", "DEG 4B"],
+  ["Mohamad Zamri bin Muhamad", "DET 4D"],
+  ["Ts. Mohd Azirudin bin Sahhudin", "DEG 4B"],
+  ["Mohd Farizul Irni bin Ismail", "DET 4C"],
+  ["Mohd Izhar bin Ahmad", "DET 4A"],
+  ["Hj Mohd Jahidi bin Rosdi", "DET 4D"],
+  ["Mohd Johari @ Esa bin Ibrahim", "DET 4A"],
+  ["Mohd Khairul Nizam bin Abdul Talib", "DET 4C"],
+  ["Mohd Nizam bin Samad", "DET 4F"],
+  ["Mohd Noralimi bin Mohd Ali", "DET 4E"],
+  ["Ts. Mohd Norhazree bin Easa", "DEG 4B"],
+  ["Mohd Shah Rizan Nizam bin Abd Manap", "DET 4E"],
+  ["Hj Mohd Zaini bin Kemon", "DET 4C"],
+  ["Noor Asilah binti Yaacob", "DEG 4A"],
+  ["Noor Hashima binti Harun", "DET 4D"],
+  ["Nor Salasiah binti Mat Rashid", "DEQ 4B"],
+  ["Noraminahanim binti Abd Maulud", "DET 4F"],
+  ["Noraziah binti Abu Bakar", "DEQ 4B"],
+  ["Ts. Noremy binti Che Azemi", "DTK 4A"],
+  ["Norlie Yuzzana binti Ibrahim", "DET 4C"],
+  ["Norulazmawati binti Ismail", "DEQ 4C"],
+  ["Dr. Nur Aqilah binti Mohamad Amin", "DET 4B"],
+  ["Nur Farahdiba binti Zulkefle", "DEP 4A; DET 4A"],
+  ["Nur Hidayah binti Moktar", "DEQ 4B"],
+  ["Nur Suhana binti Suhadi", "DEP 4A"],
+  ["Nur Syamimi binti Rusli", "DEQ 4A"],
+  ["Nurfarhanah binti Omar", "DEQ 4D"],
+  ["Nurizan binti Tahir", "DEQ 4B"],
+  ["Nursheda binti Zainudin", "DET 4E"],
+  ["Nurul Huda binti Jamil", "DEG 4A"],
+  ["Nurul Nisa binti Mohd Nasir", "DTK 4B"],
+  ["Nurulazila binti Abu Talip @ Yusof", "DEQ 4C"],
+  ["Ts. Ong Seng Keong", "DET 4A"],
+  ["Razimah binti Abdul Rahim", "DEQ 4A"],
+  ["Rohaila binti Mohd Radi", "DET 4B"],
+  ["Rozaini binti Rahi", "DEQ 4A"],
+  ["Rus Nani binti Habibi", "DEQ 4D"],
+  ["Safira binti Din", "DEG 4A"],
+  ["Ts. Siti Zalina binti Mokhtar", "DTK 4A"],
+  ["Hjh Suhaida binti Abdul Halim", "DTK 4B"],
+  ["Suziyana binti Yaacob", "DET 4D"],
+  ["Thiruchelve a/p Ramasamy", "DET 4C"],
+  ["Yuzrina binti Md Yunus", "DET 4E"],
+  ["Ts. Dr. Zamri bin Zakaria", "DEQ 4C"],
+  ["Ts. Zulkurnain bin Hassan", "DEQ 4B"],
+  ["Zuraidi bin Md Tahir", "DET 4B"]
 ];
-function supList_() {                                    // senarai nama penyelia rasmi (tab Penyelia, lajur A; jika kosong guna DEFAULT_SUP)
+var DEFAULT_SUP = DEFAULT_SUP_ROWS.map(function (r) { return r[0]; });
+function supRows_() {                                    // [[nama, kelas], ...] daripada tab Penyelia (jika kosong guna DEFAULT_SUP_ROWS)
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Penyelia');
-  if (!sh || sh.getLastRow() < 2) return DEFAULT_SUP.slice();
-  return sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().map(function (r) { return squash_(r[0]); }).filter(String);
+  if (!sh || sh.getLastRow() < 2) return DEFAULT_SUP_ROWS.slice();
+  var lc = Math.max(1, Math.min(2, sh.getLastColumn()));
+  return sh.getRange(2, 1, sh.getLastRow() - 1, lc).getValues().map(function (r) { return [squash_(r[0]), squash_(r[1])]; }).filter(function (r) { return r[0]; });
+}
+function supList_() { return supRows_().map(function (r) { return r[0]; }); }
+function kelasOf_(name) {                                // kelas penyelia; kosong jika tiada atau lebih daripada satu kelas
+  var k = toks_(name).join(' '); if (!k) return '';
+  var hit = supRows_().filter(function (r) { return toks_(r[0]).join(' ') === k; });
+  if (hit.length !== 1) return '';
+  return hit[0][1].indexOf(';') >= 0 ? '' : hit[0][1];
 }
 function canonSup_(name) {                               // padankan nama taip pelajar kepada nama rasmi
   var raw = squash_(name); if (!raw) return '';
@@ -181,11 +172,12 @@ function doPost(e) {
     var d = clean_(JSON.parse(e.postData.contents));
     if (!d.sid) return out({ok: false, error: 'sid kosong'});
     d.sid = String(d.sid);
-    if (d.type === 'pre' || d.type === 'post') d.sup_key = canonSup_(d.A2);
+    if (d.type === 'pre' || d.type === 'post') { d.sup_key = canonSup_(d.A2); d.kelas = kelasOf_(d.sup_key); }
     if (d.group_name !== undefined || d.supervisor !== undefined) {
       d.supervisor = canonSup_(d.supervisor);
       d.group_name = squash_(d.group_name);
       d.gkey = (d.supervisor + ' · ' + d.group_name).replace(/ · $/, '');
+      d.kelas = kelasOf_(d.supervisor);
       if (d.type === 'phase') d.sid = d.gkey.toUpperCase() + '|' + d.phase;   // satu baris setiap penyelia + kumpulan + fasa
     }
     var name = sheetName_(d);
@@ -250,7 +242,7 @@ function rows_(name) {                                 // baris tab sebagai sena
 function doGet(e) {
   var p = (e && e.parameter) || {};
   if (p.action === 'sup') {                              // senarai penyelia untuk autolengkap (awam, nama sahaja)
-    var sl = {ok: true, list: supList_()};
+    var sl = {ok: true, list: supList_(), rows: supRows_()};
     if (p.callback && /^[\w.$]+$/.test(p.callback)) return ContentService.createTextOutput(p.callback + '(' + JSON.stringify(sl) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
     return out(sl);
   }
@@ -272,12 +264,12 @@ function setup() {
     if (!ss.getSheetByName(n)) ss.insertSheet(n);
   });
   var ps = ss.getSheetByName('Penyelia');
-  if (!ps) {
-    ps = ss.insertSheet('Penyelia', 0);
-    ps.getRange(1, 1).setValue('Nama penyelia (taip satu nama rasmi setiap baris mulai A2)').setFontWeight('bold').setBackground('#d4f53c');
-    ps.setColumnWidth(1, 420);
+  if (!ps || ps.getRange(1, 2).getValue() !== 'Kelas') resetPenyelia();   // tab baharu atau format lama: isi 72 penyelia + kelas
+  if (!ss.getSheetByName('Pelajar')) {
+    var pj = ss.insertSheet('Pelajar');
+    pj.getRange(1, 1, 1, 4).setValues([['Kelas', 'Penyelia', 'Nama pelajar', 'Catatan']]).setFontWeight('bold').setBackground('#d4f53c');
+    pj.setFrozenRows(1);
   }
-  if (ps.getLastRow() < 2) ps.getRange(2, 1, DEFAULT_SUP.length, 1).setValues(DEFAULT_SUP.map(function (n) { return [n]; }));   // isi senarai awal; boleh tambah atau buang
   ScriptApp.getProjectTriggers().forEach(function (tr) { if (tr.getHandlerFunction() === 'buildPantau') ScriptApp.deleteTrigger(tr); });
   ScriptApp.newTrigger('buildPantau').timeBased().everyMinutes(1).create();   // Pantau dikemas kini setiap minit
   buildPantau();
@@ -286,10 +278,21 @@ function setup() {
   SpreadsheetApp.getUi().alert('Siap. Seterusnya: Deploy > New deployment > Web app (Execute as: Me, Access: Anyone), salin URL /exec ke config.js.');
 }
 
+function resetPenyelia() {                              // tulis semula tab Penyelia daripada memo (nama + kelas)
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ps = ss.getSheetByName('Penyelia') || ss.insertSheet('Penyelia', 0);
+  ps.clear();
+  ps.getRange(1, 1, 1, 2).setValues([['Nama penyelia', 'Kelas']]).setFontWeight('bold').setBackground('#d4f53c');
+  ps.getRange(2, 1, DEFAULT_SUP_ROWS.length, 2).setValues(DEFAULT_SUP_ROWS);
+  ps.setColumnWidth(1, 380); ps.setColumnWidth(2, 160); ps.setFrozenRows(1);
+}
+
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('DT Studio')
     .addItem('Sediakan semua tab', 'setup')
     .addItem('Kemas kini tab Pantau', 'buildPantau')
+    .addItem('Semak pelajar (siapa belum didaftar)', 'buildSemak')
+    .addItem('Tulis semula senarai penyelia (ikut memo)', 'resetPenyelia')
     .addItem('Bina tab Laporan (cetak satu kumpulan)', 'buildLaporan')
     .addItem('Bina / bina semula tab Ringkasan', 'buildRingkasan')
     .addToUi();
@@ -304,16 +307,16 @@ function buildPantau() {
   function grp(r) {
     var key = norm1_(r.gkey || ((r.supervisor || '') + ' · ' + (r.group_name || '')));
     if (!norm1_(r.group_name)) return null;
-    return G[key] || (G[key] = {key: r.gkey || key, sup: r.supervisor || '', name: r.group_name, project: '', phases: {}, last: ''});
+    return G[key] || (G[key] = {key: r.gkey || key, sup: r.supervisor || '', kelas: r.kelas || '', name: r.group_name, project: '', phases: {}, last: ''});
   }
   rows_('Kumpulan').forEach(function (r) {
     var g = grp(r); if (!g) return;
-    g.project = r.project || g.project;
+    g.project = r.project || g.project; g.kelas = r.kelas || g.kelas;
   });
   PHASES.forEach(function (ph) {
     rows_('Fasa-' + ph).forEach(function (r) {
       var g = grp(r); if (!g) return;
-      g.project = g.project || r.project || '';
+      g.project = g.project || r.project || ''; g.kelas = g.kelas || r.kelas || '';
       var keys = ph === '6-Bentang' ? PITCH : REQ[ph], n = 0;
       keys.forEach(function (k) { if (String(r[k] === undefined ? '' : r[k]).trim() !== '') n++; });
       g.phases[ph] = n;
@@ -323,26 +326,75 @@ function buildPantau() {
   var list = Object.keys(G).map(function (k) { return G[k]; }).sort(function (a, b) {
     return (a.sup + '|' + a.name).localeCompare(b.sup + '|' + b.name);
   });
-  var head = ['Kunci', 'Penyelia', 'Kumpulan', 'Projek', 'F1 Empati /4', 'F2 Definisi /4', 'F3 Idea /2', 'F4 Prototaip /3', 'F5 Uji /5', 'Wajib /18', 'Bentang /5', 'Kemas kini terakhir'];
+  var head = ['Kunci', 'Penyelia', 'Kelas', 'Kumpulan', 'Projek', 'F1 Empati /4', 'F2 Definisi /4', 'F3 Idea /2', 'F4 Prototaip /3', 'F5 Uji /5', 'Wajib /18', 'Bentang /5', 'Kemas kini terakhir'];
   var data = list.map(function (g) {
     var f = PHASES.map(function (ph) { return g.phases[ph] || 0; });
-    return [g.key, g.sup, g.name, g.project, f[0], f[1], f[2], f[3], f[4], f[0] + f[1] + f[2] + f[3] + f[4], f[5], g.last];
+    return [g.key, g.sup, g.kelas, g.name, g.project, f[0], f[1], f[2], f[3], f[4], f[0] + f[1] + f[2] + f[3] + f[4], f[5], g.last];
   });
   var sh = ss.getSheetByName('Pantau') || ss.insertSheet('Pantau', 1);
   sh.clear();
   sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#d4f53c');
   if (data.length) sh.getRange(2, 1, data.length, head.length).setValues(data);
   sh.setFrozenRows(1);
-  var maxes = [4, 4, 2, 3, 5, 18, 5];                             // lajur 5..11
+  var maxes = [4, 4, 2, 3, 5, 18, 5];                             // lajur 6..12
   var rules = [];
   if (data.length) maxes.forEach(function (m, i) {
-    var rg = sh.getRange(2, 5 + i, data.length, 1);
+    var rg = sh.getRange(2, 6 + i, data.length, 1);
     rules.push(SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThanOrEqualTo(m).setBackground('#b7f0c0').setRanges([rg]).build());
     rules.push(SpreadsheetApp.newConditionalFormatRule().whenNumberBetween(1, m - 1).setBackground('#fff2b3').setRanges([rg]).build());
     rules.push(SpreadsheetApp.newConditionalFormatRule().whenNumberEqualTo(0).setBackground('#f6c9c9').setRanges([rg]).build());
   });
   sh.setConditionalFormatRules(rules);
-  sh.setColumnWidth(1, 260); sh.setColumnWidth(2, 200); sh.setColumnWidth(3, 200); sh.setColumnWidth(4, 240); sh.setColumnWidth(12, 150);
+  sh.setColumnWidth(1, 260); sh.setColumnWidth(2, 200); sh.setColumnWidth(3, 80); sh.setColumnWidth(4, 200); sh.setColumnWidth(5, 240); sh.setColumnWidth(13, 150);
+  try { buildSemak(); } catch (x) {}
+}
+
+
+/* ---------------- Semak pelajar: siapa yang namanya belum ada dalam mana-mana kumpulan ---------------- */
+var DROP = /^(BIN|BINTI|BTE|BT|B|A\/L|A\/P|AL|AP|@)$/;
+function ntoks_(s) {
+  return String(s || '').toUpperCase().replace(/[.,'’()\/@]/g, ' ').split(/\s+/).filter(function (w) { return w && !DROP.test(w); });
+}
+function buildSemak() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var pj = ss.getSheetByName('Pelajar');
+  if (!pj || pj.getLastRow() < 2) return;
+  var stu = pj.getRange(2, 1, pj.getLastRow() - 1, 4).getValues().filter(function (r) { return squash_(r[2]); });
+  var mem = [];                                          // ahli yang didaftar: {t: perkataan, g: kumpulan, s: penyelia}
+  rows_('Kumpulan').forEach(function (r) {
+    for (var i = 1; i <= 6; i++) {
+      var tk = ntoks_(r['member' + i]);
+      if (tk.length) mem.push({t: tk, g: r.group_name, s: toks_(r.supervisor).join(' ')});
+    }
+  });
+  function same(a, b) { return a.length === b.length && a.every(function (w) { return b.indexOf(w) >= 0; }); }
+  function sub(a, b) { return a.every(function (w) { return b.indexOf(w) >= 0; }); }
+  var info = stu.map(function (r) { return {t: ntoks_(r[2]), s: toks_(r[1]).join(' ')}; });
+  var data = stu.map(function (r, i) {
+    var st = info[i], hit = null;
+    mem.forEach(function (m) {
+      if (hit) return;
+      if (same(m.t, st.t)) { hit = m; return; }
+      if (m.t.length >= 3 && sub(m.t, st.t)) {            // ditaip tidak penuh: padan jika hanya seorang pelajar penyelia sama sepadan
+        var n = info.filter(function (x) { return x.s === st.s && sub(m.t, x.t); }).length;
+        if (n === 1) hit = m;
+      }
+    });
+    return [r[0], r[1], r[2], hit ? 'Sudah' : 'Belum', hit ? hit.g : '', r[3] || ''];
+  });
+  var sh = ss.getSheetByName('Semak Pelajar') || ss.insertSheet('Semak Pelajar');
+  sh.clear();
+  sh.getRange(1, 1, 1, 6).setValues([['Kelas', 'Penyelia', 'Nama pelajar', 'Status', 'Kumpulan', 'Catatan']]).setFontWeight('bold').setBackground('#d4f53c');
+  if (data.length) sh.getRange(2, 1, data.length, 6).setValues(data);
+  sh.getRange(1, 8, 3, 2).setValues([['Jumlah pelajar', data.length], ['Sudah didaftar', data.filter(function (r) { return r[3] === 'Sudah'; }).length], ['Belum', data.filter(function (r) { return r[3] === 'Belum'; }).length]]).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  if (data.length) {
+    var rg = sh.getRange(2, 4, data.length, 1);
+    sh.setConditionalFormatRules([
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Sudah').setBackground('#b7f0c0').setRanges([rg]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo('Belum').setBackground('#f6c9c9').setRanges([rg]).build()]);
+  }
+  sh.setColumnWidth(1, 70); sh.setColumnWidth(2, 260); sh.setColumnWidth(3, 330); sh.setColumnWidth(4, 80); sh.setColumnWidth(5, 180); sh.setColumnWidth(6, 260); sh.setColumnWidth(8, 120);
 }
 
 /* ---------------- Laporan: lembaran cetak satu kumpulan ---------------- */
@@ -371,6 +423,7 @@ function buildLaporan() {
   add('DT Studio · Laporan Projek Kumpulan');
   add('Pilih penyelia · kumpulan pada sel B3. Cetak: Fail > Cetak > Muat ikut lebar, Potret.');
   add('Penyelia · Kumpulan (pilih)', '');
+  add('Kelas', pick_('Kumpulan', 'kelas'));
   add('Projek', pick_('Kumpulan', 'project'));
   var members = '=TRIM(' + ['member1', 'member2', 'member3', 'member4', 'member5', 'member6'].map(function (h, i) {
     return 'IFERROR(INDEX(' + lk_('Kumpulan', h) + ',MATCH($B$3,' + lk_('Kumpulan', 'gkey') + ',0))&"","")&IF(IFERROR(INDEX(' + lk_('Kumpulan', h) + ',MATCH($B$3,' + lk_('Kumpulan', 'gkey') + ',0))&"","")="","",CHAR(10))';
