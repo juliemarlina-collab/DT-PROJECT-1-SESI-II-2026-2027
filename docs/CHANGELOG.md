@@ -1,3 +1,9 @@
+## V4.9.5
+- Ringkasan: panel "Slaid pembentangan (17 slaid)" — Pratonton/bentang skrin penuh, Cetak PDF slaid 16:9, Muat turun PPTX.
+- Slaid dijana daripada jawapan pelajar (sama susunan 17 slaid dengan PDF laporan). Bingkai bergaris putus untuk foto sebenar.
+- Panduan: penanda W dan Slaid berwarna pada senarai aktiviti.
+- Baharu: js/core/slidedeck.js, js/vendor/pptxgen.bundle.js. Header/footer tidak diubah.
+
 # V4.9.4 · Pemberitahuan pelajar dan padanan cetakan PDF
 
 - Kotak "Apa yang perlu siap untuk pembentangan" pada `panduan.html` (3 langkah dan kiraan slaid siap).
