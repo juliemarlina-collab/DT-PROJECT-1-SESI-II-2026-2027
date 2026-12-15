@@ -26,7 +26,7 @@ f.addEventListener('submit',function(e){
   }
   if(!URL_){btn.disabled=false;btn.style.opacity=1;ok(false);return}
   fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-    .then(function(r){if(!r.ok)throw new Error('http');ok(true)})
+    .then(function(r){if(!r.ok)throw new Error('http');return r.json().catch(function(){return {ok:true}})}).then(function(j){if(j&&j.ok===false)throw new Error('rejected');ok(true)})
     .catch(function(){btn.disabled=false;btn.style.opacity=1;err.textContent=L('Gagal menghantar. Semak sambungan internet dan cuba lagi.','Could not send. Check your internet and try again.')});
 });
 })();

@@ -73,3 +73,4 @@
 - V4.9.8: penyelia + kelas (72 penyelia, memo 02 Dis 2026) pada dropdown; Kod.gs: kolum Kelas, tab Pelajar/Semak Pelajar (persendirian).
 - V4.9.8: tambah Ahli 7 (pilihan) pada Daftar; Kod.gs Semak/Laporan sokong 7 ahli.
 - V4.9.8: slaid 17 (Pasukan) kini memaparkan sehingga 7 ahli (4 lajur apabila lebih 6).
+- V4.9.8: slaid 4, 6, 9, 15 hanya lengkap bila semua medan diisi; pendaftaran semak ok daripada pelayan.

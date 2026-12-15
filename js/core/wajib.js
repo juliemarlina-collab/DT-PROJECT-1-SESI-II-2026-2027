@@ -133,9 +133,11 @@ function lbl(k){return LBL[k]||LX[k]||k}
 function fval(s,f){if(f==='#test'){return [1,2,3].map(function(u){var nm=String(s['t'+u+'_name']||'').trim();return [T('Pengguna ','User ')+u+(nm?' · '+nm:''),[['Suka','Likes','like'],['Harap','Wishes','wish'],['Bagaimana jika','What if','what']].map(function(x){var v=String(s['t'+u+'_'+x[2]]||'').trim();return v?x[0]+': '+v:''}).filter(Boolean)]})}
   if(f&&f.g)return f.g.map(function(k,i){var v=String(s[k]||'').trim();return v?(i+1)+'. '+v:''}).filter(Boolean).join('\n');
   return String(s[f]==null?'':s[f]).trim()}
+/* slaid tanpa medan W: semua medan ini mesti diisi sebelum slaid dikira lengkap */
+var MINF={4:['int1','int2','int3'],6:['p_name','p_role','p_goal','p_pain'],9:['scr1','scr2','scr3'],15:['im_plan','im_risk']};
 function slideStat(sl,s){var req=sl.f.filter(function(f){return typeof f==='string'&&ALL[f]}),filled=req.filter(function(k){return has(s,k)}).length,
   any=sl.f.some(function(f){if(f==='#test')return [1,2,3].some(function(u){return ['like','wish','what'].some(function(k){return has(s,'t'+u+'_'+k)})});return !!fval(s,f)});
-  var ok=req.length?(filled===req.length&&(!sl.ev||evidence(sl.ev,s))):any;
+  var mn=MINF[sl.n],ok=req.length?(filled===req.length&&(!sl.ev||evidence(sl.ev,s))):(mn?mn.every(function(k){return has(s,k)}):any);
   return {ok:ok,req:req.length,filled:filled,any:any}}
 function slidesDone(s){var n=0;var mem=[1,2,3,4,5,6,7].some(function(i){return has(s,'m'+i)});
   if(has(s,'group')&&has(s,'project'))n++;
