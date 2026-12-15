@@ -130,9 +130,9 @@ function build(){var X=I();if(!X)return [];var s=X.S(),ix=en()?1:0,slides=[];
   /* 17 pasukan */
   slide(17,true,0,t('Pasukan','Team'),function(o){
     o.push({t:'x',x:128,y:330,w:1664,h:90,text:t('Soalan?','Questions?'),size:64,bold:true,color:C.lime,font:HF,align:'left'});
-    var m=members.length?members:['—'],cw=(1664-48)/3;
-    m.slice(0,6).forEach(function(x,i){var p=x.split(/\s*[·\-–]\s*/),nm=p[0],rl=p.slice(1).join(' · ');
-      card(o,128+(i%3)*(cw+24),450+Math.floor(i/3)*250,cw,226,rl||t('Ahli','Member'),nm,'plain',true)})},{h2:t('Terima kasih','Thank you')});
+    var m=members.length?members:['—'],nc=m.length>6?4:3,cw=(1664-24*(nc-1))/nc;
+    m.slice(0,8).forEach(function(x,i){var p=x.split(/\s*[·\-–]\s*/),nm=p[0],rl=p.slice(1).join(' · ');
+      card(o,128+(i%nc)*(cw+24),450+Math.floor(i/nc)*250,cw,226,rl||t('Ahli','Member'),nm,'plain',true)})},{h2:t('Terima kasih','Thank you')});
   return slides}
 
 /* ---------- penghasil HTML ---------- */

@@ -72,3 +72,4 @@
 - V4.9.7 web: auto-simpan hasil fasa ke guru (senyap, selepas 8 saat berhenti menaip); autolengkap nama penyelia (js/core/penyelia.js); kunci kumpulan = penyelia + nama kumpulan.
 - V4.9.8: penyelia + kelas (72 penyelia, memo 02 Dis 2026) pada dropdown; Kod.gs: kolum Kelas, tab Pelajar/Semak Pelajar (persendirian).
 - V4.9.8: tambah Ahli 7 (pilihan) pada Daftar; Kod.gs Semak/Laporan sokong 7 ahli.
+- V4.9.8: slaid 17 (Pasukan) kini memaparkan sehingga 7 ahli (4 lajur apabila lebih 6).
