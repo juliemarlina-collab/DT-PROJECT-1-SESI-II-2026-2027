@@ -1,50 +1,230 @@
 /**
- * DT Studio · pengumpul data + ringkasan automatik (Google Apps Script)
- * Tampal dalam Extensions > Apps Script pada Google Sheet baharu, kemudian Deploy sebagai Web app.
- * Tab dicipta automatik:  Kumpulan (pendaftaran),  IceBreaking (benda + idea inovasi),  Pre,  Post,  Ringkasan (purata Pre vs Post).
- * Ringkasan menggunakan formula, jadi ia dikemas kini sendiri setiap kali jawapan masuk.
+ * DT Studio · pangkalan data + pemantauan kumpulan (Google Apps Script)  ·  V2
+ *
+ * CARA PASANG (5 minit)
+ *  1. Buat Google Sheet baharu > Extensions > Apps Script > padam kod lama > tampal fail ini > Save.
+ *  2. Pilih fungsi  setup  > Run (benarkan akses sekali). Semua tab dicipta.
+ *  3. Deploy > New deployment > Web app:  Execute as = Me,  Who has access = Anyone > Deploy.
+ *  4. Salin URL berakhir /exec  >  tampal pada js/core/config.js (SCRIPT_URL) dalam repo > push.
+ *  5. Buka  <URL>/exec?action=ping  dalam pelayar: mesti keluar  {"ok":true,...}.
+ *  Selepas ubah kod: Deploy > Manage deployments > pensil > Version: New version > Deploy (URL kekal sama).
+ *
+ * TAB YANG DICIPTA
+ *  Kumpulan (pendaftaran), IceBreaking, Pre, Post,
+ *  Fasa-1-Empati ... Fasa-5-Uji, Fasa-6-Bentang (satu baris setiap kumpulan, dikemas kini bila hantar semula),
+ *  Penyelia (senarai nama rasmi), Pantau (kemajuan setiap kumpulan: 18 medan wajib), Laporan (pilih kumpulan > cetak), Ringkasan (purata Pre vs Post, formula).
+ *
+ * KESELAMATAN
+ *  - Sesiapa yang ada URL /exec boleh HANTAR data. Baca (live.html) boleh dikunci:  Project Settings > Script properties >
+ *    tambah  VIEW_KEY = satu-kata-laluan-anda , kemudian buka live.html?api=<URL>/exec?key=satu-kata-laluan-anda
+ *  - Nilai bermula = + - @ diberi ' di hadapan (elak formula berniat jahat); gambar base64 tidak disimpan.
  */
-var KEY = {C1:'B', C2:'C', C3:'D', C4:'A', C5:'C'};   // kunci jawapan Seksyen C
-var NUMERIC = /^(B[1-6]|D1|E[1-6])$/;                   // medan skala 1-5
+var KEY = {C1:'B', C2:'C', C3:'D', C4:'A', C5:'C'};      // kunci jawapan Seksyen C
+var NUMERIC = /^(B[1-6]|D1|E[1-6])$/;                      // medan skala 1-5
+var TZ = 'Asia/Kuala_Lumpur';
+var MAX_KEYS = 250, MAX_LEN = 4000, MAX_GET_ROWS = 2000;
+var PHASES = ['1-Empati', '2-Definisi', '3-Idea', '4-Prototaip', '5-Uji', '6-Bentang'];
+// 18 medan wajib (sama dengan REQ dalam js/core/wajib.js)
+var REQ = {'1-Empati': ['user', 'context', 'quotes', 'insight'],
+           '2-Definisi': ['ps_user', 'ps_need', 'ps_why', 'hmw_pick'],
+           '3-Idea': ['chosen', 'chosen_why'],
+           '4-Prototaip': ['assume', 'proto_type', 'proto_materials'],
+           '5-Uji': ['learn', 'change', 'pi_prob', 'pi_sol', 'pi_imp']};
+var PITCH = ['pitch_quote', 'pitch_need', 'pitch_idea', 'pitch_demo', 'pitch_learn'];
+
+/* ---------------- penyelia = penanda utama kumpulan ---------------- */
+var TITLES = /^(EN|ENCIK|PUAN|PN|CIK|DR|TS|IR|PROF|PROFESOR|PM|MADAM|MDM|HJ|HJH|HAJI|HAJAH|DATO|DATUK|DATIN|SR|GS|BIN|BINTI|B|BT|BTE|AP|ASSOC|MR|MRS|MS)$/;
+function toks_(s) {
+  return String(s || '').toUpperCase().replace(/[.,'’()\/]/g, ' ').split(/\s+/).filter(function (w) { return w && !TITLES.test(w); });
+}
+function squash_(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+var DEFAULT_SUP = [
+  "Muhamad Zahari bin Taslim",
+  "Hasyimah binti Ahmad",
+  "Nur Farahdiba binti Zulkefle",
+  "Safira binti Din",
+  "Nur Syamimi binti Rusli",
+  "Ts. Ong Seng Keong",
+  "Razimah binti Abdul Rahim",
+  "Rozanita binti Baharudin",
+  "Nur Suhana binti Suhadi",
+  "Mohd Jahidi bin Rosdi",
+  "Rahayu binti Jonit",
+  "Ts. Mohd Norhazree bin Easa",
+  "Rozaini binti Rahi",
+  "Mohd Zaini bin Kemon",
+  "Ts. Siti Zalina binti Mokhtar",
+  "Norlie Yuzzana binti Ibrahim",
+  "Noraziah binti Abu Bakar",
+  "Fadzlida binti Shamsudin",
+  "Amiza binti Yaman",
+  "Mohd Noralimi bin Mohd Ali",
+  "Ts. Noremy binti Che Azemi",
+  "Mimi Suhana binti Abd Aziz",
+  "Azrinawati binti Samaon",
+  "Masnora bte Hj. Sepikun",
+  "Suhaida binti Abdul Halim",
+  "Mohd Azirudin bin Sahhudin",
+  "Fadilah binti Mat Assain @ Hashim",
+  "Karthega a/p Shanmugam",
+  "Ts. Mohd Zaiham bin Hamzah",
+  "Mohamad Zamri bin Muhamad",
+  "Nurul Huda binti Jamil",
+  "Azlina binti Khairi",
+  "Hasnida binti Saari",
+  "Shazila Idayu binti Manja",
+  "Jumaliah binti Jahuri",
+  "Nor Juhaliza binti Md. Nordin",
+  "Mohd Nizam bin Samad",
+  "Thiruchelve a/p Ramasamy",
+  "Nursheda binti Zainudin",
+  "Yuzrina binti Md Yunus",
+  "Nurfarhanah binti Omar",
+  "Nur Afiqah binti Mohammad",
+  "Elyani binti Abu Bakar",
+  "Noor Asilah binti Yaacob",
+  "Dr. Nur Aqilah binti Mohamad Amin",
+  "Azrul Muhairi bin Mohd Badri",
+  "Ts. Dr. Norhanani binti Abd Rahman",
+  "Nur Hidayah binti Moktar",
+  "Mohd Izhar bin Ahmad",
+  "Anisah binti Mohd Noor",
+  "Zuraidi bin Md Tahir",
+  "Ts. Zulkurnain bin Hassan",
+  "Dr. Rosmilawati binti Ab Rahman",
+  "Norita binti Alwi",
+  "Kamaliah Hanim binti Samhudi Kamil",
+  "Aman Zaki bin Mamat",
+  "Amilia @ Emil binti Hasan",
+  "Nurizan binti Tahir",
+  "Suziyana binti Yaacob",
+  "Mohd Farizul Irni bin Ismail",
+  "Noor Faznyzahuda binti Fuad",
+  "Aidil Azhiim bin Shamsuddin",
+  "Huzaimah binti Hashim",
+  "Aida Normardiana binti Ayob",
+  "Nur Ilyani binti Zahare",
+  "Nor Salasiah binti Mat Rashid",
+  "Rohaila binti Mohd Radi",
+  "Abdul Razak bin Ismail",
+  "Mazita bte Ayub",
+  "Rus Nani binti Habibi",
+  "Ts. Zamri bin Zakaria",
+  "Noor Hashima binti Harun",
+  "Azlilawati binti Ishak",
+  "Khairunnisa binti Salleh",
+  "Nurulazila binti Abu Talip @ Yusof",
+  "Noraminahanim binti Abd Maulud",
+  "Farah Zurin Binti Salleh",
+  "Norulazmawati binti Ismail",
+  "Tuan Syarifah Atifah binti Tuan Mat Zin",
+  "Mohd Khairul Nizam bin Abdul Talib",
+  "Ahmad Fariz bin Fauzi",
+  "Ts. Manimekalai a/p Balasubramaniam",
+  "Azilah binti Asri",
+  "Nurul Nisa binti Mohd Nasir",
+  "Jasman Bin Esmon",
+  "Dr. Maifuza Bt Mohd Amin",
+  "Izwan Kamal bin Abdul Wahab",
+  "Ts. Mohd Johari @ Esa bin Ibrahim",
+  "Mohamad Izwan bin Ayob",
+  "Mohd Shah Rizan Nizam bin Abd Manap"
+];
+function supList_() {                                    // senarai nama penyelia rasmi (tab Penyelia, lajur A; jika kosong guna DEFAULT_SUP)
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Penyelia');
+  if (!sh || sh.getLastRow() < 2) return DEFAULT_SUP.slice();
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 1).getValues().map(function (r) { return squash_(r[0]); }).filter(String);
+}
+function canonSup_(name) {                               // padankan nama taip pelajar kepada nama rasmi
+  var raw = squash_(name); if (!raw) return '';
+  var t = toks_(raw), list = supList_();
+  if (!t.length || !list.length) return raw.toUpperCase();
+  var key = t.join(' '), hit = [];
+  list.forEach(function (m) { if (toks_(m).join(' ') === key) hit.push(m); });
+  if (!hit.length) list.forEach(function (m) {            // semua perkataan terkandung (cth "Aminah" dalam "Aminah Ali")
+    var mt = toks_(m);
+    var sub = t.every(function (w) { return mt.indexOf(w) >= 0; }) || mt.every(function (w) { return t.indexOf(w) >= 0; });
+    if (sub) hit.push(m);
+  });
+  return hit.length === 1 ? hit[0].toUpperCase() : raw.toUpperCase();
+}
+
+/* ---------------- terima data ---------------- */
+function sheetName_(d) {
+  if (d.type === 'post') return 'Post';
+  if (d.type === 'group') return 'Kumpulan';
+  if (d.type === 'ice') return 'IceBreaking';
+  if (d.type === 'phase') return 'Fasa-' + String(d.phase || 'x').replace(/[^\w-]/g, '').slice(0, 20);
+  return 'Pre';
+}
+
+function clean_(d) {                                   // buang kunci pelik, panjang berlebihan, formula, gambar base64
+  var o = {}, n = 0;
+  Object.keys(d).forEach(function (k) {
+    if (n >= MAX_KEYS || !/^[A-Za-z0-9_\-]{1,40}$/.test(k)) return;
+    var v = d[k];
+    if (v === null || typeof v === 'object') return;
+    if (typeof v === 'string') {
+      if (/^data:/i.test(v)) v = '[gambar tidak disimpan]';
+      if (v.length > MAX_LEN) v = v.slice(0, MAX_LEN) + '…';
+      if (/^[=+\-@]/.test(v) && isNaN(v)) v = "'" + v;
+    }
+    o[k] = v; n++;
+  });
+  return o;
+}
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
     lock.waitLock(25000);
-    var d = JSON.parse(e.postData.contents);
-    var name = d.type === 'post' ? 'Post' : (d.type === 'group' ? 'Kumpulan' : (d.type === 'ice' ? 'IceBreaking' : (d.type === 'phase' ? 'Fasa-' + String(d.phase || 'x').replace(/[^\w-]/g, '').slice(0, 20) : 'Pre')));
+    var d = clean_(JSON.parse(e.postData.contents));
+    if (!d.sid) return out({ok: false, error: 'sid kosong'});
+    d.sid = String(d.sid);
+    if (d.type === 'pre' || d.type === 'post') d.sup_key = canonSup_(d.A2);
+    if (d.group_name !== undefined || d.supervisor !== undefined) {
+      d.supervisor = canonSup_(d.supervisor);
+      d.group_name = squash_(d.group_name);
+      d.gkey = (d.supervisor + ' · ' + d.group_name).replace(/ · $/, '');
+      if (d.type === 'phase') d.sid = d.gkey.toUpperCase() + '|' + d.phase;   // satu baris setiap penyelia + kumpulan + fasa
+    }
+    var name = sheetName_(d);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(name) || ss.insertSheet(name);
 
     Object.keys(d).forEach(function (k) { if (NUMERIC.test(k) && d[k] !== '' && !isNaN(d[k])) d[k] = Number(d[k]); });
     if (d.type === 'pre' || d.type === 'post') {
       var score = 0;
-      for (var k in KEY) if (d[k] === KEY[k]) score++;
+      for (var k in KEY) if (String(d[k]).toUpperCase() === KEY[k]) score++;
       d.C_score = score;
     }
-    d.server_ts = new Date();
+    d.server_ts = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HH:mm:ss');
 
     var lastCol = sh.getLastColumn();
     var headers = lastCol ? sh.getRange(1, 1, 1, lastCol).getValues()[0] : [];
     Object.keys(d).forEach(function (key) { if (headers.indexOf(key) < 0) headers.push(key); });
     sh.getRange(1, 1, 1, headers.length).setValues([headers]).setFontWeight('bold');
+    if (sh.getFrozenRows() < 1) sh.setFrozenRows(1);
     var rowVals = headers.map(function (h) { return d[h] === undefined ? '' : d[h]; });
 
     var sidCol = headers.indexOf('sid') + 1, found = null;
     if (sidCol > 0 && sh.getLastRow() > 1) {
-      found = sh.getRange(2, sidCol, sh.getLastRow() - 1, 1).createTextFinder(String(d.sid)).matchEntireCell(true).findNext();
+      found = sh.getRange(2, sidCol, sh.getLastRow() - 1, 1).createTextFinder(d.sid).matchEntireCell(true).findNext();
     }
+    var res;
     if (found) {
-      if (d.type === 'group' || d.type === 'ice' || d.type === 'phase') {   // pendaftaran / idea / hasil fasa dihantar semula: kemas kini baris yang sama
+      if (d.type === 'group' || d.type === 'ice' || d.type === 'phase') {   // hantar semula: kemas kini baris yang sama
         sh.getRange(found.getRow(), 1, 1, headers.length).setValues([rowVals]);
-        return out({ok: true, updated: true});
+        res = {ok: true, updated: true};
+      } else {
+        return out({ok: true, duplicate: true});                            // pre/post: elak data berganda
       }
-      return out({ok: true, duplicate: true});   // pre/post: elak data berganda
+    } else {
+      sh.appendRow(rowVals);
+      res = {ok: true, score: d.C_score};
     }
-    sh.appendRow(rowVals);
-
-    try { if (!ss.getSheetByName('Ringkasan')) buildRingkasan(); } catch (x) {}   // bina sekali sahaja
-    return out({ok: true, score: d.C_score});
+    try { if (!ss.getSheetByName('Ringkasan')) buildRingkasan(); } catch (x) {}
+    return out(res);
   } catch (err) {
     return out({ok: false, error: String(err)});
   } finally {
@@ -52,11 +232,171 @@ function doPost(e) {
   }
 }
 
-function doGet() { return ContentService.createTextOutput('DT Studio endpoint OK'); }
+/* ---------------- baca data (live.html, JSONP) ---------------- */
+function rows_(name) {                                 // baris tab sebagai senarai objek (maks MAX_GET_ROWS terkini)
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  if (!sh || sh.getLastRow() < 2) return [];
+  var lc = sh.getLastColumn(), lr = sh.getLastRow();
+  var start = Math.max(2, lr - MAX_GET_ROWS + 1);
+  var head = sh.getRange(1, 1, 1, lc).getValues()[0];
+  var vals = sh.getRange(start, 1, lr - start + 1, lc).getValues();
+  return vals.map(function (r) {
+    var o = {};
+    head.forEach(function (h, i) { if (h !== '') o[h] = (r[i] instanceof Date) ? Utilities.formatDate(r[i], TZ, 'yyyy-MM-dd HH:mm:ss') : r[i]; });
+    return o;
+  });
+}
+
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  if (p.action === 'sup') {                              // senarai penyelia untuk autolengkap (awam, nama sahaja)
+    var sl = {ok: true, list: supList_()};
+    if (p.callback && /^[\w.$]+$/.test(p.callback)) return ContentService.createTextOutput(p.callback + '(' + JSON.stringify(sl) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+    return out(sl);
+  }
+  var vk = PropertiesService.getScriptProperties().getProperty('VIEW_KEY');
+  if (p.action === 'ping' || (!p.callback && !p.action)) return out({ok: true, app: 'DT Studio', version: 2});
+  if (vk && p.key !== vk) return out({ok: false, error: 'kunci salah'});
+  var data = {pre: rows_('Pre'), post: rows_('Post'), group: rows_('Kumpulan'), ice: rows_('IceBreaking'), pantau: rows_('Pantau')};
+  if (p.callback && /^[\w.$]+$/.test(p.callback)) {
+    return ContentService.createTextOutput(p.callback + '(' + JSON.stringify(data) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return out(data);
+}
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
+/* ---------------- sediakan + menu ---------------- */
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  ['Kumpulan', 'IceBreaking', 'Pre', 'Post'].concat(PHASES.map(function (p) { return 'Fasa-' + p; })).forEach(function (n) {
+    if (!ss.getSheetByName(n)) ss.insertSheet(n);
+  });
+  var ps = ss.getSheetByName('Penyelia');
+  if (!ps) {
+    ps = ss.insertSheet('Penyelia', 0);
+    ps.getRange(1, 1).setValue('Nama penyelia (taip satu nama rasmi setiap baris mulai A2)').setFontWeight('bold').setBackground('#d4f53c');
+    ps.setColumnWidth(1, 420);
+  }
+  if (ps.getLastRow() < 2) ps.getRange(2, 1, DEFAULT_SUP.length, 1).setValues(DEFAULT_SUP.map(function (n) { return [n]; }));   // isi senarai awal; boleh tambah atau buang
+  ScriptApp.getProjectTriggers().forEach(function (tr) { if (tr.getHandlerFunction() === 'buildPantau') ScriptApp.deleteTrigger(tr); });
+  ScriptApp.newTrigger('buildPantau').timeBased().everyMinutes(1).create();   // Pantau dikemas kini setiap minit
+  buildPantau();
+  buildLaporan();
+  buildRingkasan();
+  SpreadsheetApp.getUi().alert('Siap. Seterusnya: Deploy > New deployment > Web app (Execute as: Me, Access: Anyone), salin URL /exec ke config.js.');
+}
+
 function onOpen() {
-  SpreadsheetApp.getUi().createMenu('DT Studio').addItem('Bina / bina semula tab Ringkasan', 'buildRingkasan').addToUi();
+  SpreadsheetApp.getUi().createMenu('DT Studio')
+    .addItem('Sediakan semua tab', 'setup')
+    .addItem('Kemas kini tab Pantau', 'buildPantau')
+    .addItem('Bina tab Laporan (cetak satu kumpulan)', 'buildLaporan')
+    .addItem('Bina / bina semula tab Ringkasan', 'buildRingkasan')
+    .addToUi();
+}
+
+/* ---------------- Pantau: kemajuan setiap kumpulan ---------------- */
+function norm1_(s) { return String(s || '').trim().replace(/\s+/g, ' ').toUpperCase(); }
+
+function buildPantau() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var G = {};                                                    // kunci = penyelia + kumpulan (huruf besar)
+  function grp(r) {
+    var key = norm1_(r.gkey || ((r.supervisor || '') + ' · ' + (r.group_name || '')));
+    if (!norm1_(r.group_name)) return null;
+    return G[key] || (G[key] = {key: r.gkey || key, sup: r.supervisor || '', name: r.group_name, project: '', phases: {}, last: ''});
+  }
+  rows_('Kumpulan').forEach(function (r) {
+    var g = grp(r); if (!g) return;
+    g.project = r.project || g.project;
+  });
+  PHASES.forEach(function (ph) {
+    rows_('Fasa-' + ph).forEach(function (r) {
+      var g = grp(r); if (!g) return;
+      g.project = g.project || r.project || '';
+      var keys = ph === '6-Bentang' ? PITCH : REQ[ph], n = 0;
+      keys.forEach(function (k) { if (String(r[k] === undefined ? '' : r[k]).trim() !== '') n++; });
+      g.phases[ph] = n;
+      if (String(r.server_ts || '') > g.last) g.last = String(r.server_ts);
+    });
+  });
+  var list = Object.keys(G).map(function (k) { return G[k]; }).sort(function (a, b) {
+    return (a.sup + '|' + a.name).localeCompare(b.sup + '|' + b.name);
+  });
+  var head = ['Kunci', 'Penyelia', 'Kumpulan', 'Projek', 'F1 Empati /4', 'F2 Definisi /4', 'F3 Idea /2', 'F4 Prototaip /3', 'F5 Uji /5', 'Wajib /18', 'Bentang /5', 'Kemas kini terakhir'];
+  var data = list.map(function (g) {
+    var f = PHASES.map(function (ph) { return g.phases[ph] || 0; });
+    return [g.key, g.sup, g.name, g.project, f[0], f[1], f[2], f[3], f[4], f[0] + f[1] + f[2] + f[3] + f[4], f[5], g.last];
+  });
+  var sh = ss.getSheetByName('Pantau') || ss.insertSheet('Pantau', 1);
+  sh.clear();
+  sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#d4f53c');
+  if (data.length) sh.getRange(2, 1, data.length, head.length).setValues(data);
+  sh.setFrozenRows(1);
+  var maxes = [4, 4, 2, 3, 5, 18, 5];                             // lajur 5..11
+  var rules = [];
+  if (data.length) maxes.forEach(function (m, i) {
+    var rg = sh.getRange(2, 5 + i, data.length, 1);
+    rules.push(SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThanOrEqualTo(m).setBackground('#b7f0c0').setRanges([rg]).build());
+    rules.push(SpreadsheetApp.newConditionalFormatRule().whenNumberBetween(1, m - 1).setBackground('#fff2b3').setRanges([rg]).build());
+    rules.push(SpreadsheetApp.newConditionalFormatRule().whenNumberEqualTo(0).setBackground('#f6c9c9').setRanges([rg]).build());
+  });
+  sh.setConditionalFormatRules(rules);
+  sh.setColumnWidth(1, 260); sh.setColumnWidth(2, 200); sh.setColumnWidth(3, 200); sh.setColumnWidth(4, 240); sh.setColumnWidth(12, 150);
+}
+
+/* ---------------- Laporan: lembaran cetak satu kumpulan ---------------- */
+function lk_(sheet, header) {                          // satu lajur mengikut nama pengepala (baris 2-1000)
+  return "INDEX('" + sheet + "'!$A$2:$ZZ$1000,0,MATCH(\"" + header + "\",'" + sheet + "'!$1:$1,0))";
+}
+function pick_(sheet, header) {                        // nilai bagi kumpulan yang dipilih (B3)
+  return '=IFERROR(INDEX(' + lk_(sheet, header) + ',MATCH($B$3,' + lk_(sheet, 'gkey') + ',0))&"","")';
+}
+
+function buildLaporan() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  ['Kumpulan', 'Pantau'].concat(PHASES.map(function (p) { return 'Fasa-' + p; })).forEach(function (n) { if (!ss.getSheetByName(n)) ss.insertSheet(n); });
+  var sh = ss.getSheetByName('Laporan');
+  var keep = sh ? sh.getRange('B3').getValue() : '';
+  if (sh) { sh.clear(); } else { sh = ss.insertSheet('Laporan', 0); }
+  var L = {user: 'Pengguna (siapa)', context: 'Konteks', quotes: 'Petikan sebenar pengguna', insight: 'Insight',
+           ps_user: 'Pengguna', ps_need: 'Keperluan', ps_why: 'Kerana (insight)', hmw_pick: 'HMW dipilih',
+           chosen: 'Idea terpilih', chosen_why: 'Sebab dipilih',
+           assume: 'Andaian paling berisiko', proto_type: 'Jenis prototaip', proto_materials: 'Bahan',
+           learn: 'Kami belajar', change: 'Satu pembaikan utama', pi_prob: 'Pitch: masalah', pi_sol: 'Pitch: penyelesaian', pi_imp: 'Pitch: impak',
+           pitch_quote: '1. Petikan sebenar pengguna', pitch_need: '2. Keperluan: pengguna dan kenapa', pitch_idea: '3. Idea dan nama inovasi',
+           pitch_demo: '4. Demo 30 saat', pitch_learn: '5. Apa dipelajari daripada ujian'};
+  var rows = [], head = [];
+  function add(a, b) { rows.push([a || '', b || '']); return rows.length; }
+  add('DT Studio · Laporan Projek Kumpulan');
+  add('Pilih penyelia · kumpulan pada sel B3. Cetak: Fail > Cetak > Muat ikut lebar, Potret.');
+  add('Penyelia · Kumpulan (pilih)', '');
+  add('Projek', pick_('Kumpulan', 'project'));
+  var members = '=TRIM(' + ['member1', 'member2', 'member3', 'member4', 'member5', 'member6'].map(function (h, i) {
+    return 'IFERROR(INDEX(' + lk_('Kumpulan', h) + ',MATCH($B$3,' + lk_('Kumpulan', 'gkey') + ',0))&"","")&IF(IFERROR(INDEX(' + lk_('Kumpulan', h) + ',MATCH($B$3,' + lk_('Kumpulan', 'gkey') + ',0))&"","")="","",CHAR(10))';
+  }).join('&') + ')';
+  add('Ahli', members);
+  add();
+  var n = 0;
+  PHASES.slice(0, 5).forEach(function (ph, i) {
+    head.push(add('Fasa ' + ph.replace('-', ' ')));
+    REQ[ph].forEach(function (k) { n++; add('W' + n + ' ' + L[k], pick_('Fasa-' + ph, k)); });
+    add();
+  });
+  head.push(add('Fasa 6 Bentang (slaid pembentangan)'));
+  PITCH.forEach(function (k) { add(L[k], pick_('Fasa-6-Bentang', k)); });
+  sh.getRange(1, 1, rows.length, 2).setFormulas(rows);
+  sh.getRange('B3').setValue(keep || '');
+  var rule = SpreadsheetApp.newDataValidation().requireValueInRange(ss.getSheetByName('Pantau').getRange('A2:A300'), true).setAllowInvalid(true).build();
+  sh.getRange('B3').setDataValidation(rule).setBackground('#fff2b3').setFontWeight('bold');
+  sh.getRange('A1').setFontSize(16).setFontWeight('bold');
+  sh.getRange('A2').setFontColor('#5b5b66');
+  head.forEach(function (r) { sh.getRange(r, 1, 1, 2).setFontWeight('bold').setBackground('#d4f53c'); });
+  sh.getRange(1, 1, rows.length, 2).setVerticalAlignment('top');
+  sh.getRange(1, 2, rows.length, 1).setWrap(true);
+  sh.getRange(1, 1, rows.length, 1).setWrap(true);
+  sh.setColumnWidth(1, 230); sh.setColumnWidth(2, 520);
+  try { sh.setHiddenGridlines(true); } catch (x) {}
 }
 
 /* ---------------- Ringkasan ---------------- */
@@ -117,7 +457,7 @@ function buildRingkasan() {
   var rHd = add('Penyelia', 'n Pre', 'Purata Pre', 'n Post');
   rows[rHd - 1].push('Purata Post', 'Perubahan');
   var first = rows.length + 1, N = 40;
-  var preA = norm_('Pre', 'A2'), postA = norm_('Post', 'A2');
+  var preA = norm_('Pre', 'sup_key'), postA = norm_('Post', 'sup_key');
   for (var i = 0; i < N; i++) {
     var r = first + i, A = '$A' + r;
     var nPre = '=IF(' + A + '="","",SUMPRODUCT(--(' + preA + '=' + A + ')))';

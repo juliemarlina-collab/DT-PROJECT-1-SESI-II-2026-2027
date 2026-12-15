@@ -29,9 +29,29 @@ box.innerHTML='<div id="hsMsg" style="display:none;background:#0a0a0d;color:#fff
 document.addEventListener('DOMContentLoaded',function(){
   (document.querySelector('main')||document.body).appendChild(box);
   var b=document.getElementById('hsBtn'),m=document.getElementById('hsMsg');
-  function lab(){b.textContent=L('Hantar hasil fasa ke guru','Send stage results to lecturer')}
+  function lab(){b.textContent=L('Hantar hasil fasa ke pensyarah','Send stage results to lecturer')}
   lab();new MutationObserver(lab).observe(document.body,{attributes:true,attributeFilter:['data-lang']});
   function say(t,ok){m.style.display='block';m.style.background=ok?'#0a0a0d':'#b3261e';m.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){m.style.display='none'},6000)}
+  /* Auto-simpan ke pensyarah: senyap, selepas berhenti menaip, dan bila meninggalkan halaman. Butang di atas kekal untuk hantar manual. */
+  var au=document.createElement('div');au.id='hsAuto';au.style.cssText='font-size:.82rem;font-weight:600;color:#6b6b75;text-align:center';box.appendChild(au);
+  var AK='dtstudio.as.'+phase,last='',tm=0,busy=false;try{last=localStorage.getItem(AK)||''}catch(e){}
+  function snap(d){var c={};Object.keys(d).forEach(function(k){if(k!=='client_ts')c[k]=d[k]});return JSON.stringify(c)}
+  function auMsg(){var d=payload(),ok=(d.group_name||d.group_code)&&d.supervisor;au.textContent=ok?L('Auto-simpan aktif · jawapan dihantar sendiri ke pensyarah','Auto-save on · answers are sent to your lecturer automatically'):L('Auto-simpan belum aktif: daftar kumpulan dan nama penyelia dahulu','Auto-save is off: register your group and supervisor first')}
+  function auto(keep){
+    var d=payload(),n=Object.keys(d).length-9;
+    if(!(d.group_name||d.group_code)||!d.supervisor||n<=0||!URL_()||busy){auMsg();return}
+    var sn=snap(d);if(sn===last)return;
+    busy=true;var body=JSON.stringify(d);
+    fetch(URL_(),{method:'POST',keepalive:!!keep&&body.length<60000,headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
+      .then(function(r){if(!r.ok)throw 0;return r.json()})
+      .then(function(j){busy=false;if(j&&j.ok){last=sn;try{localStorage.setItem(AK,sn)}catch(e){}var t=new Date();au.textContent=L('✓ Disimpan ke pensyarah ','✓ Saved to lecturer ')+('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)}})
+      .catch(function(){busy=false;au.textContent=L('Auto-simpan gagal buat masa ini. Akan cuba lagi.','Auto-save failed for now. Will retry.')});
+  }
+  auMsg();
+  ['input','change'].forEach(function(ev){document.addEventListener(ev,function(){clearTimeout(tm);tm=setTimeout(auto,8000)},true)});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')auto(true)});
+  window.addEventListener('pagehide',function(){auto(true)});
+  setInterval(auto,45000);
   b.addEventListener('click',function(){
     var d=payload(),n=Object.keys(d).length-9;
     if(!d.group_name&&!d.group_code){say(L('Daftar kumpulan dahulu (butang Daftar kumpulan di atas) supaya hasil anda boleh dikenal pasti.','Register your group first (Register group button at the top) so your results can be identified.'),false);return}
@@ -40,7 +60,7 @@ document.addEventListener('DOMContentLoaded',function(){
     b.disabled=true;b.style.opacity=.6;
     fetch(URL_(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
       .then(function(r){if(!r.ok)throw 0;return r.json()})
-      .then(function(j){b.disabled=false;b.style.opacity=1;if(j&&j.ok===false)throw 0;say(L('✓ Hasil dihantar ('+n+' jawapan). Boleh hantar semula bila ada kemas kini.','✓ Results sent ('+n+' answers). You can resend after updating.'),true)})
+      .then(function(j){b.disabled=false;b.style.opacity=1;if(j&&j.ok===false)throw 0;last=snap(d);try{localStorage.setItem(AK,last)}catch(e){}say(L('✓ Hasil dihantar ('+n+' jawapan). Boleh hantar semula bila ada kemas kini.','✓ Results sent ('+n+' answers). You can resend after updating.'),true)})
       .catch(function(){b.disabled=false;b.style.opacity=1;say(L('Gagal menghantar. Semak internet dan cuba lagi. Jawapan anda masih ada.','Could not send. Check your internet and try again. Your answers are still here.'),false)});
   });
 });

@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var html=s.prompts().replace(/id="(p[a-z0-9]+)"/g,'id="hb_$1"').replace(/data-copy="(p[a-z0-9]+)"/g,'data-copy="hb_$1"');
     return '<div class="pan"><h2>'+T('Prompt bantuan untuk fasa ini','Helper prompts for this stage')+'</h2><p class="hint">'+T('Aktiviti ini tiada prompt khusus. Ini prompt umum fasa ini. <b>Boleh dilangkau</b> jika tidak perlu. Ganti bahagian kuning dalam [ ]; bahagian hijau diambil daripada jawapan anda.','This activity has no specific prompt. These are general prompts for the stage. <b>You can skip them.</b> Replace the yellow [ ] parts; green parts come from your answers.')+'</p>'+html+'</div>'}
   function send(){
-    return '<div class="pan"><h2>'+T('Hantar kepada guru','Send to your lecturer')+'</h2><p>'+T('Apabila templat siap, hantar hasil fasa ini. Boleh hantar semula bila ada kemas kini; baris kumpulan anda dikemas kini, tiada rekod berganda.','When your template is ready, send this stage\'s results. You can resend after updating; your team\'s row is updated, never duplicated.')+'</p><div class="hub-go"><button class="btn" type="button" data-hub-send>'+T('Hantar hasil fasa ke guru','Send stage results')+'</button><a class="btn out" href="portfolio.html">'+T('Lihat portfolio kumpulan','View team portfolio')+'</a></div></div>'}
+    return '<div class="pan"><h2>'+T('Hantar kepada pensyarah','Send to your lecturer')+'</h2><p>'+T('Apabila templat siap, hantar hasil fasa ini. Boleh hantar semula bila ada kemas kini; baris kumpulan anda dikemas kini, tiada rekod berganda.','When your template is ready, send this stage\'s results. You can resend after updating; your team\'s row is updated, never duplicated.')+'</p><div class="hub-go"><button class="btn" type="button" data-hub-send>'+T('Hantar hasil fasa ke pensyarah','Send stage results')+'</button><a class="btn out" href="portfolio.html">'+T('Lihat portfolio kumpulan','View team portfolio')+'</a></div></div>'}
   var CARRY={
     def:[['emp','user',T('Pengguna (Fasa 1)','User (Stage 1)'),[['ps_user',T('masuk ke Pernyataan','use in Need statement')]]],['emp','em_pain',T('Kesukaran (Fasa 1)','Pains (Stage 1)'),[['ps_why',T('masuk ke "kerana"','use in "because"')],['p_pain',T('masuk ke Persona','use in Persona')]]],['emp','quotes',T('Petikan (Fasa 1)','Quotes (Stage 1)'),[]]],
     ide:[['def','hmw_pick',T('HMW dipilih (Fasa 2)','Chosen HMW (Stage 2)'),[]],['def','ps_need',T('Keperluan (Fasa 2)','Need (Stage 2)'),[]]],
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded',function(){
     var k=inRev?'rev':st.m+''+st.s;
     if(!inRev&&review&&!review.hidden)toIdx(lastAct);
     $$('.hub-main button',hub).forEach(function(x,i){x.setAttribute('aria-pressed',!inRev&&i===st.m)});
-    $('#hubHint').innerHTML=inRev?T('Semak semua aktiviti, kemudian hantar kepada guru','Check all activities, then send to your lecturer'):MAIN[st.m].h;
+    $('#hubHint').innerHTML=inRev?T('Semak semua aktiviti, kemudian hantar kepada pensyarah','Check all activities, then send to your lecturer'):MAIN[st.m].h;
     hs.innerHTML='';MAIN[st.m].subs.forEach(function(t,i){var x=document.createElement('button');x.type='button';x.innerHTML=t;x.setAttribute('aria-pressed',!inRev&&i===st.s);x.addEventListener('click',function(){st.s=i;leave=true;apply(true)});hs.appendChild(x)});
     $$('.case-am').forEach(function(x){x.classList.toggle('hub-hide',k!=='02')});
     setPanel('',null);b.classList.add('hub-np');

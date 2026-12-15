@@ -1,3 +1,9 @@
+## V4.9.6
+- Panduan (direktori): bahagian baharu "Prompt AI untuk disalin" di bahagian atas, memaparkan semua prompt salin-tampal bagi Fasa 1-5, pitch dan refleksi, termasuk aktiviti pemanas. Butang Salin berfungsi pada semua peranti; bahagian hijau diisi daripada jawapan tersimpan pelajar.
+- Mod "Panduan 7 langkah" tidak diubah.
+- Fasa 4: 4 prompt AI baharu di halaman Fasa 4 (andaian + jenis prototaip W11/W12, aliran 3 langkah, bahan W13, semakan keselamatan). Setiap prompt meminta format jawapan yang sepadan dengan medan dan mengambil data kumpulan secara automatik. Prompt yang sama dalam Panduan.
+- Pembersihan: dipadam salinan CSS di root, fail "1" kosong, CSS/JS versi lama yang tidak dimuat, 5 halaman lama (define, empathy, ideate, prototype, test), dan fail pendua. Diuji: 0 beza permintaan 404 / ralat JS pada 15 halaman yang kekal.
+
 ## V4.9.5
 - Ringkasan: panel "Slaid pembentangan (17 slaid)" — Pratonton/bentang skrin penuh, Cetak PDF slaid 16:9, Muat turun PPTX.
 - Slaid dijana daripada jawapan pelajar (sama susunan 17 slaid dengan PDF laporan). Bingkai bergaris putus untuk foto sebenar.
@@ -59,3 +65,8 @@
 ## V4.8.9 (14 Dis 2026)
 - Menu atas pada telefon: Fasa 1 hingga 5 kini semua kelihatan (nombor sahaja), tiada lagi yang terpotong.
 - Ringkasan Fasa 5 memaparkan hasil ujian 3 pengguna (suka, harap, bagaimana jika) selain W14 hingga W18.
+
+## V4.9.7 (backend)
+- backend/apps-script.gs V2: doGet JSONP untuk live.html, tab Pantau (kemajuan 18 wajib setiap kumpulan), setup(), VIEW_KEY pilihan, tapisan formula/base64.
+- Tab Laporan: pilih kumpulan (B3) > semua 18 wajib + 5 pitch dalam satu lembaran cetak.
+- V4.9.7 web: auto-simpan hasil fasa ke guru (senyap, selepas 8 saat berhenti menaip); autolengkap nama penyelia (js/core/penyelia.js); kunci kumpulan = penyelia + nama kumpulan.
