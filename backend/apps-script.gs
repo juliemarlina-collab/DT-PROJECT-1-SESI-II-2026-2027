@@ -385,7 +385,7 @@ function buildLaporan() {
   });
   head.push(add('Fasa 6 Bentang (slaid pembentangan)'));
   PITCH.forEach(function (k) { add(L[k], pick_('Fasa-6-Bentang', k)); });
-  sh.getRange(1, 1, rows.length, 2).setFormulas(rows);
+  sh.getRange(1, 1, rows.length, 2).setValues(rows);
   sh.getRange('B3').setValue(keep || '');
   var rule = SpreadsheetApp.newDataValidation().requireValueInRange(ss.getSheetByName('Pantau').getRange('A2:A300'), true).setAllowInvalid(true).build();
   sh.getRange('B3').setDataValidation(rule).setBackground('#fff2b3').setFontWeight('bold');
@@ -470,7 +470,7 @@ function buildRingkasan() {
 
   var width = 6;
   var data = rows.map(function (r) { while (r.length < width) r.push(''); return r; });
-  sh.getRange(1, 1, data.length, width).setFormulas(data);
+  sh.getRange(1, 1, data.length, width).setValues(data);
   // senarai penyelia (spill) dalam A{first}
   var list = "=IFERROR(SORT(UNIQUE(FILTER({" + preA + ";" + postA + "},{" + preA + ";" + postA + "}<>\"\"))),\"\")";
   sh.getRange(first, 1).setFormula(list);
