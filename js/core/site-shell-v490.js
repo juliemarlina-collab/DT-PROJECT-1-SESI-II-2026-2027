@@ -2,9 +2,11 @@
 (()=>{
  'use strict';
  const header=document.querySelector('.hd.dt-shell');if(!header)return;
- const nav=header.querySelector('#dt-global-nav'),button=header.querySelector('.dt-shell-menu');if(!nav||!button)return;
+ /* Phase scripts rename the nav id, so find it by class. */
+ const nav=header.querySelector('.dt-shell-nav'),button=header.querySelector('.dt-shell-menu');if(!nav||!button)return;
  const mobile=window.matchMedia('(max-width:1279px)');
  const setOpen=(open)=>{open=!!open&&mobile.matches;header.classList.toggle('dt-shell-open',open);button.setAttribute('aria-expanded',String(open));};
+ button.setAttribute('aria-controls',nav.id);
  header.classList.add('dt-shell-ready');setOpen(false);
  button.addEventListener('click',()=>setOpen(button.getAttribute('aria-expanded')!=='true'));
  nav.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
@@ -15,3 +17,5 @@
  const measure=()=>{const h=Math.ceil(header.getBoundingClientRect().height)+'px';document.body.style.setProperty('--v4-header-height',h);document.body.style.setProperty('--em-top',h)};
  if(window.ResizeObserver)new ResizeObserver(measure).observe(header);else window.addEventListener('resize',measure,{passive:true});measure();
 })();
+/* Paparan ringkas (Panduan, Ringkasan, langkah fasa). */
+(()=>{const e=document.createElement('script');e.src='./js/core/ringkas.js?v=1';document.head.appendChild(e)})();

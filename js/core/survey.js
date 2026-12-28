@@ -51,12 +51,19 @@ form.addEventListener('submit',function(e){
     t.classList.add('miss');setTimeout(function(){t.classList.remove('miss')},2500);return;
   }
   var d={};new FormData(form).forEach(function(v,k){d[k]=v});
-  d.type=kind;d.sid=sid();d.lang=en()?'en':'ms';d.client_ts=new Date().toISOString();
+  var SK='dtstudio.sid.'+kind,id=lsGet(SK);if(!id){id=sid();lsSet(SK,id)}   // kod sama bila cuba semula, supaya tiada baris berganda
+  d.type=kind;d.sid=id;d.lang=en()?'en':'ms';d.client_ts=new Date().toISOString();
   lsSet('dtstudio.'+kind,JSON.stringify(d));
   var btn=$('#svGo');btn.disabled=true;btn.style.opacity=.6;
   if(!URL_){btn.disabled=false;btn.style.opacity=1;finish(d,false);return}
-  fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-    .then(function(r){if(!r.ok)throw new Error('http '+r.status);finish(d,true)})
-    .catch(function(){btn.disabled=false;btn.style.opacity=1;err.textContent=L('Gagal menghantar. Semak sambungan internet dan tekan Hantar semula. Jawapan anda masih ada.','Could not send. Check your internet and press Submit again. Your answers are still here.')});
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function send(left){
+    return fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+      .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()})
+      .then(function(j){if(!j||!j.ok)throw new Error('not saved')})
+      .catch(function(x){if(!left)throw x;err.textContent=L('Pelayan sibuk. Mencuba semula, jangan tutup halaman ini…','The server is busy. Trying again, keep this page open…');return wait(1500+Math.random()*3500).then(function(){return send(left-1)})});
+  }
+  send(2).then(function(){err.textContent='';lsSet(SK,'');finish(d,true)})
+    .catch(function(){btn.disabled=false;btn.style.opacity=1;err.textContent=L('Gagal menghantar. Jawapan belum disimpan. Semak sambungan internet dan tekan Hantar semula. Jawapan anda masih ada.','Could not send, so nothing is saved yet. Check your internet and press Submit again. Your answers are still here.')});
 });
 })();

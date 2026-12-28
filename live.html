@@ -33,7 +33,7 @@ button,input{font:inherit}.cfg{display:none;padding:28px}.cfg.on{display:block}.
 <div class="hd-r"><a class="hlp" href="panduan.html" title="Bantuan / Help" aria-label="Bantuan / Help">?</a><a class="gchip" id="gchip" href="daftar.html">Daftar kumpulan</a><span class="prog"><span lang="ms">Siap</span><span lang="en">Done</span> <b>0</b>/5</span><div class="lang" role="group" aria-label="Bahasa / Language"><button type="button" data-l="ms" aria-pressed="true">BM</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div></div></header>
 <header class="tool-hd"><h1>DT <b>Studio</b> · Live results</h1><span><span class="dot" id="dot"></span><span id="st">Connecting…</span></span>
 <div class="meta"><div id="up"></div><button class="ghost" id="chg">Change data link</button> <button class="ghost" id="fs">Full screen</button></div></header>
-<div class="cfg" id="cfg"><p>Paste the Apps Script Web app URL (ends with /exec):</p><input id="url" placeholder="https://script.google.com/macros/s/…/exec"><button id="go">Start</button></div>
+<div class="cfg" id="cfg"><p>Paste the Apps Script Web app URL (ends with /exec):</p><input id="url" aria-label="Apps Script URL" placeholder="https://script.google.com/macros/s/…/exec"><p>View key (only if you set VIEW_KEY in Apps Script):</p><input id="vk" type="password" autocomplete="off" aria-label="View key"><button id="go">Start</button></div>
 <main id="m">
 <div class="c s3"><h2>Responses</h2><div class="big" id="n">0</div><div class="lab"><span id="npre">0</span> pre · <span id="npost">0</span> after</div></div>
 <div class="c s3"><h2>Knowledge check (/5)</h2><div class="big"><span id="kpre">–</span><small> → </small><span id="kpost">–</span></div><div class="lab">Average score · <span class="delta" id="kd"></span></div></div>
@@ -56,6 +56,7 @@ var KQT=["Empathy focus","Best interview question","Proper need statement","SCAM
 var WLT=["Helped me follow the steps","Instructions were clear","AI prompts made me think","Templates and examples useful","Easy to use on my device","Would use it again for FYP"];
 var $=function(i){return document.getElementById(i)};
 try{API=API||new URLSearchParams(location.search).get("api")||(window.DT_CONFIG&&window.DT_CONFIG.SCRIPT_URL)||localStorage.getItem("dtlive")||""}catch(e){}
+var VK="";try{VK=localStorage.getItem("dtlivekey")||""}catch(e){}
 function num(x){x=parseFloat(x);return isNaN(x)?null:x}
 function avg(a){a=a.filter(function(x){return x!=null});return a.length?a.reduce(function(s,x){return s+x},0)/a.length:null}
 function f1(x){return x==null?"–":x.toFixed(1)}
@@ -91,12 +92,12 @@ function render(d){
  $("up").textContent="Updated "+new Date().toLocaleTimeString()}
 function tick(){if(!API)return;
  var cb="dtcb"+Date.now(),s=document.createElement("script"),done=false;
- window[cb]=function(d){done=true;$("dot").className="dot ok";$("st").textContent="Live";render(d);s.remove();delete window[cb]};
+ window[cb]=function(d){done=true;if(d&&d.ok===false){$("dot").className="dot bad";$("st").textContent="View key needed";if($("cfg").className!=="cfg on"){$("cfg").className="cfg on";$("url").value=API}s.remove();delete window[cb];return}$("dot").className="dot ok";$("st").textContent="Live";render(d);s.remove();delete window[cb]};
  s.onerror=function(){$("dot").className="dot bad";$("st").textContent="Cannot reach data link";s.remove()};
- s.src=API+(API.indexOf("?")>-1?"&":"?")+"callback="+cb+"&_="+Date.now();document.head.appendChild(s);
+ s.src=API+(API.indexOf("?")>-1?"&":"?")+"callback="+cb+(VK?"&key="+encodeURIComponent(VK):"")+"&_="+Date.now();document.head.appendChild(s);
  setTimeout(function(){if(!done){$("dot").className="dot bad";$("st").textContent="No response"}},12000)}
 function init(){if(!API){$("cfg").className="cfg on";$("st").textContent="Not connected";return}$("cfg").className="cfg";tick()}
-$("go").onclick=function(){API=$("url").value.trim();try{localStorage.setItem("dtlive",API)}catch(e){}init()};
+$("go").onclick=function(){API=$("url").value.trim();VK=$("vk").value.trim()||VK;try{localStorage.setItem("dtlivekey",VK);localStorage.setItem("dtlive",API)}catch(e){}init()};
 $("chg").onclick=function(){$("cfg").className="cfg on";$("url").value=API};
 $("fs").onclick=function(){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement)};
 init();setInterval(tick,8000);

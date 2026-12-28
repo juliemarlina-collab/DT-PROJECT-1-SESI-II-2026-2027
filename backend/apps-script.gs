@@ -1,5 +1,5 @@
 /**
- * DT Studio · pangkalan data + pemantauan kumpulan (Google Apps Script)  ·  V2
+ * DT Studio · pangkalan data + pemantauan kumpulan (Google Apps Script)  ·  V3
  *
  * CARA PASANG (5 minit)
  *  1. Buat Google Sheet baharu > Extensions > Apps Script > padam kod lama > tampal fail ini > Save.
@@ -15,13 +15,15 @@
  *  Penyelia (72 penyelia + kelas), Pelajar (import CSV: agihan pelajar, persendirian) dan Semak Pelajar (siapa belum didaftar), Pantau (kemajuan setiap kumpulan: 18 medan wajib), Laporan (pilih kumpulan > cetak), Ringkasan (purata Pre vs Post, formula).
  *
  * KESELAMATAN
- *  - Sesiapa yang ada URL /exec boleh HANTAR data. Baca (live.html) boleh dikunci:  Project Settings > Script properties >
- *    tambah  VIEW_KEY = satu-kata-laluan-anda , kemudian buka live.html?api=<URL>/exec?key=satu-kata-laluan-anda
+ *  - Sesiapa yang ada URL /exec boleh HANTAR data. Bacaan (live.html) tidak lagi mengandungi nama pelajar, kumpulan atau penyelia.
+ *  - Untuk mengunci bacaan sepenuhnya:  Project Settings > Script properties > tambah  VIEW_KEY = satu-kata-laluan-anda ,
+ *    kemudian buka live.html dan masukkan kata laluan itu sekali.
  *  - Nilai bermula = + - @ diberi ' di hadapan (elak formula berniat jahat); gambar base64 tidak disimpan.
  */
 var KEY = {C1:'B', C2:'C', C3:'D', C4:'A', C5:'C'};      // kunci jawapan Seksyen C
 var NUMERIC = /^(B[1-6]|D1|E[1-6])$/;                      // medan skala 1-5
 var TZ = 'Asia/Kuala_Lumpur';
+var SAMPLE = /^\s*Kumpulan Contoh \(MakCik Aminah\)/i;     // projek contoh tidak disimpan
 var MAX_KEYS = 250, MAX_LEN = 4000, MAX_GET_ROWS = 2000;
 var PHASES = ['1-Empati', '2-Definisi', '3-Idea', '4-Prototaip', '5-Uji', '6-Bentang'];
 // 18 medan wajib (sama dengan REQ dalam js/core/wajib.js)
@@ -180,6 +182,10 @@ function doPost(e) {
       d.kelas = kelasOf_(d.supervisor);
       if (d.type === 'phase') d.sid = d.gkey.toUpperCase() + '|' + d.phase;   // satu baris setiap penyelia + kumpulan + fasa
     }
+    if ((d.type === 'group' || d.type === 'phase' || d.type === 'ice') && SAMPLE.test(d.group_name || '')) return out({ok: false, error: 'projek contoh'});
+    var changed = d.changed_keys === undefined ? null : String(d.changed_keys).split(',').filter(String);   // medan yang diubah pada peranti ini
+    var fillBlank = !!d.fill_blank;                      // butang Hantar: isi juga sel yang kosong
+    delete d.changed_keys; delete d.fill_blank;
     var name = sheetName_(d);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(name) || ss.insertSheet(name);
@@ -205,7 +211,10 @@ function doPost(e) {
     }
     var res;
     if (found) {
-      if (d.type === 'group' || d.type === 'ice' || d.type === 'phase') {   // hantar semula: kemas kini baris yang sama
+      if (d.type === 'phase') {                          // gabung: jangan padam jawapan ahli lain dalam kumpulan yang sama
+        mergePhase_(sh, found.getRow(), headers, d, changed, fillBlank);
+        res = {ok: true, updated: true};
+      } else if (d.type === 'group' || d.type === 'ice') {   // hantar semula: kemas kini baris yang sama
         sh.getRange(found.getRow(), 1, 1, headers.length).setValues([rowVals]);
         res = {ok: true, updated: true};
       } else {
@@ -224,7 +233,24 @@ function doPost(e) {
   }
 }
 
+/* Kemas kini sel yang berubah sahaja. Sel lain dalam baris kumpulan itu kekal. */
+var META = {sid: 1, type: 1, phase: 1, gkey: 1, supervisor: 1, group_name: 1, group_code: 1, kelas: 1, lang: 1, client_ts: 1, server_ts: 1};
+function mergePhase_(sh, row, headers, d, changed, fillBlank) {
+  var old = sh.getRange(row, 1, 1, headers.length).getValues()[0];
+  headers.forEach(function (h, i) {
+    if (!h) return;
+    var v = d[h] === undefined ? '' : d[h], write;
+    if (META[h] || !changed) write = v !== '';            // laman versi lama: tulis yang berisi sahaja
+    else write = changed.indexOf(h) >= 0 || (fillBlank && v !== '' && String(old[i]) === '');
+    if (write && v !== old[i]) sh.getRange(row, i + 1, 1, 1).setValues([[v]]);
+  });
+}
+
 /* ---------------- baca data (live.html, JSONP) ---------------- */
+var PUBLIC = /^(A[4-9]|B[1-6]|C[1-5]|C_score|D1|D6|E[1-8])$/;   // medan tanpa nama yang digunakan oleh live.html
+function anon_(rows) {
+  return rows.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { if (PUBLIC.test(k)) o[k] = r[k]; }); return o; });
+}
 function rows_(name) {                                 // baris tab sebagai senarai objek (maks MAX_GET_ROWS terkini)
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
   if (!sh || sh.getLastRow() < 2) return [];
@@ -247,9 +273,8 @@ function doGet(e) {
     return out(sl);
   }
   var vk = PropertiesService.getScriptProperties().getProperty('VIEW_KEY');
-  if (p.action === 'ping' || (!p.callback && !p.action)) return out({ok: true, app: 'DT Studio', version: 2});
-  if (vk && p.key !== vk) return out({ok: false, error: 'kunci salah'});
-  var data = {pre: rows_('Pre'), post: rows_('Post'), group: rows_('Kumpulan'), ice: rows_('IceBreaking'), pantau: rows_('Pantau')};
+  if (p.action === 'ping' || (!p.callback && !p.action)) return out({ok: true, app: 'DT Studio', version: 3});
+  var data = (vk && p.key !== vk) ? {ok: false, error: 'kunci salah'} : {ok: true, pre: anon_(rows_('Pre')), post: anon_(rows_('Post'))};
   if (p.callback && /^[\w.$]+$/.test(p.callback)) {
     return ContentService.createTextOutput(p.callback + '(' + JSON.stringify(data) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
   }

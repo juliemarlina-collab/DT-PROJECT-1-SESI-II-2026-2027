@@ -52,7 +52,9 @@ function calc(){var no=(S.grpno||'').toString().trim(),i=inits(S.sup);S.gcode=(n
 function save(){try{assertWorkspace();var current=readAnswers();if(!readOK)throw Error('Original data unreadable');var merged=carry(mergeChanges(baseline,S,current));localStorage.setItem(KEY,JSON.stringify(merged));S=merged;baseline=copy(S);clearWarning();if(typeof document.dispatchEvent==='function')document.dispatchEvent(new Event('dt:progress-updated'));return true}catch(e){storageWarning();return false}}
 function syncFields(skip){$$('[data-k]').forEach(function(e){if(e===skip)return;var v=S[e.dataset.k];if(e.type==='checkbox')e.checked=!!v;else if(e.value!==String(v==null?'':v))e.value=v==null?'':v});$$('[data-pick]').forEach(function(box){$$('button',box).forEach(function(b){b.setAttribute('aria-pressed',S[box.dataset.pick]===b.dataset.v)})});}
 function reloadSaved(){try{assertWorkspace();if(!readOK)throw Error('Original data unreadable');var current=readAnswers();S=mergeChanges(baseline,S,current);baseline=copy(current);syncFields();renderBinds();renderMatrix();renderQuad()}catch(e){storageWarning()}}
-window.DT_DATA={read:readAnswers,visualScope:function(){return workspaceScope||visualScope()},assertWorkspace:assertWorkspace,mergeChanges:mergeChanges,carry:carry};
+/* Projek contoh (MakCik Aminah): jangan hantar ke Sheet dan jangan jadikan sandaran. */
+function isSample(s){return !!s&&(s._dtSample===true||/^\s*Kumpulan Contoh \(MakCik Aminah\)/i.test(s.group||''))}
+window.DT_DATA={isSample:isSample,read:readAnswers,visualScope:function(){return workspaceScope||visualScope()},assertWorkspace:assertWorkspace,mergeChanges:mergeChanges,carry:carry};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function toast(ms,en){var t=$('#toast');if(!t)return;t.textContent=lang==='en'?en:ms;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on')},1800)}
@@ -117,7 +119,10 @@ function bindFields(){
   $$('[data-done]').forEach(function(b){b.addEventListener('click',function(){var k='done_'+b.dataset.done;if(window.DT_REQ){if(!DT_REQ.complete(+b.dataset.done,S)){toast('Lengkapkan medan wajib dan bukti hasil fasa.','Complete required fields and stage evidence.');return}S[k]=true}else S[k]=!S[k];var saved=save();renderBinds();if(saved&&S[k])toast('Tahniah! Fasa siap 🎉','Nice! Stage done 🎉')})});
   $$('[data-print]').forEach(function(b){b.addEventListener('click',function(){window.print()})});
   $$('[data-reset]').forEach(function(b){b.addEventListener('click',function(){
-    if(confirm(lang==='en'?'Clear ALL saved work on this device?':'Padam SEMUA kerja yang disimpan pada peranti ini?')){try{localStorage.setItem(scopeKey,'workspace-'+(window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)));localStorage.setItem(KEY,'{}');localStorage.removeItem('dtstudio.guide');localStorage.removeItem('dtstudio.pitch.auto');location.reload()}catch(e){storageWarning()}}
+    if(confirm(lang==='en'?'Clear ALL saved work on this device?':'Padam SEMUA kerja yang disimpan pada peranti ini?')){try{localStorage.setItem(scopeKey,'workspace-'+(window.crypto&&window.crypto.randomUUID?window.crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)));var wasSample=false;try{wasSample=isSample(readAnswers())}catch(x){}
+      localStorage.setItem(KEY,'{}');if(!wasSample)localStorage.removeItem('dtstudio.v1.backup');
+      ['dtstudio.gsid','dtstudio.greg'].concat(Object.keys(localStorage).filter(function(k){return k.indexOf('dtstudio.as.')===0})).forEach(function(k){localStorage.removeItem(k)});   // peranti kongsi: kumpulan seterusnya dapat baris baharu
+      localStorage.removeItem('dtstudio.guide');localStorage.removeItem('dtstudio.pitch.auto');location.reload()}catch(e){storageWarning()}}
   })});
   $$('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
 }
@@ -256,7 +261,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(!URL_){msg.textContent=L('Idea disimpan pada peranti ini. Pautan pengumpulan data belum disambung.','Idea saved on this device. The data collection link is not connected yet.');return}
     btn.disabled=true;msg.textContent=L('Menghantar…','Sending…');
     fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-      .then(function(r){if(!r.ok)throw new Error('http');msg.textContent=L('Idea dihantar. Terima kasih!','Idea sent. Thank you!');btn.disabled=false})
+      .then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){if(!j||!j.ok)throw new Error('not saved');msg.textContent=L('Idea dihantar. Terima kasih!','Idea sent. Thank you!');btn.disabled=false})
       .catch(function(){btn.disabled=false;msg.textContent=L('Gagal menghantar. Semak internet dan cuba lagi.','Could not send. Check your internet and try again.')});
   });
 });

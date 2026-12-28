@@ -1,3 +1,11 @@
+## V4.9.7
+- PENTING: tampal backend/apps-script.gs yang baharu dalam Apps Script dahulu (Manage deployments > Edit > New version), kemudian muat naik fail laman.
+- Jawapan fasa digabungkan: telefon ahli lain tidak lagi mengosongkan jawapan kumpulan dalam Sheet.
+- Bacaan awam (live.html) tidak lagi mengandungi nama pelajar, kumpulan atau penyelia. live.html ada ruang untuk VIEW_KEY.
+- Pre-test, post-test, ice breaking dan daftar: "dihantar" hanya dipaparkan selepas Sheet mengesahkan simpanan; ujian mencuba semula secara automatik.
+- Peranti kongsi: selepas "Padam semua kerja", kumpulan seterusnya mendapat baris pendaftaran baharu.
+- Projek contoh: tidak menindih sandaran kerja sebenar dan tidak dihantar ke Sheet.
+
 ## V4.9.6
 - Panduan (direktori): bahagian baharu "Prompt AI untuk disalin" di bahagian atas, memaparkan semua prompt salin-tampal bagi Fasa 1-5, pitch dan refleksi, termasuk aktiviti pemanas. Butang Salin berfungsi pada semua peranti; bahagian hijau diisi daripada jawapan tersimpan pelajar.
 - Mod "Panduan 7 langkah" tidak diubah.
